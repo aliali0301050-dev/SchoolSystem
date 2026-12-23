@@ -9,6 +9,9 @@ bin/
 out/
 .extracted_zip/
 
+# Executables & Binaries
+*.exe
+
 # IDE & Project Configs
 *.iml
 .idea/

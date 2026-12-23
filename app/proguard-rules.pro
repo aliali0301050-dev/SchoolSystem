@@ -1,25 +1,19 @@
-# قواعد التشويش والتشفير لحماية التطبيق من الهندسة العكسية (ProGuard Rules)
+# ProGuard rules for Compose Desktop
+-dontwarn **
+-dontoptimize
 
-# 1. حماية نقطة الدخول الرئيسية
+# Keep Compose & Skiko internals
+-keep class androidx.compose.** { *; }
+-keep class org.jetbrains.skia.** { *; }
+-keep class org.jetbrains.skiko.** { *; }
+
+# Keep App Main and Classes
 -keep class com.schoolsystem.app.MainKt { public static void main(java.lang.String[]); }
--keep class com.schoolsystem.app.core.license.LicenseAdminAppKt { public static void main(java.lang.String[]); }
+-keep class com.schoolsystem.app.** { *; }
 
-# 2. إخفاء وإعادة تسمية الكلاسات والدوال الداخلية (Obfuscation)
--repackageclasses ''
--allowaccessmodification
--renamesourcefileattribute ''
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
-
-# 3. الحفاظ على مكتبات الـ Database والـ Crypto اللازمة للعمل
+# Keep SQLite & BCrypt & Apache POI & OpenPDF
 -keep class org.xerial.sqlite.** { *; }
 -keep class org.sqlite.** { *; }
 -keep class org.mindrot.jbcrypt.** { *; }
-
-# 4. الحفاظ على الموديلات وسلسلة التشفير
--keep class com.schoolsystem.app.domain.** { *; }
--keep class com.schoolsystem.app.core.license.LicenseStatus { *; }
-
-# 5. إلغاء السجلات البرمجية والتأكد من صعوبة القراءة
--assumenosideeffects class java.io.PrintStream {
-    public void println(java.lang.String);
-}
+-keep class org.apache.poi.** { *; }
+-keep class com.lowagie.** { *; }

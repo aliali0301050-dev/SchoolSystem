@@ -74,13 +74,14 @@ compose.desktop {
             packageVersion = "1.0.0"
             description = "نظام إدارة المدرسة المتكامل"
             vendor = "SchoolSystem"
+            modules("java.sql", "java.naming", "java.desktop", "java.management", "java.scripting", "java.instrument", "jdk.unsupported", "java.rmi")
             windows {
                 iconFile.set(project.file("src/main/resources/images/app-icon.ico"))
             }
         }
-        buildTypes.release.proguard {
-            configurationFiles.from(project.file("proguard-rules.pro"))
-        }
+        // buildTypes.release.proguard {
+        //     configurationFiles.from(project.file("proguard-rules.pro"))
+        // }
     }
 }
 
