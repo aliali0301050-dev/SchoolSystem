@@ -1,0 +1,30 @@
+# Build & System Directories
+.gradle/
+**/build/
+data/
+exports/
+dist/
+build/
+bin/
+out/
+.extracted_zip/
+
+# IDE & Project Configs
+*.iml
+.idea/
+.kotlin/
+local.properties
+
+# Keys, Licenses & Database Files (SECURITY)
+keys/
+keys/private.key
+*.key
+*.db
+*.sqlite
+*.dat
+*.log
+
+# OS Generated Files
+Thumbs.db
+Desktop.ini
+.DS_Store

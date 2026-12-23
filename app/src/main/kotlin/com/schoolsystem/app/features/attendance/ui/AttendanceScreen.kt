@@ -1,0 +1,260 @@
+package com.schoolsystem.app.features.attendance.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.DoneAll
+import androidx.compose.material.icons.outlined.EventAvailable
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.schoolsystem.app.core.security.SchoolService
+import com.schoolsystem.app.designsystem.components.ActionButton
+import com.schoolsystem.app.designsystem.components.EmptyStateBox
+import com.schoolsystem.app.designsystem.components.NotificationManager
+import com.schoolsystem.app.designsystem.components.PageHeader
+import com.schoolsystem.app.designsystem.components.PaginationControls
+import com.schoolsystem.app.designsystem.components.SectionCard
+import com.schoolsystem.app.designsystem.components.StatusBadge
+import com.schoolsystem.app.designsystem.components.StatusType
+import com.schoolsystem.app.designsystem.components.TextEntry
+import com.schoolsystem.app.domain.AttendanceInput
+import com.schoolsystem.app.features.attendance.data.AttendanceRepository
+import com.schoolsystem.app.features.students.data.StudentRepository
+import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private fun statusMeta(status: String): Pair<String, StatusType> = when (status) {
+    "PRESENT" -> "حاضر" to StatusType.SUCCESS
+    "ABSENT" -> "غائب" to StatusType.ERROR
+    "LATE" -> "متأخر" to StatusType.WARNING
+    "EXCUSED" -> "بعذر" to StatusType.INFO
+    else -> status to StatusType.INFO
+}
+
+@Composable
+fun AttendanceScreen(service: SchoolService) {
+    val studentRepository = remember { StudentRepository() }
+    val attendanceRepository = remember { AttendanceRepository() }
+    val pageSize = 50
+    val studentCount = remember { studentRepository.count(statusFilter = "ACTIVE") }
+    var studentPage by remember { mutableStateOf(0) }
+    val students = remember(studentPage) {
+        studentRepository.all(limit = pageSize, offset = studentPage * pageSize, statusFilter = "ACTIVE")
+    }
+    var date by remember { mutableStateOf(LocalDate.now().toString()) }
+    var selectedStatus by remember { mutableStateOf("PRESENT") }
+    var recordsPage by remember { mutableStateOf(0) }
+    var records by remember(date, recordsPage) {
+        mutableStateOf(attendanceRepository.recent(date, 200, recordsPage * 200))
+    }
+    var recordCount by remember(date) { mutableStateOf(attendanceRepository.count(date)) }
+    var savingAll by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    val totalRecordsPages = maxOf(1, (recordCount + 199) / 200)
+    val totalStudentPages = maxOf(1, (studentCount + pageSize - 1) / pageSize)
+    val colors = MaterialTheme.colorScheme
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        PageHeader("الحضور والغياب", "تسجيل ومتابعة انضباط وحضور الطلاب اليومي")
+
+        SectionCard(
+            title = "تسجيل الحضور اليومي",
+            subtitle = "اختر التاريخ والحالة ثم سجّل الحضور فردياً أو جماعياً",
+            icon = Icons.Outlined.EventAvailable
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextEntry(
+                    label = "التاريخ (YYYY-MM-DD)",
+                    value = date,
+                    onValueChange = {
+                        date = it
+                        recordsPage = 0
+                        recordCount = attendanceRepository.count(it)
+                        records = attendanceRepository.recent(it, 200, 0)
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+
+                ActionButton(
+                    label = "تسجيل للجميع ($studentCount)",
+                    icon = Icons.Outlined.DoneAll,
+                    enabled = !savingAll
+                ) {
+                    val batchDate = date
+                    val batchStatus = selectedStatus
+                    savingAll = true
+                    scope.launch {
+                        try {
+                            withContext(Dispatchers.IO) {
+                                service.recordAttendanceForAllActive(batchDate, batchStatus)
+                            }
+                            if (date == batchDate) {
+                                recordCount = attendanceRepository.count(batchDate)
+                                recordsPage = 0
+                                records = attendanceRepository.recent(batchDate, 200, 0)
+                            }
+                            NotificationManager.showSuccess("تم تسجيل الحضور الجماعي بنجاح")
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (exception: Exception) {
+                            NotificationManager.showError(exception.message ?: "تعذر تسجيل الحضور الجماعي")
+                        } finally {
+                            savingAll = false
+                        }
+                    }
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("PRESENT" to "حاضر", "ABSENT" to "غائب", "LATE" to "متأخر", "EXCUSED" to "بعذر").forEach { (key, label) ->
+                    ActionButton(
+                        label = if (selectedStatus == key) "✓ $label" else label,
+                        isSecondary = selectedStatus != key
+                    ) {
+                        selectedStatus = key
+                    }
+                }
+            }
+
+            if (savingAll) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("الرقم المدرسي", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("اسم الطالب", modifier = Modifier.weight(1.6f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("الصف", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("الإجراء", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+            }
+            HorizontalDivider(color = colors.outlineVariant)
+
+            if (students.isEmpty()) {
+                EmptyStateBox("لا يوجد طلاب نشطون", icon = Icons.Outlined.EventAvailable)
+            } else {
+                students.forEach { student ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(student.studentNumber, modifier = Modifier.weight(0.8f), fontWeight = FontWeight.SemiBold)
+                        Text(student.fullName, modifier = Modifier.weight(1.6f), fontWeight = FontWeight.Medium)
+                        Text(student.grade, modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Row(modifier = Modifier.weight(0.8f)) {
+                            ActionButton("تسجيل", icon = Icons.Outlined.Check, enabled = !savingAll) {
+                                try {
+                                    service.recordAttendance(AttendanceInput(student.id, date, selectedStatus))
+                                    recordCount = attendanceRepository.count(date)
+                                    records = attendanceRepository.recent(date, 200, recordsPage * 200)
+                                    NotificationManager.showSuccess("تم تسجيل حضور ${student.fullName}")
+                                } catch (exception: Exception) {
+                                    NotificationManager.showError(exception.message ?: "تعذر تسجيل الحضور")
+                                }
+                            }
+                        }
+                    }
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))
+                }
+            }
+
+            if (totalStudentPages > 1) {
+                PaginationControls(
+                    currentPage = studentPage,
+                    totalPages = totalStudentPages,
+                    onPrevious = { if (studentPage > 0) studentPage-- },
+                    onNext = { if (studentPage + 1 < totalStudentPages) studentPage++ }
+                )
+            }
+        }
+
+        SectionCard(
+            title = "سجل الحضور ليوم $date ($recordCount)",
+            subtitle = "الحالات المسجلة لهذا التاريخ",
+            icon = Icons.Outlined.History
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("اسم الطالب", modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("التاريخ", modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("الحالة", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text("ملاحظة", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+            }
+            HorizontalDivider(color = colors.outlineVariant)
+
+            if (records.isEmpty()) {
+                EmptyStateBox("لا توجد سجلات حضور مسجلة لهذا اليوم", icon = Icons.Outlined.History)
+            } else {
+                records.forEach { r ->
+                    val (label, badgeType) = statusMeta(r.status)
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(r.studentName, modifier = Modifier.weight(1.4f), fontWeight = FontWeight.Medium)
+                        Text(r.date, modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.bodySmall)
+                        Row(modifier = Modifier.weight(0.8f)) {
+                            StatusBadge(label, badgeType)
+                        }
+                        Text(r.note.ifBlank { "—" }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))
+                }
+            }
+            PaginationControls(
+                currentPage = recordsPage,
+                totalPages = totalRecordsPages,
+                onPrevious = {
+                    if (recordsPage > 0) {
+                        recordsPage--
+                        records = attendanceRepository.recent(date, 200, recordsPage * 200)
+                    }
+                },
+                onNext = {
+                    if (recordsPage + 1 < totalRecordsPages) {
+                        recordsPage++
+                        records = attendanceRepository.recent(date, 200, recordsPage * 200)
+                    }
+                }
+            )
+        }
+    }
+}

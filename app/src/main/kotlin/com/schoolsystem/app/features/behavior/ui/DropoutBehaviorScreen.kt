@@ -1,0 +1,136 @@
+package com.schoolsystem.app.features.behavior.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.schoolsystem.app.features.attendance.data.AttendanceRepository
+import com.schoolsystem.app.features.behavior.data.BehaviorRepository
+import com.schoolsystem.app.features.students.data.StudentRepository
+import com.schoolsystem.app.core.security.SchoolService
+import com.schoolsystem.app.designsystem.components.ActionButton
+import com.schoolsystem.app.designsystem.components.DataLine
+import com.schoolsystem.app.designsystem.components.DataTableHeader
+import com.schoolsystem.app.designsystem.components.FormRow
+import com.schoolsystem.app.designsystem.components.PageHeader
+import com.schoolsystem.app.designsystem.components.PaginationControls
+import com.schoolsystem.app.designsystem.components.SectionCard
+import com.schoolsystem.app.designsystem.components.StudentPicker
+import com.schoolsystem.app.designsystem.components.TextEntry
+import com.schoolsystem.app.designsystem.components.NotificationManager
+import java.time.LocalDate
+
+@Composable
+fun DropoutBehaviorScreen(service: SchoolService) {
+    val studentRepository = remember { StudentRepository() }
+    val students = remember { studentRepository.all(statusFilter = "ACTIVE", limit = 500) }
+    val repository = remember { BehaviorRepository() }
+    val pageSize = 100
+    var page by remember { mutableStateOf(0) }
+    val riskPageSize = 100
+    val riskCount = remember { studentRepository.count(statusFilter = "ACTIVE") }
+    var riskPage by remember { mutableStateOf(0) }
+    var selectedStudent by remember { mutableStateOf<Long?>(students.firstOrNull()?.id) }
+    var date by remember { mutableStateOf(LocalDate.now().toString()) }
+    var category by remember { mutableStateOf("") }
+    var details by remember { mutableStateOf("") }
+    var points by remember { mutableStateOf("0") }
+    var records by remember { mutableStateOf(repository.all(limit = pageSize)) }
+    var totalRecords by remember { mutableStateOf(repository.count()) }
+    val attendanceRepository = remember { AttendanceRepository() }
+    val riskRows = remember(riskPage) {
+        attendanceRepository.dropoutSummary(riskPageSize, riskPage * riskPageSize)
+    }
+
+    val totalPages = maxOf(1, (totalRecords + pageSize - 1) / pageSize)
+    val totalRiskPages = maxOf(1, (riskCount + riskPageSize - 1) / riskPageSize)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(20.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        PageHeader("السلوك ومؤشرات الانقطاع", "رصد الملاحظات السلوكية والتنبؤ المبكر بنسب التسرب")
+
+        SectionCard("مؤشر متابعة الغياب والتسرب", subtitle = "نظام الذكاء التحليلي للتنبؤ بالطلاب الأكثر عرضة للتسرب") {
+            DataTableHeader(listOf("الطالب", "أيام الغياب", "أيام مسجلة", "مؤشر الخطر", "الحالة التقديرية"))
+            riskRows.forEachIndexed { index, row ->
+                DataLine(
+                    listOf(
+                        row.studentName,
+                        row.absentDays.toString(),
+                        row.recordedDays.toString(),
+                        "${row.assessment.riskScore}%",
+                        row.assessment.suggestedStatus
+                    ),
+                    isEven = index % 2 == 1
+                )
+            }
+            PaginationControls(
+                currentPage = riskPage,
+                totalPages = totalRiskPages,
+                onPrevious = { if (riskPage > 0) riskPage-- },
+                onNext = { if (riskPage + 1 < totalRiskPages) riskPage++ }
+            )
+        }
+
+        SectionCard("إضافة سجل سلوكي جديد", subtitle = "تسجيل ملاحظات الإرشاد الطلابي والتعزيز السلوكي") {
+            FormRow {
+                StudentPicker(students, selectedStudent) { selectedStudent = it.id }
+                TextEntry("التاريخ (YYYY-MM-DD)", date, { date = it }, Modifier.weight(1f))
+                TextEntry("الفئة (إيجابي/سلبي)", category, { category = it }, Modifier.weight(1f))
+            }
+            FormRow {
+                TextEntry("التفاصيل والملاحظات", details, { details = it }, Modifier.weight(2f))
+                TextEntry("النقاط (+/-)", points, { points = it }, Modifier.weight(1f))
+            }
+            ActionButton("حفظ السجل السلوكي 📌") {
+                try {
+                    val studentId = checkNotNull(selectedStudent) { "اختر طالباً أولاً" }
+                    service.addBehavior(studentId, date, category, details, points.toInt())
+                    records = repository.all(limit = pageSize, offset = page * pageSize)
+                    totalRecords = repository.count()
+                    category = ""; details = ""; points = "0"
+                    NotificationManager.showSuccess("تم حفظ السجل السلوكي بنجاح")
+                } catch (exception: Exception) {
+                    NotificationManager.showError(exception.message ?: "تعذر حفظ السجل")
+                }
+            }
+        }
+
+        SectionCard("السجلات السلوكية المسجلة ($totalRecords)", subtitle = "الأرشيف السلوكي للطلاب") {
+            DataTableHeader(listOf("الطالب", "التاريخ", "الفئة", "التفاصيل", "النقاط"))
+            records.forEachIndexed { index, it ->
+                DataLine(listOf(it.studentName, it.date, it.category, it.details, it.points.toString()), isEven = index % 2 == 1)
+            }
+            PaginationControls(
+                currentPage = page,
+                totalPages = totalPages,
+                onPrevious = {
+                    if (page > 0) {
+                        page--
+                        records = repository.all(limit = pageSize, offset = page * pageSize)
+                    }
+                },
+                onNext = {
+                    if (page + 1 < totalPages) {
+                        page++
+                        records = repository.all(limit = pageSize, offset = page * pageSize)
+                    }
+                }
+            )
+        }
+    }
+}
