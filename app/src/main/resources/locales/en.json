@@ -330,5 +330,18 @@
   "search_staff": "Search staff",
   "search_staff_placeholder": "Type staff name or number...",
   "phone": "Phone",
-  "suspended": "Suspended"
+  "suspended": "Suspended",
+  "users_audit_management": "Users & Audit Log Management",
+  "users_audit_subtitle": "Control access permissions and monitor the encrypted security log",
+  "add_new_user": "Add New System User",
+  "add_user_sub": "Add teaching staff, committee, and admin accounts",
+  "username_field": "Username",
+  "role_field": "Role (ADMIN / EXAM_COMMITTEE / TEACHER / COUNSELOR)",
+  "create_account_action": "Create Account 👤",
+  "registered_accounts_list": "Registered Accounts List",
+  "registered_accounts_sub": "Current system users and their roles",
+  "security_audit_log": "Security Audit Log 🔐",
+  "security_audit_sub": "Tamper-evident log documenting all completed changes in the system",
+  "operation": "Operation",
+  "recorded_details": "Recorded Details"
 }

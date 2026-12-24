@@ -330,5 +330,18 @@
   "search_staff": "بحث في الكادر",
   "search_staff_placeholder": "اكتب اسم الموظف أو الرقم الوظيفي...",
   "phone": "الهاتف",
-  "suspended": "موقوف"
+  "suspended": "موقوف",
+  "users_audit_management": "إدارة المستخدمين وسجل التدقيق",
+  "users_audit_subtitle": "التحكم بصلاحيات الوصول ومتابعة السجل الأمني المشفّر",
+  "add_new_user": "إضافة مستخدم جديد للنظام",
+  "add_user_sub": "إضافة حسابات طاقم التدريس واللجنة والمسؤولين",
+  "username_field": "اسم المستخدم (Username)",
+  "role_field": "الدور (ADMIN / EXAM_COMMITTEE / TEACHER / COUNSELOR)",
+  "create_account_action": "إنشاء الحساب 👤",
+  "registered_accounts_list": "قائمة الحسابات المسجلة",
+  "registered_accounts_sub": "المستخدمون الحاليون وأدوارهم بالمنظومة",
+  "security_audit_log": "سجل التدقيق الأمني 🔐",
+  "security_audit_sub": "سجل غير قابل للتعديل يوثق جميع التغييرات المنجزة بالنظام",
+  "operation": "العملية",
+  "recorded_details": "التفاصيل المسجلة"
 }

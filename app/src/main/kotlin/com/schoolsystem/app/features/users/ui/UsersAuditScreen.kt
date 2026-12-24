@@ -42,18 +42,18 @@ fun UsersAuditScreen(service: SchoolService) {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("إدارة المستخدمين وسجل التدقيق", "التحكم بصلاحيات الوصول ومتابعة السجل الأمني المشفّر")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("users_audit_management"), com.schoolsystem.app.core.i18n.I18n.t("users_audit_subtitle"))
 
-        SectionCard("إضافة مستخدم جديد للنظام", subtitle = "إضافة حسابات طاقم التدريس واللجنة والمسؤولين") {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_new_user"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_user_sub")) {
             FormRow {
-                TextEntry("اسم المستخدم (Username)", newUsername, { newUsername = it }, Modifier.weight(1f))
-                TextEntry("الاسم الكامل", newFullName, { newFullName = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("username_field"), newUsername, { newUsername = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("full_name"), newFullName, { newFullName = it }, Modifier.weight(1f))
             }
             FormRow {
-                PasswordEntry("كلمة المرور (8 أحرف على الأقل)", newUserPassword, { newUserPassword = it }, Modifier.weight(1f))
-                TextEntry("الدور (ADMIN / EXAM_COMMITTEE / TEACHER / COUNSELOR)", newUserRole, { newUserRole = it }, Modifier.weight(1f))
+                PasswordEntry(com.schoolsystem.app.core.i18n.I18n.t("password_min_8"), newUserPassword, { newUserPassword = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("role_field"), newUserRole, { newUserRole = it }, Modifier.weight(1f))
             }
-            ActionButton("إنشاء الحساب 👤") {
+            ActionButton(com.schoolsystem.app.core.i18n.I18n.t("create_account_action")) {
                 try {
                     service.createUser(newUsername, newUserPassword, newFullName, newUserRole.trim())
                     users = service.users()
@@ -67,15 +67,15 @@ fun UsersAuditScreen(service: SchoolService) {
             }
         }
 
-        SectionCard("قائمة الحسابات المسجلة (${users.size})", subtitle = "المستخدمون الحاليون وأدوارهم بالمنظومة") {
-            DataTableHeader(listOf("اسم المستخدم", "الاسم الكامل", "الدور الوظيفي"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("registered_accounts_list")} (${users.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("registered_accounts_sub")) {
+            DataTableHeader(listOf(com.schoolsystem.app.core.i18n.I18n.t("username"), com.schoolsystem.app.core.i18n.I18n.t("full_name"), com.schoolsystem.app.core.i18n.I18n.t("job_role")))
             users.forEachIndexed { index, user ->
                 DataLine(listOf(user.username, user.fullName, user.role), isEven = index % 2 == 1)
             }
         }
 
-        SectionCard("سجل التدقيق الأمني 🔐 (${entries.size})", subtitle = "سجل غير قابل للتعديل يوثق جميع التغييرات المنجزة بالنظام") {
-            DataTableHeader(listOf("الوقت", "المستخدم", "العملية", "التفاصيل المسجلة"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("security_audit_log")} (${entries.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("security_audit_sub")) {
+            DataTableHeader(listOf(com.schoolsystem.app.core.i18n.I18n.t("time"), com.schoolsystem.app.core.i18n.I18n.t("username"), com.schoolsystem.app.core.i18n.I18n.t("operation"), com.schoolsystem.app.core.i18n.I18n.t("recorded_details")))
             entries.forEachIndexed { index, entry ->
                 DataLine(listOf(entry.createdAt, entry.username, entry.action, entry.details), isEven = index % 2 == 1)
             }
