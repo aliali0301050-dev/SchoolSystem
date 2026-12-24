@@ -251,7 +251,6 @@ namespace SchoolSystemInstaller
                     }
                     catch (Exception dlEx)
                     {
-                        // Offline or network error prompt
                         DialogResult pickRes = MessageBox.Show(
                             "تعذر الاتصال بـ GitHub لتنزيل حزمة التثبيت تلقائياً (" + dlEx.Message + ").\n\nهل تريد تحديد ملف SchoolSystem_Portable.zip يدوياً من جهازك؟",
                             "تنبيه الاتصال الشبكي",
@@ -314,28 +313,32 @@ namespace SchoolSystemInstaller
                         try { File.SetAttributes(f, FileAttributes.Normal); } catch {}
                     }
 
-                    // Create Desktop Shortcut
+                    // Create Desktop Shortcut (ASCII safe name for universal Windows compatibility)
                     if (desktopShortcutCheckBox.Checked)
                     {
-                        CreateShortcut(
-                            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "نظام إدارة المدرسة.lnk"),
+                        string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+                        SafeCreateShortcut(
+                            Path.Combine(desktopPath, "SchoolSystem.lnk"),
                             Path.Combine(installPath, "SchoolSystem.exe"),
-                            installPath
+                            installPath,
+                            "نظام إدارة المدرسة"
                         );
                     }
 
                     // Create Start Menu Shortcuts
                     string startMenuFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "SchoolSystem");
-                    Directory.CreateDirectory(startMenuFolder);
-                    CreateShortcut(
-                        Path.Combine(startMenuFolder, "نظام إدارة المدرسة.lnk"),
+                    try { Directory.CreateDirectory(startMenuFolder); } catch {}
+                    SafeCreateShortcut(
+                        Path.Combine(startMenuFolder, "SchoolSystem.lnk"),
                         Path.Combine(installPath, "SchoolSystem.exe"),
-                        installPath
+                        installPath,
+                        "نظام إدارة المدرسة"
                     );
-                    CreateShortcut(
-                        Path.Combine(startMenuFolder, "إلغاء تثبيت نظام إدارة المدرسة.lnk"),
+                    SafeCreateShortcut(
+                        Path.Combine(startMenuFolder, "Uninstall.lnk"),
                         Path.Combine(installPath, "Uninstall.exe"),
-                        installPath
+                        installPath,
+                        "إلغاء تثبيت نظام إدارة المدرسة"
                     );
 
                     // Register Control Panel Add/Remove Programs
@@ -413,16 +416,24 @@ namespace SchoolSystemInstaller
             }
         }
 
-        private void CreateShortcut(string shortcutPath, string targetExePath, string workingDir)
+        private void SafeCreateShortcut(string shortcutPath, string targetExePath, string workingDir, string description = "")
         {
-            Type shellType = Type.GetTypeFromProgID("WScript.Shell");
-            dynamic shell = Activator.CreateInstance(shellType);
-            dynamic shortcut = shell.CreateShortcut(shortcutPath);
-            shortcut.TargetPath = targetExePath;
-            shortcut.WorkingDirectory = workingDir;
-            shortcut.IconLocation = targetExePath + ",0";
-            shortcut.Description = "نظام إدارة المدرسة المتكامل";
-            shortcut.Save();
+            try
+            {
+                Type shellType = Type.GetTypeFromProgID("WScript.Shell");
+                if (shellType == null) return;
+                dynamic shell = Activator.CreateInstance(shellType);
+                dynamic shortcut = shell.CreateShortcut(shortcutPath);
+                shortcut.TargetPath = targetExePath;
+                shortcut.WorkingDirectory = workingDir;
+                shortcut.IconLocation = targetExePath + ",0";
+                if (!string.IsNullOrEmpty(description))
+                {
+                    shortcut.Description = description;
+                }
+                shortcut.Save();
+            }
+            catch {}
         }
     }
 }
