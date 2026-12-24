@@ -86,7 +86,9 @@ data class GradeInput(
 
 data class GradeAssessment(
     val percentage: Double,
-    val suggestedGrade: String
+    val suggestedGrade: String,
+    val usLetterGrade: String = "",
+    val gpa: Double = 0.0
 )
 
 data class DropoutAssessment(
