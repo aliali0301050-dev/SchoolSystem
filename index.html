@@ -474,7 +474,7 @@
                 <div class="feature-card">
                     <div class="feature-icon">📊</div>
                     <h3 id="f1Title">تقارير ومؤشرات فورية</h3>
-                    <p id="f1Desc">متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التتقرير الفورية كملفات Excel و PDF.</p>
+                    <p id="f1Desc">متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">👨‍🎓</div>
@@ -547,10 +547,10 @@
     </footer>
 
     <!-- Interactive i18n Script -->
-    <script>
         const i18n = {
             ar: {
                 dir: "rtl",
+                pageTitle: "نظام إدارة المدرسة المتكامل — SchoolSystem",
                 langBtn: "English",
                 navDownload: "تنزيل المثبّت",
                 badgeText: "الإصدار المستقر v1.0.1 متاح الآن",
@@ -563,7 +563,7 @@
                 featuresTitle: "كل ما تحتاجه لإدارة مدرسية ناجحة",
                 featuresDesc: "صُمم النظام ليلبي كافة متطلبات الإدارة المدرسية الحديثة بكفاءة عالية وأمان أوفلاين كامل",
                 f1Title: "تقارير ومؤشرات فورية",
-                f1Desc: "متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقرير الفورية كملفات Excel و PDF.",
+                f1Desc: "متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.",
                 f2Title: "إدارة الشؤون والطلاب",
                 f2Desc: "سجلات شاملة للطلاب، متابعة السلوك، العيادة الطبية، والجداول الدراسية لكل مرحلة.",
                 f3Title: "حفظ أوفلاين وأمان عالي",
@@ -589,6 +589,7 @@
             },
             en: {
                 dir: "ltr",
+                pageTitle: "Integrated School Management System — SchoolSystem",
                 langBtn: "العربية",
                 navDownload: "Download Installer",
                 badgeText: "Stable Release v1.0.1 Available Now",
@@ -633,6 +634,7 @@
             currentLang = currentLang === "ar" ? "en" : "ar";
             const data = i18n[currentLang];
 
+            document.title = data.pageTitle;
             document.documentElement.dir = data.dir;
             document.documentElement.lang = currentLang;
 
