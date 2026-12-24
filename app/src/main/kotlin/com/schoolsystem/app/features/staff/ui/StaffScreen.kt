@@ -59,26 +59,26 @@ fun StaffScreen() {
         modifier = Modifier.fillMaxWidth().padding(24.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("إدارة الكادر المدرسي", "إضافة وتعديل بيانات المعلمين والإداريين ومتابعة حالتهم الوظيفية")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("staff_management"), com.schoolsystem.app.core.i18n.I18n.t("staff_subtitle"))
 
         SectionCard(
-            title = if (editingId == null) "إضافة عضو كادر جديد" else "تعديل بيانات: $fullName",
-            subtitle = "أدخل الرقم الوظيفي والاسم والمسمى الوظيفي",
+            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_staff") else "تعديل بيانات: $fullName",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_staff_sub"),
             icon = if (editingId == null) Icons.Outlined.PersonAdd else Icons.Outlined.Edit
         ) {
             FormRow {
-                TextEntry("الرقم الوظيفي", staffNumber, { staffNumber = it }, Modifier.weight(0.9f))
-                TextEntry("الاسم الكامل", fullName, { fullName = it }, Modifier.weight(1.3f))
-                TextEntry("المسمى الوظيفي", roleTitle, { roleTitle = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("staff_number"), staffNumber, { staffNumber = it }, Modifier.weight(0.9f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), fullName, { fullName = it }, Modifier.weight(1.3f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("role_title"), roleTitle, { roleTitle = it }, Modifier.weight(1f))
             }
             FormRow {
-                TextEntry("القسم / الاختصاص", department, { department = it }, Modifier.weight(1f))
-                TextEntry("رقم الهاتف", phone, { phone = it }, Modifier.weight(1f))
-                TextEntry("البريد الإلكتروني", email, { email = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("department_specialty"), department, { department = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("phone_number"), phone, { phone = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("email"), email, { email = it }, Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ActionButton(
-                    label = if (editingId == null) "حفظ الموظف" else "حفظ التعديلات",
+                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_employee") else "حفظ التعديلات",
                     icon = Icons.Outlined.Save,
                     enabled = staffNumber.isNotBlank() && fullName.isNotBlank()
                 ) {
@@ -107,32 +107,32 @@ fun StaffScreen() {
                     }
                 }
                 if (editingId != null) {
-                    ActionButton("إلغاء", isSecondary = true, icon = Icons.Outlined.Clear) { clearForm() }
+                    ActionButton(com.schoolsystem.app.core.i18n.I18n.t("cancel"), isSecondary = true, icon = Icons.Outlined.Clear) { clearForm() }
                 }
             }
         }
 
         SectionCard(
-            title = "قائمة الكادر (${staffList.size})",
-            subtitle = "البيانات المسجلة في قاعدة البيانات",
+            title = "${com.schoolsystem.app.core.i18n.I18n.t("staff_list")} (${staffList.size})",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("saved_records_db"),
             icon = Icons.Outlined.Badge
         ) {
-            TextEntry("بحث في الكادر", search, { search = it }, Modifier.fillMaxWidth(), placeholder = "اكتب اسم الموظف أو الرقم الوظيفي...")
+            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("search_staff"), search, { search = it }, Modifier.fillMaxWidth(), placeholder = com.schoolsystem.app.core.i18n.I18n.t("search_staff_placeholder"))
             val colors = MaterialTheme.colorScheme
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("الرقم", modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الاسم الكامل", modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("المسمى / القسم", modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الهاتف", modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الحالة", modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("تعديل", modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student_number"), modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("role_title"), modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("phone"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("status"), modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("edit"), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
             if (staffList.isEmpty()) {
-                EmptyStateBox("لا توجد سجلات مسجلة بعد في الكادر المدرسي", icon = Icons.Outlined.Badge)
+                EmptyStateBox(com.schoolsystem.app.core.i18n.I18n.t("no_activities_recorded"), icon = Icons.Outlined.Badge)
             } else {
                 staffList.forEach { staff ->
                     Row(
@@ -150,7 +150,7 @@ fun StaffScreen() {
                         )
                         Text(staff.phone.ifBlank { "—" }, modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.bodySmall)
                         Row(modifier = Modifier.weight(0.65f)) {
-                            StatusBadge(if (staff.active) "نشط" else "موقوف", if (staff.active) StatusType.SUCCESS else StatusType.WARNING)
+                            StatusBadge(if (staff.active) com.schoolsystem.app.core.i18n.I18n.t("active") else com.schoolsystem.app.core.i18n.I18n.t("suspended"), if (staff.active) StatusType.SUCCESS else StatusType.WARNING)
                         }
                         IconButton(modifier = Modifier.width(48.dp), onClick = {
                             editingId = staff.id
@@ -162,7 +162,7 @@ fun StaffScreen() {
                             email = staff.email
                             active = staff.active
                         }) {
-                            Icon(Icons.Outlined.Edit, contentDescription = "تعديل", tint = colors.primary)
+                            Icon(Icons.Outlined.Edit, contentDescription = com.schoolsystem.app.core.i18n.I18n.t("edit"), tint = colors.primary)
                         }
                     }
                     HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))

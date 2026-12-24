@@ -317,5 +317,18 @@
   "copy_text_clipboard": "Copy Text to Clipboard 📋",
   "sent_notifications_registry": "Sent Notifications Registry",
   "sent_notifications_sub": "Saved archive of notifications sent to parents",
-  "no_notifications_recorded": "No notifications recorded yet."
+  "no_notifications_recorded": "No notifications recorded yet.",
+  "staff_management": "School Staff Management",
+  "staff_subtitle": "Add and edit teacher and staff records and monitor employment status",
+  "add_new_staff": "Add New Staff Member",
+  "add_staff_sub": "Enter staff number, name, and role title",
+  "staff_number": "Staff Number",
+  "role_title": "Role Title",
+  "department_specialty": "Department / Specialty",
+  "save_employee": "Save Employee",
+  "staff_list": "Staff List",
+  "search_staff": "Search staff",
+  "search_staff_placeholder": "Type staff name or number...",
+  "phone": "Phone",
+  "suspended": "Suspended"
 }

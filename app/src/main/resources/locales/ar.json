@@ -317,5 +317,18 @@
   "copy_text_clipboard": "نسخ النص للحافظة 📋",
   "sent_notifications_registry": "سجل الإشعارات المرسلة",
   "sent_notifications_sub": "الأرشيف المحفوظ لقاعدة البيانات للإشعارات الموجهة لأولياء الأمور",
-  "no_notifications_recorded": "لا توجد إشعارات مسجلة بعد."
+  "no_notifications_recorded": "لا توجد إشعارات مسجلة بعد.",
+  "staff_management": "إدارة الكادر المدرسي",
+  "staff_subtitle": "إضافة وتعديل بيانات المعلمين والإداريين ومتابعة حالتهم الوظيفية",
+  "add_new_staff": "إضافة عضو كادر جديد",
+  "add_staff_sub": "أدخل الرقم الوظيفي والاسم والمسمى الوظيفي",
+  "staff_number": "الرقم الوظيفي",
+  "role_title": "المسمى الوظيفي",
+  "department_specialty": "القسم / الاختصاص",
+  "save_employee": "حفظ الموظف",
+  "staff_list": "قائمة الكادر",
+  "search_staff": "بحث في الكادر",
+  "search_staff_placeholder": "اكتب اسم الموظف أو الرقم الوظيفي...",
+  "phone": "الهاتف",
+  "suspended": "موقوف"
 }
