@@ -38,6 +38,7 @@ private const val PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEA9URWjEr7IObSFoeEzwIaL/PcePnx
 
 fun main() {
     try {
+        I18n.initialize()
         if (!checkOrActivateLicense()) return
 
         val container = AppContainer()
@@ -68,9 +69,9 @@ fun main() {
 
 private fun logStartupException(e: Throwable) {
     try {
-        val appDataDir = File(System.getProperty("user.home"), ".schoolsystem")
-        appDataDir.mkdirs()
-        val logFile = File(appDataDir, "startup_error.log")
+        val logsDir = com.schoolsystem.app.core.config.AppConfig.logsDirectory.toFile()
+        logsDir.mkdirs()
+        val logFile = File(logsDir, "startup_error.log")
         logFile.writeText("=== Crash Report ${java.time.LocalDateTime.now()} ===\n" + e.stackTraceToString())
     } catch (_: Exception) {}
 }

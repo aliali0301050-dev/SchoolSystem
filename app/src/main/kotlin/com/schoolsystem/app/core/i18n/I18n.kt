@@ -133,12 +133,21 @@ object I18n {
         } catch (_: Exception) {}
     }
 
+    fun initialize() {
+        loadSettingsAndLocales()
+    }
+
     private fun parseSimpleJsonMap(json: String): Map<String, String> {
         val result = mutableMapOf<String, String>()
-        val regex = Regex("\"([^\"]+)\"\\s*:\\s*\"([^\"]*)\"")
+        val regex = Regex("\"([^\"]+)\"\\s*:\\s*\"((?:\\\\\"|[^\"])*)\"")
         regex.findAll(json).forEach { match ->
             val key = match.groupValues[1]
             val value = match.groupValues[2]
+                .replace("\\\"", "\"")
+                .replace("\\n", "\n")
+                .replace("\\r", "\r")
+                .replace("\\t", "\t")
+                .replace("\\\\", "\\")
             result[key] = value
         }
         return result
