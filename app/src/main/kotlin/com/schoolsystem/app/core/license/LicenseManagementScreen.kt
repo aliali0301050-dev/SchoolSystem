@@ -334,20 +334,20 @@ fun LicenseManagementDialog(
                                                     color = accentGreen
                                                 )
                                             } else {
-                                                InlineActionLink("إنعاش", accentGreen) { refreshLicense() }
+                                                InlineActionLink(com.schoolsystem.app.core.i18n.I18n.t("refresh_license"), accentGreen) { refreshLicense() }
                                             }
                                             InlineActionLink(
-                                                if (showKeyInput) com.schoolsystem.app.core.i18n.I18n.t("cancel") else "تغيير الرخصة",
+                                                if (showKeyInput) com.schoolsystem.app.core.i18n.I18n.t("cancel") else com.schoolsystem.app.core.i18n.I18n.t("change_license"),
                                                 accentGreen
                                             ) {
                                                 showKeyInput = !showKeyInput
                                                 errorMessage = null
                                             }
-                                            InlineActionLink("إنهاء", accentRed) { confirmEnd = true }
+                                            InlineActionLink(com.schoolsystem.app.core.i18n.I18n.t("end_subscription"), accentRed) { confirmEnd = true }
                                         }
                                         else -> {
                                             Text(
-                                                text = "لا توجد رخصة مفعلة",
+                                                text = com.schoolsystem.app.core.i18n.I18n.t("no_active_license"),
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 color = colors.onSurfaceVariant
                                             )
@@ -358,7 +358,7 @@ fun LicenseManagementDialog(
                                                     color = accentGreen
                                                 )
                                             } else {
-                                                InlineActionLink("إنعاش", accentGreen) { refreshLicense() }
+                                                InlineActionLink(com.schoolsystem.app.core.i18n.I18n.t("refresh_license"), accentGreen) { refreshLicense() }
                                             }
                                         }
                                     }
@@ -367,10 +367,10 @@ fun LicenseManagementDialog(
                                 val remainingText = when (status) {
                                     is LicenseStatus.Active -> {
                                         val left = status.daysLeft
-                                        if (left == null) "ترخيص دائم (مدى الحياة)"
-                                        else "أيام باقية ${maxOf(0L, left)}"
+                                        if (left == null) com.schoolsystem.app.core.i18n.I18n.t("lifetime_license")
+                                        else com.schoolsystem.app.core.i18n.I18n.t("days_remaining_val", maxOf(0L, left))
                                     }
-                                    is LicenseStatus.Trial -> "أيام باقية ${status.daysRemaining} (فترة تجريبية)"
+                                    is LicenseStatus.Trial -> com.schoolsystem.app.core.i18n.I18n.t("trial_period_parenthesis", status.daysRemaining)
                                     is LicenseStatus.Rejected -> status.reason
                                     null -> ""
                                 }
@@ -383,7 +383,7 @@ fun LicenseManagementDialog(
                                 }
                                 if (lastCheckedAt != null) {
                                     Text(
-                                        text = "آخر تحقق من ملف الترخيص: $lastCheckedAt",
+                                        text = com.schoolsystem.app.core.i18n.I18n.t("last_checked_at", lastCheckedAt!!),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.75f)
                                     )
@@ -458,9 +458,9 @@ fun LicenseManagementDialog(
                                 modifier = Modifier.width(120.dp)
                             )
                             val expiryText = when (status) {
-                                is LicenseStatus.Active -> if (status.payload.isLifetime) "مدى الحياة" else status.payload.expiry
+                                is LicenseStatus.Active -> if (status.payload.isLifetime) com.schoolsystem.app.core.i18n.I18n.t("lifetime") else status.payload.expiry
                                 is LicenseStatus.Trial -> status.firstRunDate.plusDays(14).toString()
-                                is LicenseStatus.Rejected, null -> "غير محدد"
+                                is LicenseStatus.Rejected, null -> com.schoolsystem.app.core.i18n.I18n.t("unspecified")
                             }
                             Text(
                                 text = expiryText,
@@ -526,7 +526,7 @@ fun LicenseManagementDialog(
                         // Collapsible Instructions
                         if (showInstructions) {
                             Text(
-                                text = "أرسل بصمة الجهاز عبر الواتساب للحصول على مفتاح التفعيل أو التجديد، ثم الصقه واضغط «تفعيل».",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("license_instructions"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colors.onSurfaceVariant
                             )
@@ -551,7 +551,7 @@ fun LicenseManagementDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = if (showInstructions) "إخفاء التعليمات" else "التعليمات",
+                            text = if (showInstructions) com.schoolsystem.app.core.i18n.I18n.t("hide_instructions") else com.schoolsystem.app.core.i18n.I18n.t("instructions"),
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.onSurfaceVariant,
                             textDecoration = TextDecoration.Underline
@@ -568,7 +568,7 @@ fun LicenseManagementDialog(
                         contentPadding = PaddingValues(horizontal = 34.dp, vertical = 10.dp),
                         modifier = Modifier.align(Alignment.Center)
                     ) {
-                        Text("إغلاق", fontWeight = FontWeight.SemiBold)
+                        Text(com.schoolsystem.app.core.i18n.I18n.t("close"), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -578,8 +578,8 @@ fun LicenseManagementDialog(
     if (confirmEnd) {
         AlertDialog(
             onDismissRequest = { confirmEnd = false },
-            title = { Text("إنهاء الاشتراك", fontWeight = FontWeight.Bold) },
-            text = { Text("هل تريد إزالة مفتاح الرخصة من هذا الجهاز؟ لن تُحذف أي بيانات من المدرسة.") },
+            title = { Text(com.schoolsystem.app.core.i18n.I18n.t("end_subscription_title"), fontWeight = FontWeight.Bold) },
+            text = { Text(com.schoolsystem.app.core.i18n.I18n.t("end_subscription_confirm")) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -588,12 +588,12 @@ fun LicenseManagementDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = accentRed)
                 ) {
-                    Text("إنهاء الاشتراك")
+                    Text(com.schoolsystem.app.core.i18n.I18n.t("end_subscription"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmEnd = false }) {
-                    Text("إلغاء")
+                    Text(com.schoolsystem.app.core.i18n.I18n.t("cancel"))
                 }
             }
         )

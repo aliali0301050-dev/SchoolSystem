@@ -19,10 +19,17 @@ fun ExamsScreen() {
         modifier = Modifier.fillMaxWidth().padding(20.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("جداول الامتحانات", "عرض جداول الامتحانات الشهرية والنهائية والقاعات الامتحانية محلياً")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("exams_schedule"), com.schoolsystem.app.core.i18n.I18n.t("exams_subtitle"))
 
-        SectionCard("جدول الامتحانات المركزية (${exams.size})", subtitle = "المواعيد، المواد، والقاعات الامتحانية") {
-            DataTableHeader(listOf("تاريخ الامتحان", "اليوم", "المادة", "الصف", "الوقت", "القاعة"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("central_exams_schedule")} (${exams.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("exam_dates_subjects_halls")) {
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("exam_date"),
+                com.schoolsystem.app.core.i18n.I18n.t("day"),
+                com.schoolsystem.app.core.i18n.I18n.t("subject"),
+                com.schoolsystem.app.core.i18n.I18n.t("grade_level"),
+                com.schoolsystem.app.core.i18n.I18n.t("time"),
+                com.schoolsystem.app.core.i18n.I18n.t("hall")
+            ))
             exams.forEachIndexed { index, exam ->
                 DataLine(
                     listOf(
@@ -37,7 +44,7 @@ fun ExamsScreen() {
                 )
             }
             if (exams.isEmpty()) {
-                DataLine(listOf("لا توجد امتحانات مسجلة بالجدول بعد", "", "", "", "", ""), isEven = false)
+                DataLine(listOf(com.schoolsystem.app.core.i18n.I18n.t("no_exams_recorded"), "", "", "", "", ""), isEven = false)
             }
         }
     }

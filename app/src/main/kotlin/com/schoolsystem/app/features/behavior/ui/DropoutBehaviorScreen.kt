@@ -62,10 +62,16 @@ fun DropoutBehaviorScreen(service: SchoolService) {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("السلوك ومؤشرات الانقطاع", "رصد الملاحظات السلوكية والتنبؤ المبكر بنسب التسرب")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("behavior_management"), com.schoolsystem.app.core.i18n.I18n.t("behavior_subtitle"))
 
-        SectionCard("مؤشر متابعة الغياب والتسرب", subtitle = "نظام الذكاء التحليلي للتنبؤ بالطلاب الأكثر عرضة للتسرب") {
-            DataTableHeader(listOf("الطالب", "أيام الغياب", "أيام مسجلة", "مؤشر الخطر", "الحالة التقديرية"))
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("absence_tracking_index"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("absence_tracking_sub")) {
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("student"),
+                com.schoolsystem.app.core.i18n.I18n.t("absent_days"),
+                com.schoolsystem.app.core.i18n.I18n.t("recorded_days"),
+                com.schoolsystem.app.core.i18n.I18n.t("risk_index"),
+                com.schoolsystem.app.core.i18n.I18n.t("estimated_status")
+            ))
             riskRows.forEachIndexed { index, row ->
                 DataLine(
                     listOf(
@@ -86,17 +92,17 @@ fun DropoutBehaviorScreen(service: SchoolService) {
             )
         }
 
-        SectionCard("إضافة سجل سلوكي جديد", subtitle = "تسجيل ملاحظات الإرشاد الطلابي والتعزيز السلوكي") {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_behavior_record"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_behavior_sub")) {
             FormRow {
                 StudentPicker(students, selectedStudent) { selectedStudent = it.id }
-                TextEntry("التاريخ (YYYY-MM-DD)", date, { date = it }, Modifier.weight(1f))
-                TextEntry("الفئة (إيجابي/سلبي)", category, { category = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("date"), date, { date = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("behavior_category"), category, { category = it }, Modifier.weight(1f))
             }
             FormRow {
-                TextEntry("التفاصيل والملاحظات", details, { details = it }, Modifier.weight(2f))
-                TextEntry("النقاط (+/-)", points, { points = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("details_and_notes"), details, { details = it }, Modifier.weight(2f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("points_plus_minus"), points, { points = it }, Modifier.weight(1f))
             }
-            ActionButton("حفظ السجل السلوكي 📌") {
+            ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_behavior_record")) {
                 try {
                     val studentId = checkNotNull(selectedStudent) { "اختر طالباً أولاً" }
                     service.addBehavior(studentId, date, category, details, points.toInt())
@@ -110,8 +116,14 @@ fun DropoutBehaviorScreen(service: SchoolService) {
             }
         }
 
-        SectionCard("السجلات السلوكية المسجلة ($totalRecords)", subtitle = "الأرشيف السلوكي للطلاب") {
-            DataTableHeader(listOf("الطالب", "التاريخ", "الفئة", "التفاصيل", "النقاط"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("behavior_registry")} ($totalRecords)", subtitle = com.schoolsystem.app.core.i18n.I18n.t("behavior_registry_sub")) {
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("student"),
+                com.schoolsystem.app.core.i18n.I18n.t("date"),
+                com.schoolsystem.app.core.i18n.I18n.t("category"),
+                com.schoolsystem.app.core.i18n.I18n.t("details"),
+                com.schoolsystem.app.core.i18n.I18n.t("points")
+            ))
             records.forEachIndexed { index, it ->
                 DataLine(listOf(it.studentName, it.date, it.category, it.details, it.points.toString()), isEven = index % 2 == 1)
             }

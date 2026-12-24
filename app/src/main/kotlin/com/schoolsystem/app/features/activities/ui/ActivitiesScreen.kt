@@ -44,19 +44,19 @@ fun ActivitiesScreen() {
         modifier = Modifier.fillMaxWidth().padding(24.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("الأنشطة والفعاليات المدرسية", "تنظيم وتوثيق الأنشطة الرياضية والثقافية والعلمية")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("activities_events"), com.schoolsystem.app.core.i18n.I18n.t("activities_subtitle"))
 
-        SectionCard("إضافة نشاط جديد", subtitle = "سجّل الفعالية وموعدها ومكانها", icon = Icons.Outlined.Add) {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_new_activity"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_activity_sub"), icon = Icons.Outlined.Add) {
             FormRow {
-                TextEntry("عنوان النشاط", title, { title = it }, Modifier.weight(1.4f))
-                TextEntry("التصنيف", category, { category = it }, Modifier.weight(0.8f))
-                TextEntry("التاريخ (YYYY-MM-DD)", date, { date = it }, Modifier.weight(0.9f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("activity_title"), title, { title = it }, Modifier.weight(1.4f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("category"), category, { category = it }, Modifier.weight(0.8f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("date_yyyymmdd"), date, { date = it }, Modifier.weight(0.9f))
             }
             FormRow {
-                TextEntry("المكان", location, { location = it }, Modifier.weight(1f))
-                TextEntry("الوصف", description, { description = it }, Modifier.weight(1.6f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("location"), location, { location = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("description"), description, { description = it }, Modifier.weight(1.6f))
             }
-            ActionButton("حفظ النشاط", icon = Icons.Outlined.Add, enabled = title.isNotBlank()) {
+            ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_activity"), icon = Icons.Outlined.Add, enabled = title.isNotBlank()) {
                 scope.launch {
                     runCatching {
                         withContext(Dispatchers.IO) {
@@ -77,21 +77,21 @@ fun ActivitiesScreen() {
             }
         }
 
-        SectionCard("قائمة الأنشطة والفعاليات (${activities.size})", subtitle = "السجل المحفوظ في قاعدة البيانات", icon = Icons.Outlined.EmojiEvents) {
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("activities_list")} (${activities.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("saved_records_db"), icon = Icons.Outlined.EmojiEvents) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("العنوان", modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("التصنيف", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("التاريخ", modifier = Modifier.weight(0.85f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("المكان", modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الوصف", modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الحالة", modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("title"), modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("category"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("date"), modifier = Modifier.weight(0.85f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("location"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("description"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("status"), modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
             if (activities.isEmpty()) {
-                EmptyStateBox("لا توجد أنشطة مسجلة بعد", icon = Icons.Outlined.EmojiEvents)
+                EmptyStateBox(com.schoolsystem.app.core.i18n.I18n.t("no_activities_recorded"), icon = Icons.Outlined.EmojiEvents)
             } else {
                 activities.forEach { act ->
                     Row(
@@ -105,7 +105,7 @@ fun ActivitiesScreen() {
                         Text(act.location.ifBlank { "—" }, modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.bodySmall)
                         Text(act.description.ifBlank { "—" }, modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         Row(modifier = Modifier.weight(0.65f)) {
-                            StatusBadge(if (act.active) "نشط" else "منتهي", if (act.active) StatusType.SUCCESS else StatusType.INFO)
+                            StatusBadge(if (act.active) com.schoolsystem.app.core.i18n.I18n.t("active") else com.schoolsystem.app.core.i18n.I18n.t("ended"), if (act.active) StatusType.SUCCESS else StatusType.INFO)
                         }
                     }
                     HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))
