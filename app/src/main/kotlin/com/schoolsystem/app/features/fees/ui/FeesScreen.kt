@@ -106,8 +106,8 @@ fun FeesScreen(currentUser: User? = null) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         PageHeader(
-            title = "إدارة الرسوم والأقساط الدراسية",
-            subtitle = "تحديد الأقساط المستحقة، تسجيل المدفوعات، ومتابعة الإيصالات المالية"
+            title = com.schoolsystem.app.core.i18n.I18n.t("fees_management"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("fees_subtitle")
         )
 
         Row(
@@ -115,15 +115,15 @@ fun FeesScreen(currentUser: User? = null) {
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             KpiStatCard(
-                label = "إجمالي المستحقات",
+                label = com.schoolsystem.app.core.i18n.I18n.t("total_dues"),
                 value = "${"%,.0f".format(totalDueSum)} د.ع",
-                badgeText = "${accounts.size} حساب",
+                badgeText = com.schoolsystem.app.core.i18n.I18n.t("account_count", accounts.size),
                 badgeType = StatusType.INFO,
                 accentColor = colors.primary,
                 icon = Icons.Outlined.AccountBalanceWallet
             )
             KpiStatCard(
-                label = "إجمالي المحصّل",
+                label = com.schoolsystem.app.core.i18n.I18n.t("total_collected"),
                 value = "${"%,.0f".format(totalPaidSum)} د.ع",
                 badgeText = if (totalDueSum > 0) "${((totalPaidSum / totalDueSum) * 100).toInt().coerceIn(0, 100)}%" else "0%",
                 badgeType = StatusType.SUCCESS,
@@ -131,9 +131,9 @@ fun FeesScreen(currentUser: User? = null) {
                 icon = Icons.Outlined.Payments
             )
             KpiStatCard(
-                label = "الرصيد المتبقي",
+                label = com.schoolsystem.app.core.i18n.I18n.t("remaining_balance"),
                 value = "${"%,.0f".format(totalBalanceSum)} د.ع",
-                badgeText = if (totalBalanceSum > 0) "مستحق التحصيل" else "مكتمل",
+                badgeText = if (totalBalanceSum > 0) com.schoolsystem.app.core.i18n.I18n.t("pending_collection") else com.schoolsystem.app.core.i18n.I18n.t("completed"),
                 badgeType = if (totalBalanceSum > 0) StatusType.WARNING else StatusType.SUCCESS,
                 accentColor = Color(0xFFD97706),
                 icon = Icons.Outlined.AttachMoney
@@ -141,20 +141,20 @@ fun FeesScreen(currentUser: User? = null) {
         }
 
         SectionCard(
-            title = "تحديث القسط أو تسجيل دفعة مالية",
-            subtitle = "اختر الطالب لتحديد قيمة القسط السنوي أو تسجيل وصل قبض جديد",
+            title = com.schoolsystem.app.core.i18n.I18n.t("update_tuition_or_payment"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("update_tuition_sub"),
             icon = Icons.Outlined.Payments
         ) {
             FormRow {
                 StudentPicker(students, selectedStudentId) { selectedStudentId = it.id }
                 TextEntry(
-                    label = "القسط المستحق (د.ع)",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("tuition_due_iqd"),
                     value = dueAmountText,
                     onValueChange = { dueAmountText = it },
                     placeholder = "مثال: 500000",
                     modifier = Modifier.weight(1f)
                 )
-                ActionButton("حفظ القسط", icon = Icons.Outlined.Save) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_tuition"), icon = Icons.Outlined.Save) {
                     val sid = selectedStudentId
                     val due = dueAmountText.toDoubleOrNull()
                     if (sid == null || due == null || due < 0.0) {
@@ -192,26 +192,26 @@ fun FeesScreen(currentUser: User? = null) {
 
             FormRow {
                 TextEntry(
-                    label = "مبلغ الدفعة (د.ع)",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("payment_amount"),
                     value = payAmountText,
                     onValueChange = { payAmountText = it },
                     placeholder = "مثال: 150000",
                     modifier = Modifier.weight(1f)
                 )
                 TextEntry(
-                    label = "رقم الوصل",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("receipt_number"),
                     value = receiptNumber,
                     onValueChange = { receiptNumber = it },
                     modifier = Modifier.weight(1f)
                 )
                 TextEntry(
-                    label = "ملاحظة (اختياري)",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("payment_note"),
                     value = paymentNote,
                     onValueChange = { paymentNote = it },
                     placeholder = "القسط الأول...",
                     modifier = Modifier.weight(1.2f)
                 )
-                ActionButton("تسجيل دفعة", icon = Icons.Outlined.ReceiptLong) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("record_payment"), icon = Icons.Outlined.ReceiptLong) {
                     val sid = selectedStudentId
                     val amt = payAmountText.toDoubleOrNull()
                     if (sid == null || amt == null || amt <= 0.0 || receiptNumber.isBlank()) {
@@ -258,20 +258,26 @@ fun FeesScreen(currentUser: User? = null) {
         }
 
         SectionCard(
-            title = "حسابات الطلاب المالية (${accounts.size})",
-            subtitle = "ملخص المستحقات والمدفوعات والأرصدة المتبقية",
+            title = "${com.schoolsystem.app.core.i18n.I18n.t("student_financial_accounts")} (${accounts.size})",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("student_financial_sub"),
             icon = Icons.Outlined.AccountBalanceWallet
         ) {
             TextEntry(
-                label = "بحث بالاسم أو الرقم المدرسي",
+                label = com.schoolsystem.app.core.i18n.I18n.t("search_students"),
                 value = search,
                 onValueChange = { search = it },
                 placeholder = "اكتب اسم الطالب أو رقمه...",
                 modifier = Modifier.fillMaxWidth()
             )
-            DataTableHeader(listOf("اسم الطالب", "إجمالي المستحق", "المدفوع", "المتبقي", "الحالة"))
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("student_name_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("total_due_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("paid_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("remaining_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("status_col")
+            ))
             if (accounts.isEmpty()) {
-                EmptyStateBox("لا توجد حسابات مالية مطابقة", icon = Icons.Outlined.AccountBalanceWallet)
+                EmptyStateBox(com.schoolsystem.app.core.i18n.I18n.t("no_financial_accounts"), icon = Icons.Outlined.AccountBalanceWallet)
             } else {
                 accounts.forEach { acc ->
                     Row(
@@ -287,9 +293,9 @@ fun FeesScreen(currentUser: User? = null) {
                         Text("${"%,.0f".format(acc.balance)} د.ع", modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
                         Row(modifier = Modifier.weight(1f)) {
                             val (statusText, statusType) = when {
-                                acc.totalDue <= 0.0 && acc.totalPaid <= 0.0 -> "غير محدد" to StatusType.INFO
-                                acc.balance <= 0.0 -> "مسدد بالكامل" to StatusType.SUCCESS
-                                else -> "متبقي" to StatusType.WARNING
+                                acc.totalDue <= 0.0 && acc.totalPaid <= 0.0 -> com.schoolsystem.app.core.i18n.I18n.t("unspecified") to StatusType.INFO
+                                acc.balance <= 0.0 -> com.schoolsystem.app.core.i18n.I18n.t("fully_paid") to StatusType.SUCCESS
+                                else -> com.schoolsystem.app.core.i18n.I18n.t("remaining") to StatusType.WARNING
                             }
                             StatusBadge(statusText, statusType)
                         }
@@ -300,15 +306,22 @@ fun FeesScreen(currentUser: User? = null) {
         }
 
         SectionCard(
-            title = "سجل الإيصالات والمدفوعات الأخيرة (${payments.size})",
-            subtitle = "أحدث عمليات القبض الموثقة في النظام",
+            title = "${com.schoolsystem.app.core.i18n.I18n.t("recent_receipts_registry")} (${payments.size})",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("recent_receipts_sub"),
             icon = Icons.Outlined.ReceiptLong
         ) {
-            DataTableHeader(listOf("رقم الوصل", "الطالب", "المبلغ", "التاريخ", "بواسطة", "ملاحظة"))
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("receipt_no_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("student_name_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("amount_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("date_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("by_col"),
+                com.schoolsystem.app.core.i18n.I18n.t("note_col")
+            ))
             if (payments.isEmpty()) {
                 EmptyStateBox(
-                    title = "لا توجد مدفوعات مسجلة بعد",
-                    subtitle = "ستظهر إيصالات الدفع هنا فور تسجيل أول دفعة مالية",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("no_payments_recorded"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_payments_sub"),
                     icon = Icons.Outlined.ReceiptLong
                 )
             } else {

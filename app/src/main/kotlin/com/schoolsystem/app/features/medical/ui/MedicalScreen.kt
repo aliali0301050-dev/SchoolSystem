@@ -23,14 +23,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val recordTypes = listOf(
-    "VISIT" to "زيارة",
-    "MEDICATION" to "دواء",
-    "INJURY" to "إصابة",
-    "ALLERGY" to "حساسية",
-    "CHRONIC" to "حالة مزمنة"
-)
-
 @Composable
 fun MedicalScreen() {
     val repository = remember { MedicalRepository() }
@@ -59,17 +51,27 @@ fun MedicalScreen() {
     }
 
     val colors = MaterialTheme.colorScheme
+    val currentLang = com.schoolsystem.app.core.i18n.I18n.currentLanguage
+    val recordTypes = remember(currentLang) {
+        listOf(
+            "VISIT" to com.schoolsystem.app.core.i18n.I18n.t("visit"),
+            "MEDICATION" to com.schoolsystem.app.core.i18n.I18n.t("medication"),
+            "INJURY" to com.schoolsystem.app.core.i18n.I18n.t("injury"),
+            "ALLERGY" to com.schoolsystem.app.core.i18n.I18n.t("allergy"),
+            "CHRONIC" to com.schoolsystem.app.core.i18n.I18n.t("chronic")
+        )
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth().padding(24.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("العيادة الطبية", "توثيق الزيارات والحالات الصحية والإصابات للطلاب محلياً")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("medical_clinic"), com.schoolsystem.app.core.i18n.I18n.t("medical_subtitle"))
 
-        SectionCard("إضافة سجل طبي جديد", subtitle = "اختر الطالب ونوع الحالة وتفاصيل العلاج", icon = Icons.Outlined.Add) {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_new_medical_record"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_medical_sub"), icon = Icons.Outlined.Add) {
             FormRow {
                 StudentPicker(students, selectedStudentId) { selectedStudentId = it.id }
-                TextEntry("التاريخ (YYYY-MM-DD)", recordDate, { recordDate = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("date_yyyymmdd"), recordDate, { recordDate = it }, Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 recordTypes.forEach { (key, label) ->
@@ -77,15 +79,15 @@ fun MedicalScreen() {
                 }
             }
             FormRow {
-                TextEntry("التفاصيل", details, { details = it }, Modifier.weight(1.3f))
-                TextEntry("العلاج / الإجراء", treatment, { treatment = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("details"), details, { details = it }, Modifier.weight(1.3f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("treatment"), treatment, { treatment = it }, Modifier.weight(1f))
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Checkbox(checked = confidential, onCheckedChange = { confidential = it })
-                Text("سجل سري")
+                Text(com.schoolsystem.app.core.i18n.I18n.t("confidential_record"))
                 Spacer(Modifier.weight(1f))
                 ActionButton(
-                    label = "حفظ السجل الطبي",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("save_medical_record"),
                     icon = Icons.Outlined.Add,
                     enabled = selectedStudentId != null && details.isNotBlank()
                 ) {
@@ -110,22 +112,22 @@ fun MedicalScreen() {
             }
         }
 
-        SectionCard("سجلات العيادة (${records.size})", subtitle = "الأرشيف الطبي المحفوظ", icon = Icons.Outlined.LocalHospital) {
-            TextEntry("بحث في السجلات الطبية", search, { search = it }, Modifier.fillMaxWidth(), placeholder = "ابحث باسم الطالب أو التفاصيل...")
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("clinic_records")} (${records.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("clinic_records_sub"), icon = Icons.Outlined.LocalHospital) {
+            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("search_medical_records"), search, { search = it }, Modifier.fillMaxWidth(), placeholder = "ابحث باسم الطالب أو التفاصيل...")
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("الطالب", modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("التاريخ", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("النوع", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("التفاصيل", modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("العلاج", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الخصوصية", modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student"), modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("date"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("type"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("details"), modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("treatment"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("privacy"), modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
             if (records.isEmpty()) {
-                EmptyStateBox("لا توجد سجلات طبية مسجلة بعد", icon = Icons.Outlined.LocalHospital)
+                EmptyStateBox(com.schoolsystem.app.core.i18n.I18n.t("no_medical_records"), icon = Icons.Outlined.LocalHospital)
             } else {
                 records.forEach { rec ->
                     val typeLabel = recordTypes.firstOrNull { it.first == rec.recordType }?.second ?: rec.recordType
@@ -140,7 +142,7 @@ fun MedicalScreen() {
                         Text(rec.details, modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.bodySmall)
                         Text(rec.treatment.ifBlank { "—" }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                         Row(modifier = Modifier.weight(0.65f)) {
-                            StatusBadge(if (rec.confidential) "سري" else "عام", if (rec.confidential) StatusType.WARNING else StatusType.SUCCESS)
+                            StatusBadge(if (rec.confidential) com.schoolsystem.app.core.i18n.I18n.t("confidential") else com.schoolsystem.app.core.i18n.I18n.t("public"), if (rec.confidential) StatusType.WARNING else StatusType.SUCCESS)
                         }
                     }
                     HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))
