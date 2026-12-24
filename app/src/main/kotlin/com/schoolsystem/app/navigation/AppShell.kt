@@ -246,7 +246,7 @@ fun AppShell(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "النسخة التجريبية — متبقي ${currentLicense.daysRemaining} يوماً على فترة التقييم",
+                                        text = I18n.t("trial_period_banner", currentLicense.daysRemaining),
                                         fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.bodyMedium
                                     )
@@ -258,7 +258,7 @@ fun AppShell(
                                 ) {
                                     Icon(Icons.Outlined.VpnKey, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    Text("تفعيل النسخة الكاملة")
+                                    Text(I18n.t("activate_full_version"))
                                 }
                             }
                         }
@@ -448,18 +448,18 @@ fun AppShell(
                             if (confirmLogout) {
                                 AlertDialog(
                                     onDismissRequest = { confirmLogout = false },
-                                    title = { Text("تسجيل الخروج", fontWeight = FontWeight.Bold) },
-                                    text = { Text("هل تريد إنهاء الجلسة الحالية وتسجيل الخروج من النظام؟") },
+                                    title = { Text(I18n.t("logout"), fontWeight = FontWeight.Bold) },
+                                    text = { Text(I18n.t("logout_confirm_msg")) },
                                     confirmButton = {
                                         Button(
                                             onClick = { confirmLogout = false; logout(currentUser) },
                                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                                         ) {
-                                            Text("تسجيل الخروج")
+                                            Text(I18n.t("logout"))
                                         }
                                     },
                                     dismissButton = {
-                                        TextButton(onClick = { confirmLogout = false }) { Text("إلغاء") }
+                                        TextButton(onClick = { confirmLogout = false }) { Text(I18n.t("cancel")) }
                                     }
                                 )
                             }
@@ -468,7 +468,7 @@ fun AppShell(
                             if (currentUpdate != null) {
                                 AlertDialog(
                                     onDismissRequest = { updateResult = null },
-                                    title = { Text("التحقق من التحديثات", fontWeight = FontWeight.Bold) },
+                                    title = { Text(I18n.t("check_updates"), fontWeight = FontWeight.Bold) },
                                     text = { Text(currentUpdate.message) },
                                     confirmButton = {
                                         if (currentUpdate.hasUpdate && currentUpdate.releaseUrl.isNotBlank()) {
@@ -476,18 +476,18 @@ fun AppShell(
                                                 com.schoolsystem.app.core.update.UpdateChecker.openDownloadPage(currentUpdate.releaseUrl)
                                                 updateResult = null
                                             }) {
-                                                Text("تنزيل التحديث")
+                                                Text(I18n.t("download_update"))
                                             }
                                         } else {
                                             Button(onClick = { updateResult = null }) {
-                                                Text("حسناً")
+                                                Text(I18n.t("ok"))
                                             }
                                         }
                                     },
                                     dismissButton = {
                                         if (currentUpdate.hasUpdate) {
                                             TextButton(onClick = { updateResult = null }) {
-                                                Text("لاحقاً")
+                                                Text(I18n.t("later"))
                                             }
                                         }
                                     }

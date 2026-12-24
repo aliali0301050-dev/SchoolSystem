@@ -87,5 +87,19 @@
   "password_min_8": "Contraseña (Mínimo 8 caracteres)",
   "job_role": "Rol Profesional",
   "create_account_btn": "Crear Cuenta",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "dashboard_title": "Panel de Control Ejecutivo",
+  "dashboard_subtitle": "Información en tiempo real de estudiantes, asistencia, notas y finanzas",
+  "refresh_data": "Actualizar Datos",
+  "active_staff": "Personal Escolar",
+  "financial_collection": "Finanzas",
+  "quick_shortcuts": "Accesos Rápidos",
+  "quick_shortcuts_sub": "Acceso directo a las operaciones diarias",
+  "system_status_title": "Estado del Sistema y Almacenamiento",
+  "system_status_sub": "Los datos escolares están protegidos y guardados localmente",
+  "system_running_ok": "Sistema Funcionando Correctamente",
+  "auto_save_secured": "Guardado Automático Protegido",
+  "manage_students": "Gestionar Estudiantes",
+  "record_attendance": "Registrar Asistencia",
+  "record_grades": "Registrar Calificaciones"
 }

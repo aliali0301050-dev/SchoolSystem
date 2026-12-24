@@ -85,11 +85,11 @@ fun DashboardScreen(onNavigate: (String) -> Unit = {}) {
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         PageHeader(
-            title = "لوحة المؤشرات التنفيذية",
-            subtitle = "قراءة فورية من قاعدة البيانات لمتابعة الطلاب، الحضور، الدرجات، والتحصيل المالي",
+            title = com.schoolsystem.app.core.i18n.I18n.t("dashboard_title"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("dashboard_subtitle"),
             action = {
                 ActionButton(
-                    label = "تحديث البيانات",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("refresh_data"),
                     isSecondary = true,
                     enabled = !loading,
                     icon = Icons.Outlined.Refresh
@@ -118,21 +118,21 @@ fun DashboardScreen(onNavigate: (String) -> Unit = {}) {
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             KpiStatCard(
-                label = "الطلاب النشطون",
+                label = com.schoolsystem.app.core.i18n.I18n.t("active_students"),
                 value = "$activeStudents",
-                badgeText = if (droppedStudents > 0) "$droppedStudents متسرب" else "منتظم",
+                badgeText = if (droppedStudents > 0) "$droppedStudents" else com.schoolsystem.app.core.i18n.I18n.t("status"),
                 badgeType = if (droppedStudents > 0) StatusType.WARNING else StatusType.SUCCESS,
                 accentColor = Color(0xFF2563EB),
                 icon = Icons.Outlined.People,
-                subtitle = if (atRiskStudents > 0) "$atRiskStudents بحاجة متابعة غياب" else "إجمالي المقيدين حالياً"
+                subtitle = com.schoolsystem.app.core.i18n.I18n.t("total_students")
             )
             KpiStatCard(
-                label = "حضور اليوم",
-                value = if (recordedToday > 0) "$attendanceRate%" else "غير مسجل",
+                label = com.schoolsystem.app.core.i18n.I18n.t("present_today"),
+                value = if (recordedToday > 0) "$attendanceRate%" else "—",
                 badgeText = when {
                     recordedToday == 0 -> ""
-                    absencesToday > 0 -> "$absencesToday غياب"
-                    else -> "انضباط تام"
+                    absencesToday > 0 -> "$absencesToday"
+                    else -> com.schoolsystem.app.core.i18n.I18n.t("status")
                 },
                 badgeType = when {
                     recordedToday == 0 -> StatusType.INFO
@@ -141,29 +141,27 @@ fun DashboardScreen(onNavigate: (String) -> Unit = {}) {
                 },
                 accentColor = Color(0xFF0D9488),
                 icon = Icons.Outlined.EventAvailable,
-                subtitle = if (recordedToday > 0) "حاضر $presentToday من $recordedToday" else "لم يُسجل حضور لهذا اليوم"
+                subtitle = com.schoolsystem.app.core.i18n.I18n.t("attendance")
             )
             KpiStatCard(
-                label = "الكادر المدرسي",
+                label = com.schoolsystem.app.core.i18n.I18n.t("active_staff"),
                 value = "${current?.activeStaff ?: 0}",
-                badgeText = if ((current?.activeStaff ?: 0) == 0) "غير مضاف" else "نشط",
+                badgeText = com.schoolsystem.app.core.i18n.I18n.t("staff"),
                 badgeType = StatusType.INFO,
                 accentColor = Color(0xFF475569),
                 icon = Icons.Outlined.Badge,
-                subtitle = "المعلمون والإداريون"
+                subtitle = com.schoolsystem.app.core.i18n.I18n.t("staff")
             )
             KpiStatCard(
-                label = "التحصيل المالي",
-                value = if (feeDue > 0.0) "$feePercent%" else "0 د.ع",
-                badgeText = if (feeDue > 0.0) "متبقي ${"%,.0f".format(feeBalance)}" else "",
+                label = com.schoolsystem.app.core.i18n.I18n.t("financial_collection"),
+                value = if (feeDue > 0.0) "$feePercent%" else "0",
+                badgeText = if (feeDue > 0.0) "${"%,.0f".format(feeBalance)}" else "",
                 badgeType = if (feeBalance > 0.0) StatusType.WARNING else StatusType.SUCCESS,
                 accentColor = Color(0xFF6D28D9),
                 icon = Icons.Outlined.Payments,
-                subtitle = if (feeDue > 0.0) "مدفوع ${"%,.0f".format(feePaid)} د.ع" else "لا توجد أقساط مسجلة"
+                subtitle = com.schoolsystem.app.core.i18n.I18n.t("fees")
             )
         }
-
-
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -171,43 +169,35 @@ fun DashboardScreen(onNavigate: (String) -> Unit = {}) {
         ) {
             Box(modifier = Modifier.weight(1.25f)) {
                 SectionCard(
-                    title = "الاختصارات السريعة",
-                    subtitle = "انتقال مباشر إلى العمليات اليومية الأكثر استخداماً",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("quick_shortcuts"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("quick_shortcuts_sub"),
                     icon = Icons.Outlined.FlashOn
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        ActionButton("إدارة الطلاب", icon = Icons.Outlined.People) { onNavigate("students") }
-                        ActionButton("تسجيل الحضور", icon = Icons.Outlined.EventAvailable) { onNavigate("attendance") }
-                        ActionButton("رصد الدرجات", icon = Icons.Outlined.Grade) { onNavigate("grades") }
-                        ActionButton("التقارير والنسخ", isSecondary = true, icon = Icons.Outlined.Assessment) { onNavigate("reports") }
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("manage_students"), icon = Icons.Outlined.People) { onNavigate("students") }
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("record_attendance"), icon = Icons.Outlined.EventAvailable) { onNavigate("attendance") }
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("record_grades"), icon = Icons.Outlined.Grade) { onNavigate("grades") }
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("reports"), isSecondary = true, icon = Icons.Outlined.Assessment) { onNavigate("reports") }
                     }
                 }
             }
 
             Box(modifier = Modifier.weight(1f)) {
                 SectionCard(
-                    title = "حالة النظام والحفظ",
-                    subtitle = "بيانات المدرسة محفوظة ومؤمنة على هذا الجهاز",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("system_status_title"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("system_status_sub"),
                     icon = Icons.Outlined.Shield
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        StatusBadge("النظام يعمل بنجاح", StatusType.SUCCESS)
-                        StatusBadge("حفظ تلقائي مؤمّن", StatusType.INFO)
-                        if ((current?.atRiskStudents ?: 0) > 0) {
-                            StatusBadge("${current?.atRiskStudents} حالة تسرب محتملة", StatusType.WARNING)
-                        }
+                        StatusBadge(com.schoolsystem.app.core.i18n.I18n.t("system_running_ok"), StatusType.SUCCESS)
+                        StatusBadge(com.schoolsystem.app.core.i18n.I18n.t("auto_save_secured"), StatusType.INFO)
                     }
-                    Text(
-                        text = "جميع سجلات الطلاب والدرجات والمالية محفوظة بأمان، مع إمكانية استخراج النسخ الاحتياطي والتقارير في أي وقت.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant
-                    )
                 }
             }
         }

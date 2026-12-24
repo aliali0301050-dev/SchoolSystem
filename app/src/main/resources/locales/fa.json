@@ -87,5 +87,19 @@
   "password_min_8": "رمز عبور (حداقل ۸ کاراکتر)",
   "job_role": "نقش شغلی",
   "create_account_btn": "ایجاد حساب",
-  "close": "بستن"
+  "close": "بستن",
+  "dashboard_title": "داشبورد شاخص‌های مدیریتی",
+  "dashboard_subtitle": "تحلیل آنی داده‌ها برای پیگیری دانش‌آموزان، حضور و غیاب، نمرات و مالی",
+  "refresh_data": "به‌روزرسانی داده‌ها",
+  "active_staff": "کادر مدرسه",
+  "financial_collection": "امور مالی",
+  "quick_shortcuts": "میانبرهای سریع",
+  "quick_shortcuts_sub": "دسترسی مستقیم به عملیات روزانه",
+  "system_status_title": "وضعیت سیستم و ذخیره‌سازی",
+  "system_status_sub": "اطلاعات مدرسه به صورت محلی و امن روی این دستگاه ذخیره شده است",
+  "system_running_ok": "سیستم با موفقیت در حال کار است",
+  "auto_save_secured": "ذخیره خودکار فعال است",
+  "manage_students": "مدیریت دانش‌آموزان",
+  "record_attendance": "ثبت حضور و غیاب",
+  "record_grades": "ثبت نمرات"
 }

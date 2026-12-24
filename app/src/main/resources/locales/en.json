@@ -87,5 +87,19 @@
   "password_min_8": "Password (At least 8 chars)",
   "job_role": "Job Role",
   "create_account_btn": "Create Account",
-  "close": "Close"
+  "close": "Close",
+  "dashboard_title": "Executive Analytics Dashboard",
+  "dashboard_subtitle": "Real-time insights for tracking students, attendance, grades, and finances",
+  "refresh_data": "Refresh Data",
+  "active_staff": "School Staff",
+  "financial_collection": "Finances",
+  "quick_shortcuts": "Quick Shortcuts",
+  "quick_shortcuts_sub": "Direct access to daily administrative operations",
+  "system_status_title": "System & Persistence Status",
+  "system_status_sub": "School data is secured and stored locally on this machine",
+  "system_running_ok": "System Operating Successfully",
+  "auto_save_secured": "Auto-Save Secured",
+  "manage_students": "Manage Students",
+  "record_attendance": "Record Attendance",
+  "record_grades": "Record Grades"
 }

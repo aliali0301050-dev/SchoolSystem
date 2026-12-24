@@ -87,5 +87,19 @@
   "password_min_8": "Passwort (Mindestens 8 Zeichen)",
   "job_role": "Berufsrolle",
   "create_account_btn": "Konto Erstellen",
-  "close": "Schliessen"
+  "close": "Schliessen",
+  "dashboard_title": "Executive Analytics Dashboard",
+  "dashboard_subtitle": "Echtzeit-Einblicke fuer Schueler, Anwesenheit, Noten und Finanzen",
+  "refresh_data": "Daten Aktualisieren",
+  "active_staff": "Schulpersonal",
+  "financial_collection": "Finanzen",
+  "quick_shortcuts": "Schnellverknuepfungen",
+  "quick_shortcuts_sub": "Direkter Zugriff auf taegliche Verwaltungsaufgaben",
+  "system_status_title": "System- und Speichersystem",
+  "system_status_sub": "Schuldaten werden lokal auf diesem Geraet gesichert",
+  "system_running_ok": "System laeuft erfolgreich",
+  "auto_save_secured": "Auto-Speicherung gesichert",
+  "manage_students": "Schueler verwalten",
+  "record_attendance": "Anwesenheit erfassen",
+  "record_grades": "Noten eintragen"
 }

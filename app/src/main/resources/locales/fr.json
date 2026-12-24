@@ -87,5 +87,19 @@
   "password_min_8": "Mot de Passe (Au moins 8 caractères)",
   "job_role": "Rôle Professionnel",
   "create_account_btn": "Créer le Compte",
-  "close": "Fermer"
+  "close": "Fermer",
+  "dashboard_title": "Tableau de Bord Exécutif",
+  "dashboard_subtitle": "Suivi en temps réel des élèves, présences, notes et finances",
+  "refresh_data": "Actualiser les Données",
+  "active_staff": "Personnel Scolaire",
+  "financial_collection": "Finances",
+  "quick_shortcuts": "Raccourcis Rapides",
+  "quick_shortcuts_sub": "Accès direct aux opérations quotidiennes",
+  "system_status_title": "Statut du Système et Stockage",
+  "system_status_sub": "Les données sont sécurisées et stockées localement sur ce PC",
+  "system_running_ok": "Système Opérationnel",
+  "auto_save_secured": "Sauvegarde Auto Sécurisée",
+  "manage_students": "Gérer les Élèves",
+  "record_attendance": "Prendre les Présences",
+  "record_grades": "Saisir les Notes"
 }

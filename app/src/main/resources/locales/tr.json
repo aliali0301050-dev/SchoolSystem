@@ -87,5 +87,19 @@
   "password_min_8": "Şifre (En az 8 karakter)",
   "job_role": "Görev / Rol",
   "create_account_btn": "Hesap Oluştur",
-  "close": "Kapat"
+  "close": "Kapat",
+  "dashboard_title": "Yönetici Gösterge Paneli",
+  "dashboard_subtitle": "Öğrenci, devam, not ve finans takibi için anlık analizler",
+  "refresh_data": "Verileri Yenile",
+  "active_staff": "Okul Personeli",
+  "financial_collection": "Finansal Durum",
+  "quick_shortcuts": "Hızlı Kısayollar",
+  "quick_shortcuts_sub": "Günlük işlemlere doğrudan erişim",
+  "system_status_title": "Sistem ve Kayıt Durumu",
+  "system_status_sub": "Okul verileri bu cihazda yerel olarak güvenle saklanmaktadır",
+  "system_running_ok": "Sistem Başarıyla Çalışıyor",
+  "auto_save_secured": "Otomatik Kayıt Etkin",
+  "manage_students": "Öğrencileri Yönet",
+  "record_attendance": "Yoklama Al",
+  "record_grades": "Not Girişi Yap"
 }
