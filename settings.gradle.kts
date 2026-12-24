@@ -19,4 +19,6 @@ plugins {
 
 rootProject.name = "SchoolSystem"
 include(":app")
-include(":admin-android")
+if (file("admin-android").exists()) {
+    include(":admin-android")
+}
