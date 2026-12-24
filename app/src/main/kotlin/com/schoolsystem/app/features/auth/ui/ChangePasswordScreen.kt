@@ -33,18 +33,18 @@ fun ChangePasswordScreen(
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(Modifier.verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 460.dp)) {
-            SectionCard("تغيير كلمة المرور", subtitle = "يجب تغييرها قبل استخدام النظام (8 أحرف على الأقل)") {
+            SectionCard(com.schoolsystem.app.core.i18n.I18n.t("change_password"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("change_password_hint")) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PasswordEntry("كلمة المرور الحالية", current, { current = it })
-                    PasswordEntry("كلمة المرور الجديدة", next, { next = it })
-                    PasswordEntry("تأكيد كلمة المرور الجديدة", confirm, { confirm = it })
+                    PasswordEntry(com.schoolsystem.app.core.i18n.I18n.t("current_password"), current, { current = it })
+                    PasswordEntry(com.schoolsystem.app.core.i18n.I18n.t("new_password"), next, { next = it })
+                    PasswordEntry(com.schoolsystem.app.core.i18n.I18n.t("confirm_new_password"), confirm, { confirm = it })
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     Button(
                         enabled = !busy && current.isNotEmpty() && next.isNotEmpty() && confirm.isNotEmpty(),
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             if (next != confirm) {
-                                error = "كلمتا المرور غير متطابقتين"
+                                error = com.schoolsystem.app.core.i18n.I18n.t("passwords_dont_match")
                                 return@Button
                             }
                             busy = true
@@ -55,22 +55,22 @@ fun ChangePasswordScreen(
                                         authService.changePassword(username, current, next)
                                     }
                                     if (changed) {
-                                        NotificationManager.showSuccess("تم التغيير، سجّل الدخول بكلمة المرور الجديدة")
+                                        NotificationManager.showSuccess(com.schoolsystem.app.core.i18n.I18n.t("password_changed_success"))
                                         onDone()
                                     } else {
-                                        error = "كلمة المرور الحالية غير صحيحة"
+                                        error = com.schoolsystem.app.core.i18n.I18n.t("current_password_incorrect")
                                     }
                                 } catch (cancellation: CancellationException) {
                                     throw cancellation
                                 } catch (exception: Exception) {
-                                    error = exception.message ?: "تعذر تغيير كلمة المرور"
+                                    error = exception.message ?: com.schoolsystem.app.core.i18n.I18n.t("error_reset_password")
                                 } finally {
                                     busy = false
                                 }
                             }
                         }
-                    ) { Text(if (busy) "جارٍ الحفظ…" else "حفظ") }
-                    TextButton(onClick = onCancel, enabled = !busy) { Text("إلغاء وتسجيل الخروج") }
+                    ) { Text(if (busy) com.schoolsystem.app.core.i18n.I18n.t("saving") else com.schoolsystem.app.core.i18n.I18n.t("save")) }
+                    TextButton(onClick = onCancel, enabled = !busy) { Text(com.schoolsystem.app.core.i18n.I18n.t("cancel_and_logout")) }
                 }
             }
         }

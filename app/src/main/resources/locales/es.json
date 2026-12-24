@@ -101,5 +101,13 @@
   "auto_save_secured": "Guardado Automático Protegido",
   "manage_students": "Gestionar Estudiantes",
   "record_attendance": "Registrar Asistencia",
-  "record_grades": "Registrar Calificaciones"
+  "record_grades": "Registrar Calificaciones",
+  "role_teacher": "Profesor",
+  "role_counselor": "Orientador Escolar",
+  "role_exam_committee": "Comité de Exámenes",
+  "role_staff": "Personal Administrativo",
+  "role_admin": "Administrador del Sistema",
+  "reset_password_prompt": "Ingrese el nombre de usuario y nueva contraseña para actualizar la cuenta.",
+  "new_password_min_8": "Nueva Contraseña (Mínimo 8 caracteres)",
+  "update_password_btn": "Actualizar Contraseña"
 }

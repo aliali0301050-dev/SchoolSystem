@@ -46,10 +46,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private fun statusMeta(status: String): Pair<String, StatusType> = when (status) {
-    "PRESENT" -> "حاضر" to StatusType.SUCCESS
-    "ABSENT" -> "غائب" to StatusType.ERROR
-    "LATE" -> "متأخر" to StatusType.WARNING
-    "EXCUSED" -> "بعذر" to StatusType.INFO
+    "PRESENT" -> com.schoolsystem.app.core.i18n.I18n.t("status_present") to StatusType.SUCCESS
+    "ABSENT" -> com.schoolsystem.app.core.i18n.I18n.t("status_absent") to StatusType.ERROR
+    "LATE" -> com.schoolsystem.app.core.i18n.I18n.t("status_late") to StatusType.WARNING
+    "EXCUSED" -> com.schoolsystem.app.core.i18n.I18n.t("status_excused") to StatusType.INFO
     else -> status to StatusType.INFO
 }
 
@@ -84,11 +84,11 @@ fun AttendanceScreen(service: SchoolService) {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("الحضور والغياب", "تسجيل ومتابعة انضباط وحضور الطلاب اليومي")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("attendance"), com.schoolsystem.app.core.i18n.I18n.t("attendance_subtitle"))
 
         SectionCard(
-            title = "تسجيل الحضور اليومي",
-            subtitle = "اختر التاريخ والحالة ثم سجّل الحضور فردياً أو جماعياً",
+            title = com.schoolsystem.app.core.i18n.I18n.t("record_daily_attendance"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("record_daily_attendance_sub"),
             icon = Icons.Outlined.EventAvailable
         ) {
             Row(

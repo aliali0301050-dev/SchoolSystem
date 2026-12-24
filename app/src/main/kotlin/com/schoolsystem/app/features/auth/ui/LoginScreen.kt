@@ -391,18 +391,18 @@ private fun RegisterDialog(
     var isSubmitting by remember { mutableStateOf(false) }
 
     val roles = listOf(
-        "TEACHER" to "معلم / مدرس",
-        "COUNSELOR" to "مرشد طلابي",
-        "EXAM_COMMITTEE" to "لجنة الامتحانات",
-        "STAFF" to "موظف إداري",
-        "ADMIN" to "مدير النظام"
+        "TEACHER" to com.schoolsystem.app.core.i18n.I18n.t("role_teacher"),
+        "COUNSELOR" to com.schoolsystem.app.core.i18n.I18n.t("role_counselor"),
+        "EXAM_COMMITTEE" to com.schoolsystem.app.core.i18n.I18n.t("role_exam_committee"),
+        "STAFF" to com.schoolsystem.app.core.i18n.I18n.t("role_staff"),
+        "ADMIN" to com.schoolsystem.app.core.i18n.I18n.t("role_admin")
     )
 
     var expandedRole by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("إنشاء حساب جديد", fontWeight = FontWeight.Bold) },
+        title = { Text(com.schoolsystem.app.core.i18n.I18n.t("create_new_account"), fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -411,21 +411,21 @@ private fun RegisterDialog(
                 OutlinedTextField(
                     value = regUsername,
                     onValueChange = { regUsername = it },
-                    label = { Text("اسم المستخدم") },
+                    label = { Text(com.schoolsystem.app.core.i18n.I18n.t("username")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = regFullName,
                     onValueChange = { regFullName = it },
-                    label = { Text("الاسم الكامل") },
+                    label = { Text(com.schoolsystem.app.core.i18n.I18n.t("full_name")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = regPassword,
                     onValueChange = { regPassword = it },
-                    label = { Text("كلمة المرور (8 أحرف على الأقل)") },
+                    label = { Text(com.schoolsystem.app.core.i18n.I18n.t("password_min_8")) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -437,7 +437,7 @@ private fun RegisterDialog(
                         value = roles.firstOrNull { it.first == regRole }?.second ?: regRole,
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("الدور الوظيفي") },
+                        label = { Text(com.schoolsystem.app.core.i18n.I18n.t("job_role")) },
                         modifier = Modifier.fillMaxWidth().clickable { expandedRole = true }
                     )
                     DropdownMenu(
@@ -469,32 +469,32 @@ private fun RegisterDialog(
             Button(
                 onClick = {
                     if (regUsername.isBlank() || regFullName.isBlank() || regPassword.length < 8) {
-                        errorMsg = "يرجى ملء جميع الحقول وأن تكون كلمة المرور 8 أحرف على الأقل"
+                        errorMsg = com.schoolsystem.app.core.i18n.I18n.t("error_fill_all_fields_pw_8")
                         return@Button
                     }
                     isSubmitting = true
                     errorMsg = null
                     onRegister(regUsername, regPassword, regFullName, regRole)
                         .onSuccess {
-                            successMsg = "تم إنشاء الحساب بنجاح! جاري تسجيل الدخول..."
+                            successMsg = com.schoolsystem.app.core.i18n.I18n.t("account_created_success")
                             isSubmitting = false
                             onDismiss()
                             onAutoLogin(regUsername, regPassword)
                         }
                         .onFailure {
-                            errorMsg = it.message ?: "تعذر إنشاء الحساب"
+                            errorMsg = it.message ?: com.schoolsystem.app.core.i18n.I18n.t("error_create_account")
                             isSubmitting = false
                         }
                 },
                 enabled = !isSubmitting
             ) {
                 if (isSubmitting) CircularProgressIndicator(modifier = Modifier.size(18.dp))
-                else Text("إنشاء الحساب")
+                else Text(com.schoolsystem.app.core.i18n.I18n.t("create_account_btn"))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إغلاق")
+                Text(com.schoolsystem.app.core.i18n.I18n.t("close"))
             }
         }
     )
@@ -513,28 +513,28 @@ private fun ResetPasswordDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("إعادة تعيين كلمة المرور", fontWeight = FontWeight.Bold) },
+        title = { Text(com.schoolsystem.app.core.i18n.I18n.t("reset_password"), fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "أدخل اسم المستخدم وكلمة المرور الجديدة لتحديث بيانات الحساب مباشرة.",
+                    text = com.schoolsystem.app.core.i18n.I18n.t("reset_password_prompt"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text("اسم المستخدم") },
+                    label = { Text(com.schoolsystem.app.core.i18n.I18n.t("username")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = newPassword,
                     onValueChange = { newPassword = it },
-                    label = { Text("كلمة المرور الجديدة (8 أحرف على الأقل)") },
+                    label = { Text(com.schoolsystem.app.core.i18n.I18n.t("new_password_min_8")) },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -552,30 +552,30 @@ private fun ResetPasswordDialog(
             Button(
                 onClick = {
                     if (username.isBlank() || newPassword.length < 8) {
-                        errorMsg = "يرجى إدخال اسم المستخدم وكلمة مرور جديدة لا تقل عن 8 أحرف"
+                        errorMsg = com.schoolsystem.app.core.i18n.I18n.t("error_fill_all_fields_pw_8")
                         return@Button
                     }
                     isSubmitting = true
                     errorMsg = null
                     onReset(username, newPassword)
                         .onSuccess {
-                            successMsg = "تم تحديث كلمة المرور بنجاح!"
+                            successMsg = com.schoolsystem.app.core.i18n.I18n.t("success_account_updated")
                             isSubmitting = false
                         }
                         .onFailure {
-                            errorMsg = it.message ?: "تعذر إعادة تعيين كلمة المرور"
+                            errorMsg = it.message ?: com.schoolsystem.app.core.i18n.I18n.t("error_reset_password")
                             isSubmitting = false
                         }
                 },
                 enabled = !isSubmitting
             ) {
                 if (isSubmitting) CircularProgressIndicator(modifier = Modifier.size(18.dp))
-                else Text("تحديث كلمة المرور")
+                else Text(com.schoolsystem.app.core.i18n.I18n.t("update_password_btn"))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إغلاق")
+                Text(com.schoolsystem.app.core.i18n.I18n.t("close"))
             }
         }
     )

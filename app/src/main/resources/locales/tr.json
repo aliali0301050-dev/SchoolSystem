@@ -101,5 +101,13 @@
   "auto_save_secured": "Otomatik Kayıt Etkin",
   "manage_students": "Öğrencileri Yönet",
   "record_attendance": "Yoklama Al",
-  "record_grades": "Not Girişi Yap"
+  "record_grades": "Not Girişi Yap",
+  "role_teacher": "Öğretmen",
+  "role_counselor": "Rehber Öğretmen",
+  "role_exam_committee": "Sınav Komitesi",
+  "role_staff": "İdari Personel",
+  "role_admin": "Sistem Yöneticisi",
+  "reset_password_prompt": "Hesap bilgilerinizi güncellemek için kullanıcı adı ve yeni şifreyi girin.",
+  "new_password_min_8": "Yeni Şifre (En az 8 karakter)",
+  "update_password_btn": "Şifreyi Güncelle"
 }

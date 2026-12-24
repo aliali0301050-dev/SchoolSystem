@@ -101,5 +101,13 @@
   "auto_save_secured": "ذخیره خودکار فعال است",
   "manage_students": "مدیریت دانش‌آموزان",
   "record_attendance": "ثبت حضور و غیاب",
-  "record_grades": "ثبت نمرات"
+  "record_grades": "ثبت نمرات",
+  "role_teacher": "معلم / مدرس",
+  "role_counselor": "مشاور دانش‌آموزان",
+  "role_exam_committee": "کمیته امتحانات",
+  "role_staff": "کارمند اداری",
+  "role_admin": "مدیر سیستم",
+  "reset_password_prompt": "نام کاربری و رمز عبور جدید را برای به‌روزرسانی وارد کنید.",
+  "new_password_min_8": "رمز عبور جدید (حداقل ۸ کاراکتر)",
+  "update_password_btn": "به‌روزرسانی رمز عبور"
 }

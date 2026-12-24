@@ -101,5 +101,13 @@
   "auto_save_secured": "Sauvegarde Auto Sécurisée",
   "manage_students": "Gérer les Élèves",
   "record_attendance": "Prendre les Présences",
-  "record_grades": "Saisir les Notes"
+  "record_grades": "Saisir les Notes",
+  "role_teacher": "Enseignant",
+  "role_counselor": "Conseiller d'Orientation",
+  "role_exam_committee": "Comité des Examens",
+  "role_staff": "Membre du Personnel",
+  "role_admin": "Administrateur Système",
+  "reset_password_prompt": "Entrez le nom d'utilisateur et le nouveau mot de passe pour mettre à jour le compte.",
+  "new_password_min_8": "Nouveau Mot de Passe (Au moins 8 caractères)",
+  "update_password_btn": "Mettre à jour le Mot de Passe"
 }

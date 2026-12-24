@@ -114,13 +114,13 @@ fun SchoolSetupScreen(
                     }
                     Column {
                         Text(
-                            text = "إعداد بيانات المدرسة",
+                            text = com.schoolsystem.app.core.i18n.I18n.t("setup_school_profile"),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Text(
-                            text = "يُحفظ الاختيار تلقائياً ويُطبع اسم المدرسة على جميع الأسئلة والتقارير",
+                            text = com.schoolsystem.app.core.i18n.I18n.t("setup_school_hint"),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.85f)
                         )
@@ -137,7 +137,7 @@ fun SchoolSetupScreen(
                             schoolName = it
                             if (error != null) error = null
                         },
-                        label = { Text("اسم المدرسة") },
+                        label = { Text(com.schoolsystem.app.core.i18n.I18n.t("school_name")) },
                         placeholder = { Text("مثال: مدرسة الأمل النموذجية") },
                         leadingIcon = { Icon(Icons.Outlined.School, contentDescription = null) },
                         singleLine = true,
@@ -153,7 +153,7 @@ fun SchoolSetupScreen(
 
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
-                            text = "اختر مرحلة المدرسة (سيتم إخفاء كل ما يخص المراحل الأخرى تلقائياً):",
+                            text = com.schoolsystem.app.core.i18n.I18n.t("choose_school_stage_prompt"),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface
@@ -161,6 +161,16 @@ fun SchoolSetupScreen(
 
                         SchoolStage.entries.forEach { stage ->
                             val selected = selectedStage == stage
+                            val stageLabel = when (stage) {
+                                SchoolStage.PRIMARY -> com.schoolsystem.app.core.i18n.I18n.t("stage_primary")
+                                SchoolStage.INTERMEDIATE -> com.schoolsystem.app.core.i18n.I18n.t("stage_intermediate")
+                                SchoolStage.SECONDARY -> com.schoolsystem.app.core.i18n.I18n.t("stage_secondary")
+                            }
+                            val stageSub = when (stage) {
+                                SchoolStage.PRIMARY -> com.schoolsystem.app.core.i18n.I18n.t("stage_primary_sub")
+                                SchoolStage.INTERMEDIATE -> com.schoolsystem.app.core.i18n.I18n.t("stage_intermediate_sub")
+                                SchoolStage.SECONDARY -> com.schoolsystem.app.core.i18n.I18n.t("stage_secondary_sub")
+                            }
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
                                 color = if (selected) colors.primaryContainer.copy(alpha = 0.45f) else colors.surfaceContainerLow,
@@ -190,13 +200,13 @@ fun SchoolSetupScreen(
                                     )
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "مدرسة ${stage.label}",
+                                            text = stageLabel,
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.onSurface
                                         )
                                         Text(
-                                            text = stage.subtitle,
+                                            text = stageSub,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = colors.onSurfaceVariant
                                         )
@@ -240,7 +250,7 @@ fun SchoolSetupScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
                             modifier = Modifier.weight(1f).height(48.dp)
                         ) {
-                            Text("حفظ والدخول إلى النظام", fontWeight = FontWeight.Bold)
+                            Text(com.schoolsystem.app.core.i18n.I18n.t("save_and_enter"), fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(8.dp))
                             Icon(Icons.Outlined.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
                         }
@@ -250,7 +260,7 @@ fun SchoolSetupScreen(
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.height(48.dp)
                             ) {
-                                Text("إلغاء", fontWeight = FontWeight.SemiBold)
+                                Text(com.schoolsystem.app.core.i18n.I18n.t("cancel"), fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }

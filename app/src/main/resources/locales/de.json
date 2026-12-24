@@ -101,5 +101,13 @@
   "auto_save_secured": "Auto-Speicherung gesichert",
   "manage_students": "Schueler verwalten",
   "record_attendance": "Anwesenheit erfassen",
-  "record_grades": "Noten eintragen"
+  "record_grades": "Noten eintragen",
+  "role_teacher": "Lehrer",
+  "role_counselor": "Schuelerberater",
+  "role_exam_committee": "Pruefungsausschuss",
+  "role_staff": "Verwaltungsmitarbeiter",
+  "role_admin": "Systemadministrator",
+  "reset_password_prompt": "Geben Sie Benutzername und neues Passwort ein, um das Konto zu aktualisieren.",
+  "new_password_min_8": "Neues Passwort (Mindestens 8 Zeichen)",
+  "update_password_btn": "Passwort Aktualisieren"
 }

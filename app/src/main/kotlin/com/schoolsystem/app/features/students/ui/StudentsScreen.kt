@@ -150,13 +150,13 @@ fun StudentsScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         PageHeader(
-            title = "إدارة شؤون الطلاب",
-            subtitle = "إضافة وتعديل بيانات الطلاب، الاستيراد من CSV، وإصدار بطاقات الدرجات الفعلية"
+            title = com.schoolsystem.app.core.i18n.I18n.t("students_management"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("students_registry")
         )
 
         SectionCard(
-            title = if (editingId == null) "إضافة طالب جديد" else "تعديل بيانات الطالب: $name",
-            subtitle = if (schoolProfile != null) "أدخل بيانات الطالب (${schoolProfile.name} — ${schoolProfile.stage.label})" else "حدد المرحلة الدراسية وأدخل بيانات الطالب وولي الأمر",
+            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_student") else "تعديل بيانات الطالب: $name",
+            subtitle = if (schoolProfile != null) "أدخل بيانات الطالب (${schoolProfile.name})" else "أدخل بيانات الطالب وولي الأمر",
             icon = if (editingId == null) Icons.Outlined.PersonAdd else Icons.Outlined.Edit
         ) {
             if (schoolProfile == null) {
@@ -172,18 +172,18 @@ fun StudentsScreen(
                 }
             }
             FormRow {
-                TextEntry("الرقم المدرسي", number, { number = it }, Modifier.weight(1f))
-                TextEntry("اسم الطالب الثلاثي", name, { name = it }, Modifier.weight(1.4f))
-                TextEntry("الصف الدراسي", grade, { grade = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_number"), number, { number = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), name, { name = it }, Modifier.weight(1.4f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("grade_level"), grade, { grade = it }, Modifier.weight(1f))
             }
             FormRow {
-                TextEntry("الشعبة", classroom, { classroom = it }, Modifier.weight(0.8f))
-                TextEntry("اسم ولي الأمر", guardian, { guardian = it }, Modifier.weight(1.2f))
-                TextEntry("هاتف ولي الأمر", phone, { phone = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("section"), classroom, { classroom = it }, Modifier.weight(0.8f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("guardian_name"), guardian, { guardian = it }, Modifier.weight(1.2f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("phone_number"), phone, { phone = it }, Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ActionButton(
-                    label = if (editingId == null) "حفظ الطالب" else "حفظ التعديلات",
+                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_student") else "حفظ التعديلات",
                     icon = Icons.Outlined.Save
                 ) {
                     try {
@@ -216,7 +216,7 @@ fun StudentsScreen(
                     }
                 }
 
-                ActionButton("استيراد CSV", isSecondary = true, icon = Icons.Outlined.UploadFile) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("import_csv"), isSecondary = true, icon = Icons.Outlined.UploadFile) {
                     val chooser = javax.swing.JFileChooser().apply {
                         dialogTitle = "اختر ملف الطلاب (CSV)"
                         fileFilter = javax.swing.filechooser.FileNameExtensionFilter("ملفات CSV (*.csv)", "csv", "txt")
@@ -237,14 +237,22 @@ fun StudentsScreen(
                     }
                 }
 
-                ActionButton("ترحيل العام الدراسي", isSecondary = true, icon = Icons.Outlined.School) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("promote_academic_year"), isSecondary = true, icon = Icons.Outlined.School) {
                     confirmPromote = true
                 }
             }
         }
 
+        val currentLang = com.schoolsystem.app.core.i18n.I18n.currentLanguage
+        val stageFilters = remember(currentLang) {
+            listOf("ALL" to com.schoolsystem.app.core.i18n.I18n.t("all"), "PRIMARY" to com.schoolsystem.app.core.i18n.I18n.t("stage_primary"), "SECONDARY" to com.schoolsystem.app.core.i18n.I18n.t("stage_secondary"))
+        }
+        val statusFilters = remember(currentLang) {
+            listOf("ALL" to com.schoolsystem.app.core.i18n.I18n.t("all"), "ACTIVE" to com.schoolsystem.app.core.i18n.I18n.t("active_students_tab"), "DROPPED" to com.schoolsystem.app.core.i18n.I18n.t("dropped_out"))
+        }
+
         SectionCard(
-            title = "سجل الطلاب ($total طالب)",
+            title = "${com.schoolsystem.app.core.i18n.I18n.t("students_registry")} ($total)",
             subtitle = if (schoolProfile != null) "طلاب مرحلة ${schoolProfile.stage.label} فقط" else "تصفية السجلات حسب المرحلة وحالة الدوام",
             icon = Icons.Outlined.People
         ) {
@@ -255,7 +263,7 @@ fun StudentsScreen(
             ) {
                 if (schoolProfile == null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("ALL" to "جميع المراحل", "PRIMARY" to "الابتدائية", "SECONDARY" to "الثانوية").forEach { (key, label) ->
+                        stageFilters.forEach { (key, label) ->
                             ActionButton(label = label, isSecondary = selectedStageFilter != key) {
                                 selectedStageFilter = key
                                 page = 0
@@ -265,7 +273,7 @@ fun StudentsScreen(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("ALL" to "الكل", "ACTIVE" to "المستمرون", "DROPPED" to "المتسربون").forEach { (key, label) ->
+                    statusFilters.forEach { (key, label) ->
                         ActionButton(label = label, isSecondary = statusFilter != key) {
                             statusFilter = key
                             page = 0
@@ -275,13 +283,13 @@ fun StudentsScreen(
             }
 
             TextEntry(
-                label = "بحث في سجل الطلاب",
+                label = com.schoolsystem.app.core.i18n.I18n.t("search_students"),
                 value = search,
                 onValueChange = {
                     search = it
                     page = 0
                 },
-                placeholder = "ابحث بالاسم أو الرقم المدرسي أو الصف...",
+                placeholder = com.schoolsystem.app.core.i18n.I18n.t("search_students_placeholder"),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -294,18 +302,18 @@ fun StudentsScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("الرقم", modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الاسم الكامل", modifier = Modifier.weight(1.35f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الصف", modifier = Modifier.weight(0.95f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("ولي الأمر", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الحالة", modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الإجراءات", modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student_number"), modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), modifier = Modifier.weight(1.35f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("grade_level"), modifier = Modifier.weight(0.95f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("guardian_name"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("status"), modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("actions"), modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
 
             if (students.isEmpty()) {
                 EmptyStateBox(
-                    title = "لا يوجد طلاب مطابقون للبحث",
-                    subtitle = "جرّب تغيير نص البحث أو الفلاتر أعلاه، أو أضف طالباً جديداً",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("no_matching_students"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_matching_students_sub"),
                     icon = Icons.Outlined.People
                 )
             } else {

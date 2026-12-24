@@ -101,5 +101,13 @@
   "auto_save_secured": "پاشەکەوتکردنی ڕاستەوخۆ",
   "manage_students": "بەڕێوەبردنی قوتابیان",
   "record_attendance": "تۆمارکردنی ئامادەبوون",
-  "record_grades": "تۆمارکردنی نمرەکان"
+  "record_grades": "تۆمارکردنی نمرەکان",
+  "role_teacher": "مامۆستا",
+  "role_counselor": "ڕێنیشاندەری قوتابیان",
+  "role_exam_committee": "لیژنەی تاقیکردنەوەکان",
+  "role_staff": "کارمەندی کارگێڕی",
+  "role_admin": "بەڕێوەبەری سیستەم",
+  "reset_password_prompt": "ناوی بەکارهێنەر و وشەی نهێنی نوێ بنووسە بۆ نوێکردنەوە.",
+  "new_password_min_8": "وشەی نهێنی نوێ (لانی کەم ٨ پیت)",
+  "update_password_btn": "نوێکردنەوەی وشەی نهێنی"
 }
