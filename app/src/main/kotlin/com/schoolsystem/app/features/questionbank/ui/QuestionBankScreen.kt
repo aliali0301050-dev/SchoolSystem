@@ -182,31 +182,11 @@ fun QuestionBankScreen(
                     subtitle = "$ministryText • $schoolName • $gradeName • $durationText",
                     trailingContent = {
                         TextButton(onClick = { showAdvancedHeader = !showAdvancedHeader }) {
-                            Text(if (showAdvancedHeader) "إخفاء الترويسة" else "تعديل الترويسة والقالب")
+                            Text(if (showAdvancedHeader) "إخفاء الترويسة" else "تعديل الترويسة")
                         }
                     }
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text("قوالب الدول والوزارات:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            listOf(
-                                "🇮🇶 العراق" to "جمهورية العراق - وزارة التربية",
-                                "🇸🇦 السعودية" to "المملكة العربية السعودية - وزارة التعليم",
-                                "🇰🇼 الكويت" to "دولة الكويت - وزارة التربية",
-                                "🇪🇬 مصر" to "جمهورية مصر العربية - وزارة التربية والتعليم",
-                                "🌐 مخصص / دولي" to "المؤسسة التعليمية"
-                            ).forEach { (label, presetMinistry) ->
-                                FilterChip(
-                                    selected = ministryText == presetMinistry,
-                                    onClick = { ministryText = presetMinistry },
-                                    label = { Text(label) }
-                                )
-                            }
-                        }
                         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
                             TextEntry("الدولة / الوزارة", ministryText, { ministryText = it }, Modifier.weight(1.2f))
                             TextEntry("عنوان الامتحان", examTitle, { examTitle = it }, Modifier.weight(1.2f))
