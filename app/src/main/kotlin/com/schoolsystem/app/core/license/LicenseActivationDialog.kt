@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.outlined.Check
@@ -55,6 +57,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.loadImageBitmap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -152,11 +155,13 @@ fun LicenseActivationCard(
     val colors = MaterialTheme.colorScheme
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState()),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = colors.surface),
         border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.85f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             // Top Gradient Header
@@ -168,13 +173,13 @@ fun LicenseActivationCard(
                             colors = listOf(Color(0xFF1E3A8A), Color(0xFF1D4ED8), Color(0xFF059669))
                         )
                     )
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(46.dp)
+                        .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color.White.copy(alpha = 0.16f)),
                     contentAlignment = Alignment.Center
@@ -183,13 +188,13 @@ fun LicenseActivationCard(
                         imageVector = Icons.Rounded.VpnKey,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "تفعيل النسخة الكاملة",
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
@@ -202,8 +207,8 @@ fun LicenseActivationCard(
             }
 
             Column(
-                modifier = Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // Status row
                 Surface(
@@ -245,7 +250,7 @@ fun LicenseActivationCard(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -291,7 +296,7 @@ fun LicenseActivationCard(
                             containerColor = Color(0xFF16A34A),
                             contentColor = Color.White
                         ),
-                        modifier = Modifier.fillMaxWidth().height(44.dp)
+                        modifier = Modifier.fillMaxWidth().height(42.dp)
                     ) {
                         Icon(Icons.AutoMirrored.Outlined.Chat, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
@@ -338,9 +343,10 @@ fun LicenseActivationCard(
                         leadingIcon = { Icon(Icons.Outlined.Key, contentDescription = null) },
                         singleLine = true,
                         isError = errorMessage != null,
-                        textStyle = MaterialTheme.typography.bodyMedium.copy(
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
                             fontFamily = FontFamily.Monospace,
-                            textDirection = TextDirection.Ltr
+                            textDirection = TextDirection.Ltr,
+                            textAlign = TextAlign.Left
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -388,7 +394,7 @@ fun LicenseActivationCard(
                         onClick = ::attemptActivate,
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
-                        modifier = Modifier.weight(1.4f).height(46.dp)
+                        modifier = Modifier.weight(1.3f).height(46.dp)
                     ) {
                         Icon(Icons.Outlined.VerifiedUser, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
@@ -398,7 +404,7 @@ fun LicenseActivationCard(
                         onClick = onCancel,
                         shape = RoundedCornerShape(10.dp),
                         border = BorderStroke(1.dp, colors.outlineVariant),
-                        modifier = Modifier.weight(0.8f).height(46.dp)
+                        modifier = Modifier.weight(0.7f).height(46.dp)
                     ) {
                         Text("إلغاء", fontWeight = FontWeight.SemiBold)
                     }
@@ -420,9 +426,9 @@ fun showStandaloneLicenseDialog(manager: LicenseManager, initialReason: String):
             onCloseRequest = ::exitApplication,
             title = "تفعيل ترخيص SchoolSystem",
             icon = appIcon,
-            resizable = false,
+            resizable = true,
             state = WindowState(
-                size = DpSize(560.dp, 620.dp),
+                size = DpSize(580.dp, 690.dp),
                 position = WindowPosition.Aligned(Alignment.Center)
             )
         ) {
@@ -432,7 +438,7 @@ fun showStandaloneLicenseDialog(manager: LicenseManager, initialReason: String):
                         modifier = Modifier
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.background)
-                            .padding(18.dp),
+                            .padding(16.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         LicenseActivationCard(

@@ -7,15 +7,16 @@ import java.nio.file.Paths
 object AppConfig {
     private val projectRoot: Path = System.getProperty("schoolsystem.projectRoot")
         ?.let { Paths.get(it).toAbsolutePath().normalize() }
-        ?: findProjectRoot(Paths.get("").toAbsolutePath().normalize())
+        ?: findDevProjectRoot(Paths.get("").toAbsolutePath().normalize())
         ?: userDataRoot()
 
     val dataDirectory: Path = projectRoot.resolve("data")
     val exportDirectory: Path = projectRoot.resolve("exports")
     val databaseFile: Path = dataDirectory.resolve("school_system.db")
     val backupDirectory: Path = dataDirectory.resolve("backups")
+    val logsDirectory: Path = projectRoot.resolve("logs")
 
-    private fun findProjectRoot(start: Path): Path? {
+    private fun findDevProjectRoot(start: Path): Path? {
         var current: Path? = start
         while (current != null) {
             if (Files.isRegularFile(current.resolve("settings.gradle.kts")) &&
@@ -30,10 +31,15 @@ object AppConfig {
 
     private fun userDataRoot(): Path {
         val localAppData = System.getenv("LOCALAPPDATA")
-        return if (!localAppData.isNullOrBlank()) {
+        val baseDir = if (!localAppData.isNullOrBlank()) {
             Paths.get(localAppData).resolve("SchoolSystem")
         } else {
             Paths.get(System.getProperty("user.home"), ".local", "share", "SchoolSystem")
         }
+        try {
+            Files.createDirectories(baseDir)
+        } catch (_: Exception) {}
+        return baseDir
     }
 }
+

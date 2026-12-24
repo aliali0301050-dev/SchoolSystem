@@ -69,6 +69,7 @@ compose.desktop {
     application {
         mainClass = "com.schoolsystem.app.MainKt"
         nativeDistributions {
+            appResourcesRootDir.set(project.file("src/main/resources"))
             targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe)
             packageName = "SchoolSystem"
             packageVersion = "1.0.0"
@@ -79,9 +80,6 @@ compose.desktop {
                 iconFile.set(project.file("src/main/resources/images/app-icon.ico"))
             }
         }
-        // buildTypes.release.proguard {
-        //     configurationFiles.from(project.file("proguard-rules.pro"))
-        // }
     }
 }
 

@@ -286,14 +286,33 @@ namespace SchoolSystemInstaller
 
                 await Task.Run(() =>
                 {
+                    // Kill any active SchoolSystem process before overwrite
+                    foreach (var proc in Process.GetProcessesByName("SchoolSystem"))
+                    {
+                        try { proc.Kill(); proc.WaitForExit(2000); } catch {}
+                    }
+
                     if (Directory.Exists(installPath))
                     {
-                        Directory.Delete(installPath, true);
+                        try
+                        {
+                            foreach (var f in Directory.GetFiles(installPath, "*", SearchOption.AllDirectories))
+                            {
+                                try { File.SetAttributes(f, FileAttributes.Normal); } catch {}
+                            }
+                            Directory.Delete(installPath, true);
+                        }
+                        catch {}
                     }
                     Directory.CreateDirectory(installPath);
 
                     ZipFile.ExtractToDirectory(targetZip, installPath);
                     try { File.Delete(targetZip); } catch {}
+
+                    foreach (var f in Directory.GetFiles(installPath, "*.exe", SearchOption.AllDirectories))
+                    {
+                        try { File.SetAttributes(f, FileAttributes.Normal); } catch {}
+                    }
 
                     // Create Desktop Shortcut
                     if (desktopShortcutCheckBox.Checked)

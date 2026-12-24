@@ -11,6 +11,8 @@ out/
 
 # Executables & Binaries
 *.exe
+*.zip
+SchoolSystem_Portable.zip
 
 # IDE & Project Configs
 *.iml
@@ -31,3 +33,7 @@ keys/private.key
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Exclude Android Phone Admin App from Git
+admin-android/
+

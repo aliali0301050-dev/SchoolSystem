@@ -316,7 +316,7 @@ fun AppShell(
                             val pages = remember(currentUser) {
                                 navigation.filter {
                                     (it.key == "users" && currentUser.role == "ADMIN") ||
-                                        (it.key == "license" && currentUser.role == "ADMIN") ||
+                                        (it.key == "license") ||
                                         schoolService.canAccessPage(it.key)
                                 }
                             }
@@ -334,6 +334,7 @@ fun AppShell(
                                         selected = currentPage,
                                         expanded = expanded,
                                         user = currentUser,
+                                        schoolProfile = activeProfile,
                                         onSelect = {
                                             if (it == "license") {
                                                 showLicenseManager = true
@@ -341,6 +342,7 @@ fun AppShell(
                                                 selectedPage = it
                                             }
                                         },
+                                        onEditSchool = { editingSchoolProfile = true },
                                         onLogout = { confirmLogout = true }
                                     )
                                     VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -349,10 +351,8 @@ fun AppShell(
                                             title = currentNav?.title ?: "لوحة التحكم",
                                             section = currentNav?.section ?: "نظرة عامة",
                                             user = currentUser,
-                                            schoolProfile = activeProfile,
                                             isDarkMode = isDarkMode,
                                             expanded = expanded,
-                                            onEditSchool = { editingSchoolProfile = true },
                                             onToggleMenu = { expanded = !expanded },
                                             onToggleTheme = { isDarkMode = !isDarkMode },
                                             onCheckUpdates = { checkUpdates() },
@@ -503,7 +503,9 @@ private fun Sidebar(
     selected: String,
     expanded: Boolean,
     user: User,
+    schoolProfile: SchoolProfile,
     onSelect: (String) -> Unit,
+    onEditSchool: () -> Unit,
     onLogout: () -> Unit
 ) {
     val width by animateDpAsState(if (expanded) 268.dp else 78.dp)
@@ -519,28 +521,34 @@ private fun Sidebar(
         color = colors.surface
     ) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 14.dp)) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp, vertical = 4.dp),
-                contentAlignment = if (expanded) Alignment.CenterStart else Alignment.Center
+            Surface(
+                onClick = onEditSchool,
+                shape = RoundedCornerShape(12.dp),
+                color = Color.Transparent
             ) {
-                if (expanded) {
-                    AppLogo(compact = true)
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.primary),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.School,
-                            contentDescription = "نظام إدارة المدرسة",
-                            tint = colors.onPrimary,
-                            modifier = Modifier.size(22.dp)
-                        )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp, vertical = 4.dp),
+                    contentAlignment = if (expanded) Alignment.CenterStart else Alignment.Center
+                ) {
+                    if (expanded) {
+                        AppLogo(compact = true, subtitle = "العراق • ${schoolProfile.stage.label}")
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.primary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.School,
+                                contentDescription = "نظام إدارة المدرسة",
+                                tint = colors.onPrimary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -693,17 +701,14 @@ private fun TopBar(
     title: String,
     section: String,
     user: User,
-    schoolProfile: SchoolProfile,
     isDarkMode: Boolean,
     expanded: Boolean,
-    onEditSchool: () -> Unit,
     onToggleMenu: () -> Unit,
     onToggleTheme: () -> Unit,
     onCheckUpdates: () -> Unit,
     isCheckingUpdate: Boolean = false
 ) {
     val colors = MaterialTheme.colorScheme
-    val today = remember { LocalDate.now().toString() }
 
     Surface(color = colors.surface) {
         Row(
@@ -738,20 +743,6 @@ private fun TopBar(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-
-            AssistChip(
-                onClick = onEditSchool,
-                label = {
-                    Text(
-                        text = "${schoolProfile.name} • ${schoolProfile.stage.label}",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                leadingIcon = {
-                    Icon(Icons.Outlined.School, contentDescription = null, modifier = Modifier.size(16.dp))
-                }
-            )
 
             IconButton(onClick = onCheckUpdates, enabled = !isCheckingUpdate) {
                 if (isCheckingUpdate) {

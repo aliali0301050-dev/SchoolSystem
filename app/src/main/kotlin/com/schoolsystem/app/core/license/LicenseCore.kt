@@ -67,26 +67,44 @@ object Base32Codec {
 }
 
 object Ed25519 {
+    private fun getKeyPairGenerator(): KeyPairGenerator = try {
+        KeyPairGenerator.getInstance("Ed25519", "BC")
+    } catch (_: Exception) {
+        KeyPairGenerator.getInstance("Ed25519")
+    }
+
+    private fun getKeyFactory(): KeyFactory = try {
+        KeyFactory.getInstance("Ed25519", "BC")
+    } catch (_: Exception) {
+        KeyFactory.getInstance("Ed25519")
+    }
+
+    private fun getSignature(): Signature = try {
+        Signature.getInstance("Ed25519", "BC")
+    } catch (_: Exception) {
+        Signature.getInstance("Ed25519")
+    }
+
     fun newKeyPairBase64(): Pair<String, String> {
-        val kp = KeyPairGenerator.getInstance("Ed25519").generateKeyPair()
+        val kp = getKeyPairGenerator().generateKeyPair()
         val priv = Base64.getEncoder().encodeToString(kp.private.encoded)
         val pub = Base64.getEncoder().encodeToString(kp.public.encoded)
         return priv to pub
     }
 
     fun sign(data: ByteArray, privateB64: String): ByteArray {
-        val key = KeyFactory.getInstance("Ed25519")
-            .generatePrivate(PKCS8EncodedKeySpec(Base64.getDecoder().decode(privateB64)))
-        val s = Signature.getInstance("Ed25519")
+        val key = getKeyFactory()
+            .generatePrivate(PKCS8EncodedKeySpec(Base64.getDecoder().decode(privateB64.trim())))
+        val s = getSignature()
         s.initSign(key)
         s.update(data)
         return s.sign()
     }
 
     fun verify(data: ByteArray, sig: ByteArray, publicB64: String): Boolean {
-        val key = KeyFactory.getInstance("Ed25519")
-            .generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(publicB64)))
-        val s = Signature.getInstance("Ed25519")
+        val key = getKeyFactory()
+            .generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(publicB64.trim())))
+        val s = getSignature()
         s.initVerify(key)
         s.update(data)
         return s.verify(sig)
@@ -103,7 +121,7 @@ data class LicensePayload(
 ) {
     init {
         require(productCode.matches(Regex("[A-Z0-9]{1,16}"))) { "رمز المنتج غير صالح" }
-        require(fingerprint.matches(Regex("[0-9A-F]{32}|ANY"))) { "بصمة الجهاز غير صالحة" }
+        require(fingerprint.matches(Regex("[0-9A-F]{16,64}|ANY"))) { "بصمة الجهاز غير صالحة" }
         require(maxActivations in 1..1000) { "عدد التفعيلات يجب أن يكون بين 1 و 1000" }
         require(expiry == LicenseConfig.LIFETIME || isDate(expiry)) { "تاريخ الانتهاء غير صالح" }
         require(isDate(issuedOn)) { "تاريخ الإصدار غير صالح" }
@@ -197,7 +215,15 @@ object LicenseToken {
     }
 
     fun split(raw: String): Pair<ByteArray, ByteArray> {
-        val compact = normalize(raw)
+        var compact = normalize(raw)
+        when {
+            compact.startsWith("SCHL") -> { /* full prefix */ }
+            compact.startsWith("CHL") -> compact = "S" + compact
+            compact.startsWith("HL") -> compact = "SC" + compact
+            compact.startsWith("L") -> compact = "SCH" + compact
+            compact.startsWith("KE") -> compact = "SCHL" + compact.removePrefix("KE")
+            else -> compact = "SCHL" + compact
+        }
         require(compact.startsWith(LicenseConfig.PREFIX)) { "صيغة مفتاح التفعيل غير صالحة" }
         val body = compact.removePrefix(LicenseConfig.PREFIX)
         require(body.length > LicenseConfig.SIG_CHARS) { "مفتاح التفعيل ناقص أو تالف" }

@@ -729,7 +729,7 @@ fun ToastNotificationHost(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun AppLogo(compact: Boolean = false) {
+fun AppLogo(compact: Boolean = false, subtitle: String? = null) {
     val iconBitmap = remember {
         Thread.currentThread().contextClassLoader
             .getResourceAsStream("images/app-icon.png")
@@ -776,9 +776,10 @@ fun AppLogo(compact: Boolean = false) {
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "نظام إدارة المدرسة المتكامل",
+                    text = subtitle ?: "نظام إدارة المدرسة المتكامل",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         } else {
@@ -790,9 +791,10 @@ fun AppLogo(compact: Boolean = false) {
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "الإدارة المدرسية",
+                    text = subtitle ?: "الإدارة المدرسية",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }

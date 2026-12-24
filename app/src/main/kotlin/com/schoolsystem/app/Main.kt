@@ -23,33 +23,48 @@ import com.schoolsystem.app.navigation.AppShell
 import java.io.File
 import javax.swing.JOptionPane
 
-private const val PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEAtabm9VwaOdcaGnS2AzEWZEqVaqQY+Cw+JFZbdmSTwUg="
+private const val PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEA9URWjEr7IObSFoeEzwIaL/PcePnxYXF4ukTHMDekVe4="
 
 fun main() {
-    if (!checkOrActivateLicense()) return
+    try {
+        if (!checkOrActivateLicense()) return
 
-    val container = AppContainer()
-    if (!initializeApplication(container.authService)) return
+        val container = AppContainer()
+        if (!initializeApplication(container.authService)) return
 
-    application {
-        val appIcon = remember {
-            Thread.currentThread().contextClassLoader
-                .getResourceAsStream("images/app-icon.png")
-                ?.use { BitmapPainter(loadImageBitmap(it)) }
+        application {
+            val appIcon = remember {
+                Thread.currentThread().contextClassLoader
+                    .getResourceAsStream("images/app-icon.png")
+                    ?.use { BitmapPainter(loadImageBitmap(it)) }
+            }
+            Window(
+                onCloseRequest = ::exitApplication,
+                title = "نظام إدارة المدرسة المتكامل",
+                icon = appIcon,
+                state = WindowState(size = DpSize(1280.dp, 820.dp)),
+            ) {
+                AppShell(container = container)
+            }
         }
-        Window(
-            onCloseRequest = ::exitApplication,
-            title = "نظام إدارة المدرسة المتكامل",
-            icon = appIcon,
-            state = WindowState(size = DpSize(1280.dp, 820.dp)),
-        ) {
-            AppShell(container = container)
-        }
+    } catch (e: Throwable) {
+        logStartupException(e)
+        showStartupError("حدث خطأ غير متوقع أثناء إقلاع البرنامج:\n${e.localizedMessage ?: e.message}")
     }
+}
+
+private fun logStartupException(e: Throwable) {
+    try {
+        val appDataDir = File(System.getProperty("user.home"), ".schoolsystem")
+        appDataDir.mkdirs()
+        val logFile = File(appDataDir, "startup_error.log")
+        logFile.writeText("=== Crash Report ${java.time.LocalDateTime.now()} ===\n" + e.stackTraceToString())
+    } catch (_: Exception) {}
 }
 
 private fun checkOrActivateLicense(): Boolean {
     val appDataDir = File(System.getProperty("user.home"), ".schoolsystem")
+    appDataDir.mkdirs()
     val fp = DeviceFingerprint.forThisMachine()
     val store = LicenseStateStore(File(appDataDir, "license.dat"), fp)
     val manager = LicenseManager(PUBLIC_KEY_B64, store, fp)
