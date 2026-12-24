@@ -49,6 +49,16 @@ fun ParentNotificationsScreen() {
         student?.let { NotificationGenerator.generateNotice(it, selectedType, customDetails) }
     }
 
+    val currentLang = com.schoolsystem.app.core.i18n.I18n.currentLanguage
+    val noticeTypes = remember(currentLang) {
+        listOf(
+            NotificationNoticeType.ABSENCE_WARNING to com.schoolsystem.app.core.i18n.I18n.t("notice_absence_warning"),
+            NotificationNoticeType.BEHAVIORAL_NOTICE to com.schoolsystem.app.core.i18n.I18n.t("notice_behavioral"),
+            NotificationNoticeType.LOW_GRADE_ALERT to com.schoolsystem.app.core.i18n.I18n.t("notice_low_grade"),
+            NotificationNoticeType.GENERAL_ANNOUNCEMENT to com.schoolsystem.app.core.i18n.I18n.t("notice_general")
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -56,24 +66,20 @@ fun ParentNotificationsScreen() {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("إشعارات أولياء الأمور (WhatsApp & SMS)", "توليد وإرسال وحفظ تنبيهات الغياب والسلوك والمستوى الدراسي")
 
-        SectionCard("1. تحديد الطالب ونوع التنبيه", subtitle = "اختر الطالب ونوع الإشعار المطلوب إنشاؤه وحفظه بالسجل") {
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("parent_notifications"), com.schoolsystem.app.core.i18n.I18n.t("parent_notifications_subtitle"))
+
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("select_student_notice_type"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("select_student_notice_type_sub")) {
             FormRow {
                 StudentPicker(students, selectedStudentId) { selectedStudentId = it.id }
             }
 
             Spacer(Modifier.height(8.dp))
 
-            Text("نوع الإشعار:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(com.schoolsystem.app.core.i18n.I18n.t("notice_type"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    NotificationNoticeType.ABSENCE_WARNING to "إنذار غياب",
-                    NotificationNoticeType.BEHAVIORAL_NOTICE to "ملاحظة سلوكية",
-                    NotificationNoticeType.LOW_GRADE_ALERT to "تنبيه المستوى الدراسي",
-                    NotificationNoticeType.GENERAL_ANNOUNCEMENT to "إعلان عام"
-                ).forEach { (type, label) ->
+                noticeTypes.forEach { (type, label) ->
                     ActionButton(
                         label = label,
                         isSecondary = selectedType != type
@@ -84,16 +90,16 @@ fun ParentNotificationsScreen() {
             }
         }
 
-        SectionCard("إرسال جماعي حسب الصف", subtitle = "حفظ إشعار موحد لجميع طلاب الصف المحدد") {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("bulk_send_by_grade"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("bulk_send_sub")) {
             FormRow {
                 TextEntry(
-                    label = "الصف الدراسي (اتركه فارغاً للجميع)",
+                    label = com.schoolsystem.app.core.i18n.I18n.t("grade_level_optional"),
                     value = bulkGrade,
                     onValueChange = { bulkGrade = it },
                     placeholder = "مثال: الثالث الابتدائي",
                     modifier = Modifier.weight(1f)
                 )
-                ActionButton("حفظ الإشعار لجميع طلاب الصف") {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_notice_all_grade")) {
                     try {
                         val targets = students.filter {
                             bulkGrade.isBlank() || it.grade.contains(bulkGrade.trim(), ignoreCase = true)
@@ -121,12 +127,12 @@ fun ParentNotificationsScreen() {
             }
         }
 
-        SectionCard("2. تفاصيل ومحتوى الإشعار", subtitle = "تخصيص نص الرسالة وإرسالها أو حفظها") {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("notice_details_content"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("notice_details_sub")) {
 
             Spacer(Modifier.height(8.dp))
 
             TextEntry(
-                label = "تفاصيل الملاحظة أو المادة أو سبب التنبيه",
+                label = com.schoolsystem.app.core.i18n.I18n.t("notice_details_label"),
                 value = customDetails,
                 onValueChange = { customDetails = it },
                 placeholder = "اكتب أي تفاصيل إضافية للرسالة...",
@@ -135,7 +141,7 @@ fun ParentNotificationsScreen() {
         }
 
         notice?.let { generatedNotice ->
-            SectionCard("3. معاينة وحفظ وتوليد الرسالة الجاهزة", subtitle = "حفظ الإشعار بقاعدة البيانات والإرسال الفوري عبر الواتساب") {
+            SectionCard(com.schoolsystem.app.core.i18n.I18n.t("preview_save_notice"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("preview_save_sub")) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         text = "ولي الأمر: ${generatedNotice.student.guardianName} | هاتف: ${generatedNotice.student.guardianPhone.ifBlank { "غير مسجل" }}",
@@ -160,7 +166,7 @@ fun ParentNotificationsScreen() {
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ActionButton("حفظ السجل وإرسال عبر WhatsApp 💬") {
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_send_whatsapp")) {
                             try {
                                 notificationRepository.save(
                                     studentId = generatedNotice.student.id,
@@ -186,7 +192,7 @@ fun ParentNotificationsScreen() {
                             }
                         }
 
-                        ActionButton("نسخ النص للحافظة 📋", isSecondary = true) {
+                        ActionButton(com.schoolsystem.app.core.i18n.I18n.t("copy_text_clipboard"), isSecondary = true) {
                             clipboardManager.setText(AnnotatedString(generatedNotice.messageText))
                             NotificationManager.showSuccess("تم نسخ نص الرسالة للحافظة بنجاح")
                         }
@@ -195,8 +201,13 @@ fun ParentNotificationsScreen() {
             }
         }
 
-        SectionCard("سجل الإشعارات المرسلة (${recentHistory.size})", subtitle = "الأرشيف المحفوظ لقاعدة البيانات للإشعارات الموجهة لأولياء الأمور") {
-            DataTableHeader(listOf("الطالب", "نوع الإشعار", "العنوان", "التاريخ والوقت"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("sent_notifications_registry")} (${recentHistory.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("sent_notifications_sub")) {
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("student"),
+                com.schoolsystem.app.core.i18n.I18n.t("type"),
+                com.schoolsystem.app.core.i18n.I18n.t("title"),
+                com.schoolsystem.app.core.i18n.I18n.t("date_time")
+            ))
             recentHistory.forEachIndexed { index, item ->
                 DataLine(
                     listOf(item.studentName, item.noticeType, item.title, item.sentAt),
@@ -204,7 +215,7 @@ fun ParentNotificationsScreen() {
                 )
             }
             if (recentHistory.isEmpty()) {
-                Text("لا توجد إشعارات مسجلة بعد.")
+                Text(com.schoolsystem.app.core.i18n.I18n.t("no_notifications_recorded"))
             }
         }
     }
