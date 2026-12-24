@@ -45,5 +45,13 @@
   "license_active": "مجوز فعال است",
   "trial_period": "دوره آزمایشی",
   "days_remaining": "{0} روز باقی‌مانده",
-  "version": "نسخه v1.0.1"
+  "version": "نسخه v1.0.1",
+  "main_section": "بخش اصلی",
+  "extra_section": "بخش‌های اضافی",
+  "notifications": "اعلامیه‌های والدین",
+  "behavior": "رفتار و افت تحصیلی",
+  "medical": "درمانگاه مدرسه",
+  "activities": "فعالیت‌ها و رویدادها",
+  "operations": "امور اداری و عملیات",
+  "license": "مدیریت مجوز"
 }

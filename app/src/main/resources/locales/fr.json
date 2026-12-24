@@ -45,5 +45,13 @@
   "license_active": "Licence Active",
   "trial_period": "Période d'Essai",
   "days_remaining": "{0} Jours Restants",
-  "version": "Version v1.0.1"
+  "version": "Version v1.0.1",
+  "main_section": "Section Principale",
+  "extra_section": "Sections Supplémentaires",
+  "notifications": "Notifications aux Parents",
+  "behavior": "Comportement & Risque",
+  "medical": "Clinique Médicale",
+  "activities": "Activités & Événements",
+  "operations": "Opérations & Affaires",
+  "license": "Gestion de Licence"
 }

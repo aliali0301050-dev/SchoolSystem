@@ -71,30 +71,33 @@ import kotlinx.coroutines.withContext
 
 private data class NavPage(
     val key: String,
-    val title: String,
-    val section: String,
+    val titleKey: String,
+    val sectionKey: String,
     val icon: ImageVector,
     val isCore: Boolean = true
-)
+) {
+    val title: String get() = I18n.t(titleKey)
+    val section: String get() = I18n.t(sectionKey)
+}
 
 private val navigation = listOf(
-    NavPage("dashboard", "لوحة التحكم", "الأساسية", Icons.Outlined.Dashboard, isCore = true),
-    NavPage("students", "الطلاب", "الأساسية", Icons.Outlined.People, isCore = true),
-    NavPage("attendance", "الحضور والغياب", "الأساسية", Icons.Outlined.EventAvailable, isCore = true),
-    NavPage("grades", "الدرجات والتقييم", "الأساسية", Icons.Outlined.Grade, isCore = true),
-    NavPage("questions", "الأسئلة والامتحانات", "الأساسية", Icons.Outlined.Quiz, isCore = true),
-    NavPage("schedule", "المواد والجدول", "الأساسية", Icons.Outlined.MenuBook, isCore = true),
-    NavPage("fees", "الرسوم والأقساط", "الأساسية", Icons.Outlined.Payments, isCore = true),
-    NavPage("reports", "التقارير والنسخ", "الأساسية", Icons.Outlined.Assessment, isCore = true),
-    NavPage("notifications", "إشعارات أولياء الأمور", "أقسام إضافية", Icons.AutoMirrored.Outlined.Chat, isCore = false),
-    NavPage("behavior", "السلوك والتسرب", "أقسام إضافية", Icons.Outlined.WarningAmber, isCore = false),
-    NavPage("medical", "العيادة الطبية", "أقسام إضافية", Icons.Outlined.LocalHospital, isCore = false),
-    NavPage("activities", "الأنشطة والفعاليات", "أقسام إضافية", Icons.Outlined.EmojiEvents, isCore = false),
-    NavPage("exams", "جداول الامتحانات", "أقسام إضافية", Icons.Outlined.EventNote, isCore = false),
-    NavPage("staff", "الكادر المدرسي", "أقسام إضافية", Icons.Outlined.Badge, isCore = false),
-    NavPage("operations", "الشؤون والعمليات", "أقسام إضافية", Icons.Outlined.BusinessCenter, isCore = false),
-    NavPage("users", "المستخدمون والتدقيق", "أقسام إضافية", Icons.Outlined.AdminPanelSettings, isCore = false),
-    NavPage("license", "إدارة الترخيص", "أقسام إضافية", Icons.Outlined.VpnKey, isCore = false)
+    NavPage("dashboard", "dashboard", "main_section", Icons.Outlined.Dashboard, isCore = true),
+    NavPage("students", "students", "main_section", Icons.Outlined.People, isCore = true),
+    NavPage("attendance", "attendance", "main_section", Icons.Outlined.EventAvailable, isCore = true),
+    NavPage("grades", "grades", "main_section", Icons.Outlined.Grade, isCore = true),
+    NavPage("questions", "question_bank", "main_section", Icons.Outlined.Quiz, isCore = true),
+    NavPage("schedule", "schedule", "main_section", Icons.Outlined.MenuBook, isCore = true),
+    NavPage("fees", "fees", "main_section", Icons.Outlined.Payments, isCore = true),
+    NavPage("reports", "reports", "main_section", Icons.Outlined.Assessment, isCore = true),
+    NavPage("notifications", "notifications", "extra_section", Icons.AutoMirrored.Outlined.Chat, isCore = false),
+    NavPage("behavior", "behavior", "extra_section", Icons.Outlined.WarningAmber, isCore = false),
+    NavPage("medical", "medical", "extra_section", Icons.Outlined.LocalHospital, isCore = false),
+    NavPage("activities", "activities", "extra_section", Icons.Outlined.EmojiEvents, isCore = false),
+    NavPage("exams", "exams", "extra_section", Icons.Outlined.EventNote, isCore = false),
+    NavPage("staff", "staff", "extra_section", Icons.Outlined.Badge, isCore = false),
+    NavPage("operations", "operations", "extra_section", Icons.Outlined.BusinessCenter, isCore = false),
+    NavPage("users", "users_audit", "extra_section", Icons.Outlined.AdminPanelSettings, isCore = false),
+    NavPage("license", "license", "extra_section", Icons.Outlined.VpnKey, isCore = false)
 )
 
 private val stages = listOf("ALL" to "الكل", "PRIMARY" to "ابتدائي", "SECONDARY" to "ثانوي")
@@ -111,6 +114,7 @@ private fun roleDisplayName(role: String): String = when (role) {
 fun AppShell(
     container: AppContainer = remember { AppContainer() }
 ) {
+    val activeLang = I18n.currentLanguage
     var user by remember { mutableStateOf<User?>(null) }
     var loginError by remember { mutableStateOf<String?>(null) }
     var isLoggingIn by remember { mutableStateOf(false) }

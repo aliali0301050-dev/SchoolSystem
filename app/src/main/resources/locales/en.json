@@ -45,5 +45,13 @@
   "license_active": "License Active",
   "trial_period": "Trial Period",
   "days_remaining": "{0} Days Remaining",
-  "version": "Version v1.0.1"
+  "version": "Version v1.0.1",
+  "main_section": "Main Section",
+  "extra_section": "Extra Sections",
+  "notifications": "Parent Notifications",
+  "behavior": "Behavior & Risk",
+  "medical": "Medical Clinic",
+  "activities": "Activities & Events",
+  "operations": "Operations & Affairs",
+  "license": "License Management"
 }

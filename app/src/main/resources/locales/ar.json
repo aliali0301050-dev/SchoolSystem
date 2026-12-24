@@ -45,5 +45,13 @@
   "license_active": "الترخيص مفعل",
   "trial_period": "فترة تجريبية",
   "days_remaining": "أيام متبقية: {0}",
-  "version": "الإصدار v1.0.1"
+  "version": "الإصدار v1.0.1",
+  "main_section": "الأساسية",
+  "extra_section": "أقسام إضافية",
+  "notifications": "إشعارات أولياء الأمور",
+  "behavior": "السلوك والتسرب",
+  "medical": "العيادة الطبية",
+  "activities": "الأنشطة والفعاليات",
+  "operations": "الشؤون والعمليات",
+  "license": "إدارة الترخيص"
 }

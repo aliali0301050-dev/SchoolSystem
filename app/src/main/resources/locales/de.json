@@ -45,5 +45,13 @@
   "license_active": "Lizenz Aktiv",
   "trial_period": "Testzeitraum",
   "days_remaining": "{0} Tage Verbleibend",
-  "version": "Version v1.0.1"
+  "version": "Version v1.0.1",
+  "main_section": "Hauptbereich",
+  "extra_section": "Zusätzliche Bereiche",
+  "notifications": "Elternbenachrichtigungen",
+  "behavior": "Verhalten & Risiko",
+  "medical": "Schulmedizinische Klinik",
+  "activities": "Aktivitäten & Events",
+  "operations": "Betrieb & Verwaltung",
+  "license": "Lizenzverwaltung"
 }

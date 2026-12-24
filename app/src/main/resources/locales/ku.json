@@ -45,5 +45,13 @@
   "license_active": "مۆڵەت چالاکە",
   "trial_period": "ماوەی تاقیکردنەوە",
   "days_remaining": "{0} ڕۆژ ماوە",
-  "version": "وەشان v1.0.1"
+  "version": "وەشان v1.0.1",
+  "main_section": "بەشی سەرەکی",
+  "extra_section": "بەشەکانی تر",
+  "notifications": "ئاگادارییەکان",
+  "behavior": "ڕەوشت و مەترسی",
+  "medical": "نەخۆشخانەی قوتابخانە",
+  "activities": "چالاکییەکان",
+  "operations": "کاروبارەکان",
+  "license": "بەڕێوەبەردنی مۆڵەت"
 }

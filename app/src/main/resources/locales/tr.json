@@ -45,5 +45,13 @@
   "license_active": "Lisans Aktif",
   "trial_period": "Deneme Süresi",
   "days_remaining": "{0} Gün Kaldı",
-  "version": "Sürüm v1.0.1"
+  "version": "Sürüm v1.0.1",
+  "main_section": "Ana Bölüm",
+  "extra_section": "Ek Bölümler",
+  "notifications": "Veli Bildirimleri",
+  "behavior": "Davranış ve Risk",
+  "medical": "Okul Reviri",
+  "activities": "Etkinlikler ve Faaliyetler",
+  "operations": "İdari İşler ve Operasyon",
+  "license": "Lisans Yönetimi"
 }
