@@ -80,8 +80,10 @@ fun LoginScreen(
 
     var showRegisterDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
+    var showLangDropdown by remember { mutableStateOf(false) }
 
     val colors = MaterialTheme.colorScheme
+    val activeLang = com.schoolsystem.app.core.i18n.I18n.currentLanguage
 
     fun submit() {
         if (!isLoading && username.isNotBlank() && password.isNotBlank()) {
@@ -149,13 +151,13 @@ fun LoginScreen(
                         }
                         Column {
                             Text(
-                                text = "منظومة المدرسة الذكية",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("brand_title"),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
                             Text(
-                                text = "منظومة الإدارة المدرسية المتكاملة",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("brand_subtitle"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color.White.copy(alpha = 0.85f)
                             )
@@ -164,30 +166,30 @@ fun LoginScreen(
 
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            text = "تنظيم إداري متكامل\nلبيئة تعليمية أكثر كفاءة",
+                            text = com.schoolsystem.app.core.i18n.I18n.t("brand_hero"),
                             style = MaterialTheme.typography.headlineSmall.copy(lineHeight = 36.sp),
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         FeatureHighlight(
                             icon = Icons.Outlined.Assessment,
-                            title = "لوحة مؤشرات وتقارير فورية",
-                            subtitle = "متابعة الحضور، الدرجات، والرسوم بتقارير Excel و PDF"
+                            title = com.schoolsystem.app.core.i18n.I18n.t("feature_reports_title"),
+                            subtitle = com.schoolsystem.app.core.i18n.I18n.t("feature_reports_sub")
                         )
                         FeatureHighlight(
                             icon = Icons.Outlined.Security,
-                            title = "حماية وأمان عالي للبيانات",
-                            subtitle = "حفظ آمن لسجلات النظام ونسخ احتياطي تلقائي"
+                            title = com.schoolsystem.app.core.i18n.I18n.t("feature_security_title"),
+                            subtitle = com.schoolsystem.app.core.i18n.I18n.t("feature_security_sub")
                         )
                         FeatureHighlight(
                             icon = Icons.Outlined.VerifiedUser,
-                            title = "رصد مبكر لمؤشرات التسرب",
-                            subtitle = "تحليل آلي للانضباط والسلوك لدعم القرار التربوي"
+                            title = com.schoolsystem.app.core.i18n.I18n.t("feature_risk_title"),
+                            subtitle = com.schoolsystem.app.core.i18n.I18n.t("feature_risk_sub")
                         )
                     }
 
                     Text(
-                        text = "نظام محلي آمن  •  حفظ تلقائي للبيانات",
+                        text = com.schoolsystem.app.core.i18n.I18n.t("footer_safe_system"),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White.copy(alpha = 0.72f)
                     )
@@ -202,25 +204,55 @@ fun LoginScreen(
                         .padding(32.dp),
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
-                        text = "تسجيل الدخول",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.onSurface
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = "أدخل بيانات حسابك للوصول إلى مساحة العمل",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.onSurfaceVariant
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = com.schoolsystem.app.core.i18n.I18n.t("login"),
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.onSurface
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = com.schoolsystem.app.core.i18n.I18n.t("login_prompt"),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
+                        }
+                        Box {
+                            OutlinedButton(
+                                onClick = { showLangDropdown = true },
+                                shape = RoundedCornerShape(20.dp)
+                            ) {
+                                Text("🌐 " + activeLang.displayName, style = MaterialTheme.typography.labelMedium)
+                            }
+                            DropdownMenu(
+                                expanded = showLangDropdown,
+                                onDismissRequest = { showLangDropdown = false }
+                            ) {
+                                com.schoolsystem.app.core.i18n.Language.entries.forEach { lang ->
+                                    DropdownMenuItem(
+                                        text = { Text(lang.displayName, fontWeight = if (lang == activeLang) FontWeight.Bold else FontWeight.Normal) },
+                                        onClick = {
+                                            com.schoolsystem.app.core.i18n.I18n.setLanguage(lang)
+                                            showLangDropdown = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
 
                     Spacer(Modifier.height(20.dp))
 
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text("اسم المستخدم") },
+                        label = { Text(com.schoolsystem.app.core.i18n.I18n.t("username")) },
                         leadingIcon = { Icon(Icons.Outlined.Person, contentDescription = null) },
                         singleLine = true,
                         enabled = !isLoading,
@@ -239,13 +271,13 @@ fun LoginScreen(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("كلمة المرور") },
+                        label = { Text(com.schoolsystem.app.core.i18n.I18n.t("password")) },
                         leadingIcon = { Icon(Icons.Outlined.Lock, contentDescription = null) },
                         trailingIcon = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                 Icon(
                                     imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                    contentDescription = if (passwordVisible) "إخفاء كلمة المرور" else "إظهار كلمة المرور"
+                                    contentDescription = null
                                 )
                             }
                         },
@@ -302,7 +334,7 @@ fun LoginScreen(
                             Icon(Icons.AutoMirrored.Outlined.Login, contentDescription = null, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                text = "دخول إلى النظام",
+                                text = if (isLoading) com.schoolsystem.app.core.i18n.I18n.t("logging_in") else com.schoolsystem.app.core.i18n.I18n.t("login"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -317,10 +349,10 @@ fun LoginScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(onClick = { showRegisterDialog = true }) {
-                            Text("حساب جديد؟")
+                            Text(com.schoolsystem.app.core.i18n.I18n.t("new_account_question"))
                         }
                         TextButton(onClick = { showResetDialog = true }) {
-                            Text("إعادة تعيين كلمة المرور")
+                            Text(com.schoolsystem.app.core.i18n.I18n.t("reset_password"))
                         }
                     }
                 }

@@ -419,265 +419,266 @@
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-content">
-            <a href="#" class="logo">
-                <div class="logo-icon">🏫</div>
-                <span id="logoText">SchoolSystem</span>
-            </a>
-            <div class="nav-actions">
-                <button id="langToggleBtn" class="lang-switch-btn" onclick="toggleLanguage()">
-                    🌐 <span id="langBtnLabel">English</span>
-                </button>
-                <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-header" id="navDownload">تنزيل المثبّت</a>
-            </div>
+<!-- Header -->
+<header>
+    <div class="container nav-content">
+        <a href="#" class="logo">
+            <div class="logo-icon">🏫</div>
+            <span id="logoText">SchoolSystem</span>
+        </a>
+        <div class="nav-actions">
+            <button id="langToggleBtn" class="lang-switch-btn" onclick="toggleLanguage()">
+                🌐 <span id="langBtnLabel">English</span>
+            </button>
+            <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-header" id="navDownload">تنزيل المثبّت</a>
         </div>
-    </header>
+    </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="badge" id="badgeText">الإصدار المستقر v1.0.1 متاح الآن</div>
-            <h1 id="heroTitle">نظام إدارة المدرسة المتكامل الذكي</h1>
-            <p id="heroDesc">منظومة إدارية وتربوية متكاملة لسطح المكتب تضمن العمل أوفلاين بحفظ محلي كامل للبيانات، مع سهولة الإدارة والتحديث السحابي.</p>
-            <div class="cta-buttons">
-                <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-primary" id="heroDownloadBtn">
-                    <span>📥 تنزيل تثبيت الويندوز (SchoolSystem_Setup.exe)</span>
-                </a>
-                <a href="https://github.com/aliali0301050-dev/SchoolSystem" class="btn-secondary" target="_blank" id="repoBtn">
-                    <span>مستودع GitHub</span>
-                </a>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="badge" id="badgeText">الإصدار المستقر v1.0.1 متاح الآن</div>
+        <h1 id="heroTitle">نظام إدارة المدرسة المتكامل الذكي</h1>
+        <p id="heroDesc">منظومة إدارية وتربوية متكاملة لسطح المكتب تضمن العمل أوفلاين بحفظ محلي كامل للبيانات، مع سهولة الإدارة والتحديث السحابي.</p>
+        <div class="cta-buttons">
+            <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-primary" id="heroDownloadBtn">
+                <span>📥 تنزيل تثبيت الويندوز (SchoolSystem_Setup.exe)</span>
+            </a>
+            <a href="https://github.com/aliali0301050-dev/SchoolSystem" class="btn-secondary" target="_blank" id="repoBtn">
+                <span>مستودع GitHub</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content Container -->
+<main class="container">
+
+    <!-- SmartScreen Notice -->
+    <div class="notice-box">
+        <div class="notice-icon">💡</div>
+        <div class="notice-content">
+            <h4 id="smartscreenTitle">ملاحظة عند التشغيل لأول مرة في ويندوز (Windows SmartScreen):</h4>
+            <p id="smartscreenDesc">عند تشغيل ملف التثبيت لأول مرة، قد تظهر شاشة حماية ويندوز. لتجاوزها والاستمرار للتثبيت: اضغط على <strong>More info</strong> (مزيد من المعلومات) ثم اختر <strong>Run anyway</strong> (تشغيل على أي حال).</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2 id="featuresTitle">كل ما تحتاجه لإدارة مدرسية ناجحة</h2>
+            <p id="featuresDesc">صُمم النظام ليلبي كافة متطلبات الإدارة المدرسية الحديثة بكفاءة عالية وأمان أوفلاين كامل</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 id="f1Title">تقارير ومؤشرات فورية</h3>
+                <p id="f1Desc">متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3 id="f2Title">إدارة الشؤون والطلاب</h3>
+                <p id="f2Desc">سجلات شاملة للطلاب، متابعة السلوك، العيادة الطبية، والجداول الدراسية لكل مرحلة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3 id="f3Title">حفظ أوفلاين وأمان عالي</h3>
+                <p id="f3Desc">تشفير BCrypt لحسابات المستخدمين وحفظ محلي آمن 100% لقواعد البيانات دون الاعتماد على خوادم خارجية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3 id="f4Title">تحديثات سحابية اختيارية</h3>
+                <p id="f4Desc">نظام آلي مدمج للتحقق من التحديثات المستقبلية فور صدورها على GitHub لترقية النظام بسلاسة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3 id="f5Title">تثبيت ذاتي ومستقل</h3>
+                <p id="f5Desc">حزمة تثبيت مستقلة تعمل فوراً دون الحاجة لتثبيت بيئات Java أو برامج إضافية على جهازك.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3 id="f6Title">إلغاء تثبيت رسمية</h3>
+                <p id="f6Desc">يتضمن زر إلغاء تثبيت مستقل ومسجل في لوحة تحكم ويندوز لإزالة التطبيق بنظافة تامة.</p>
             </div>
         </div>
     </section>
 
-    <!-- Main Content Container -->
-    <main class="container">
-
-        <!-- SmartScreen Notice -->
-        <div class="notice-box">
-            <div class="notice-icon">💡</div>
-            <div class="notice-content">
-                <h4 id="smartscreenTitle">ملاحظة عند التشغيل لأول مرة في ويندوز (Windows SmartScreen):</h4>
-                <p id="smartscreenDesc">عند تشغيل ملف التثبيت لأول مرة، قد تظهر شاشة حماية ويندوز. لتجاوزها والاستمرار للتثبيت: اضغط على <strong>More info</strong> (مزيد من المعلومات) ثم اختر <strong>Run anyway</strong> (تشغيل على أي حال).</p>
-            </div>
+    <!-- Download Banner -->
+    <div class="download-box">
+        <h3 id="downloadBoxTitle">جاهز لبدء استخدام نظام إدارة المدرسة؟</h3>
+        <p id="downloadBoxDesc">حمل برنامج التثبيت الآن بضغطة زر واحدة وابدأ إعداد مدرستك مجاناً.</p>
+        <div class="specs-list">
+            <div class="spec-item" id="specOs">نظام التشغيل: <strong>Windows 10 / 11 (64-bit)</strong></div>
+            <div class="spec-item" id="specSize">حجم التنزيل: <strong>126.9 MB (~127 MB)</strong></div>
+            <div class="spec-item" id="specVer">الإصدار: <strong>v1.0.1</strong></div>
         </div>
+        <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-primary" id="boxDownloadBtn">
+            <span>تنزيل SchoolSystem_Setup.exe</span>
+        </a>
+    </div>
 
-        <!-- Features Section -->
-        <section class="features">
-            <div class="section-title">
-                <h2 id="featuresTitle">كل ما تحتاجه لإدارة مدرسية ناجحة</h2>
-                <p id="featuresDesc">صُمم النظام ليلبي كافة متطلبات الإدارة المدرسية الحديثة بكفاءة عالية وأمان أوفلاين كامل</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3 id="f1Title">تقارير ومؤشرات فورية</h3>
-                    <p id="f1Desc">متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👨‍🎓</div>
-                    <h3 id="f2Title">إدارة الشؤون والطلاب</h3>
-                    <p id="f2Desc">سجلات شاملة للطلاب، متابعة السلوك، العيادة الطبية، والجداول الدراسية لكل مرحلة.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔐</div>
-                    <h3 id="f3Title">حفظ أوفلاين وأمان عالي</h3>
-                    <p id="f3Desc">تشفير BCrypt لحسابات المستخدمين وحفظ محلي آمن 100% لقواعد البيانات دون الاعتماد على خوادم خارجية.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔄</div>
-                    <h3 id="f4Title">تحديثات سحابية اختيارية</h3>
-                    <p id="f4Desc">نظام آلي مدمج للتحقق من التحديثات المستقبلية فور صدورها على GitHub لترقية النظام بسلاسة.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💻</div>
-                    <h3 id="f5Title">تثبيت ذاتي ومستقل</h3>
-                    <p id="f5Desc">حزمة تثبيت مستقلة تعمل فوراً دون الحاجة لتثبيت بيئات Java أو برامج إضافية على جهازك.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚙️</div>
-                    <h3 id="f6Title">إلغاء تثبيت رسمية</h3>
-                    <p id="f6Desc">يتضمن زر إلغاء تثبيت مستقل ومسجل في لوحة تحكم ويندوز لإزالة التطبيق بنظافة تامة.</p>
-                </div>
-            </div>
-        </section>
+    <!-- Verification & Hash Section -->
+    <section class="verification-card">
+        <h3 id="verifyTitle">🛡️ التحقق من سلامة الملف (File Integrity Check)</h3>
+        <div class="verification-grid">
+            <div class="verification-label" id="verifyFileNameLabel">اسم الملف:</div>
+            <div class="verification-value">SchoolSystem_Setup.exe</div>
 
-        <!-- Download Banner -->
-        <div class="download-box">
-            <h3 id="downloadBoxTitle">جاهز لبدء استخدام نظام إدارة المدرسة؟</h3>
-            <p id="downloadBoxDesc">حمل برنامج التثبيت الآن بضغطة زر واحدة وابدأ إعداد مدرستك مجاناً.</p>
-            <div class="specs-list">
-                <div class="spec-item" id="specOs">نظام التشغيل: <strong>Windows 10 / 11 (64-bit)</strong></div>
-                <div class="spec-item" id="specSize">حجم التنزيل: <strong>126.9 MB (~127 MB)</strong></div>
-                <div class="spec-item" id="specVer">الإصدار: <strong>v1.0.1</strong></div>
-            </div>
-            <a href="https://github.com/aliali0301050-dev/SchoolSystem/releases/download/v1.0.1/SchoolSystem_Setup.exe" class="btn-primary" id="boxDownloadBtn">
-                <span>تنزيل SchoolSystem_Setup.exe</span>
-            </a>
+            <div class="verification-label" id="verifyExpectedSizeLabel">الحجم المتوقع:</div>
+            <div class="verification-value">126.9 MB</div>
+
+            <div class="verification-label" id="verifyHashLabel">بصمة SHA-256:</div>
+            <div class="verification-value">AB288128C0076C60976496FE6775D48354C5BE8C25519A914FFAB52AA3A7FB1D</div>
         </div>
-
-        <!-- Verification & Hash Section -->
-        <section class="verification-card">
-            <h3 id="verifyTitle">🛡️ التحقق من سلامة الملف (File Integrity Check)</h3>
-            <div class="verification-grid">
-                <div class="verification-label" id="verifyFileNameLabel">اسم الملف:</div>
-                <div class="verification-value">SchoolSystem_Setup.exe</div>
-
-                <div class="verification-label" id="verifyExpectedSizeLabel">الحجم المتوقع:</div>
-                <div class="verification-value">126.9 MB</div>
-
-                <div class="verification-label" id="verifyHashLabel">بصمة SHA-256:</div>
-                <div class="verification-value">A8D372806EF5042781DF78E68CC3167CF5391C3EF0F8C7B5D3C602DC15C6F993</div>
-            </div>
-            <div style="margin-top: 16px;">
-                <div class="verification-label" id="verifyCmdLabel" style="margin-bottom: 4px;">أمر التحقق عبر PowerShell:</div>
-                <div class="code-block">Get-FileHash .\SchoolSystem_Setup.exe -Algorithm SHA256</div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p id="footerText">جميع الحقوق محفوظة © 2026 <strong>SchoolSystem</strong> | تم التطوير بواسطة <a href="https://github.com/aliali0301050-dev" target="_blank">aliali0301050-dev</a></p>
+        <div style="margin-top: 16px;">
+            <div class="verification-label" id="verifyCmdLabel" style="margin-bottom: 4px;">أمر التحقق عبر PowerShell:</div>
+            <div class="code-block">Get-FileHash .\SchoolSystem_Setup.exe -Algorithm SHA256</div>
         </div>
-    </footer>
+    </section>
 
-    <!-- Interactive i18n Script -->
-        const i18n = {
-            ar: {
-                dir: "rtl",
-                pageTitle: "نظام إدارة المدرسة المتكامل — SchoolSystem",
-                langBtn: "English",
-                navDownload: "تنزيل المثبّت",
-                badgeText: "الإصدار المستقر v1.0.1 متاح الآن",
-                heroTitle: "نظام إدارة المدرسة المتكامل الذكي",
-                heroDesc: "منظومة إدارية وتربوية متكاملة لسطح المكتب تضمن العمل أوفلاين بحفظ محلي كامل للبيانات، مع سهولة الإدارة والتحديث السحابي.",
-                heroDownloadBtn: "📥 تنزيل تثبيت الويندوز (SchoolSystem_Setup.exe)",
-                repoBtn: "مستودع GitHub",
-                smartscreenTitle: "ملاحظة عند التشغيل لأول مرة في ويندوز (Windows SmartScreen):",
-                smartscreenDesc: "عند تشغيل ملف التثبيت لأول مرة، قد تظهر شاشة حماية ويندوز. لتجاوزها والاستمرار للتثبيت: اضغط على <strong>More info</strong> (مزيد من المعلومات) ثم اختر <strong>Run anyway</strong> (تشغيل على أي حال).",
-                featuresTitle: "كل ما تحتاجه لإدارة مدرسية ناجحة",
-                featuresDesc: "صُمم النظام ليلبي كافة متطلبات الإدارة المدرسية الحديثة بكفاءة عالية وأمان أوفلاين كامل",
-                f1Title: "تقارير ومؤشرات فورية",
-                f1Desc: "متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.",
-                f2Title: "إدارة الشؤون والطلاب",
-                f2Desc: "سجلات شاملة للطلاب، متابعة السلوك، العيادة الطبية، والجداول الدراسية لكل مرحلة.",
-                f3Title: "حفظ أوفلاين وأمان عالي",
-                f3Desc: "تشفير BCrypt لحسابات المستخدمين وحفظ محلي آمن 100% لقواعد البيانات دون الاعتماد على خوادم خارجية.",
-                f4Title: "تحديثات سحابية اختيارية",
-                f4Desc: "نظام آلي مدمج للتحقق من التحديثات المستقبلية فور صدورها على GitHub لترقية النظام بسلاسة.",
-                f5Title: "تثبيت ذاتي ومستقل",
-                f5Desc: "حزمة تثبيت مستقلة تعمل فوراً دون الحاجة لتثبيت بيئات Java أو برامج إضافية على جهازك.",
-                f6Title: "إلغاء تثبيت رسمية",
-                f6Desc: "يتضمن زر إلغاء تثبيت مستقل ومسجل في لوحة تحكم ويندوز لإزالة التطبيق بنظافة تامة.",
-                downloadBoxTitle: "جاهز لبدء استخدام نظام إدارة المدرسة؟",
-                downloadBoxDesc: "حمل برنامج التثبيت الآن بضغطة زر واحدة وابدأ إعداد مدرستك مجاناً.",
-                specOs: "نظام التشغيل: <strong>Windows 10 / 11 (64-bit)</strong>",
-                specSize: "حجم التنزيل: <strong>126.9 MB (~127 MB)</strong>",
-                specVer: "الإصدار: <strong>v1.0.1</strong>",
-                boxDownloadBtn: "تنزيل SchoolSystem_Setup.exe",
-                verifyTitle: "🛡️ التحقق من سلامة الملف (File Integrity Check)",
-                verifyFileNameLabel: "اسم الملف:",
-                verifyExpectedSizeLabel: "الحجم المتوقع:",
-                verifyHashLabel: "بصمة SHA-256:",
-                verifyCmdLabel: "أمر التحقق عبر PowerShell:",
-                footerText: "جميع الحقوق محفوظة © 2026 <strong>SchoolSystem</strong> | تم التطوير بواسطة <a href=\"https://github.com/aliali0301050-dev\" target=\"_blank\">aliali0301050-dev</a>"
-            },
-            en: {
-                dir: "ltr",
-                pageTitle: "Integrated School Management System — SchoolSystem",
-                langBtn: "العربية",
-                navDownload: "Download Installer",
-                badgeText: "Stable Release v1.0.1 Available Now",
-                heroTitle: "Smart Integrated School Management System",
-                heroDesc: "A complete desktop administrative and educational system operating 100% offline with local data storage, featuring seamless management and cloud updates.",
-                heroDownloadBtn: "📥 Download Windows Installer (SchoolSystem_Setup.exe)",
-                repoBtn: "GitHub Repository",
-                smartscreenTitle: "Notice for First-Time Run on Windows (SmartScreen):",
-                smartscreenDesc: "When launching the installer for the first time, Windows protection may appear. To bypass: click <strong>More info</strong> and select <strong>Run anyway</strong>.",
-                featuresTitle: "Everything You Need for Successful School Management",
-                featuresDesc: "Engineered to meet all modern school administration requirements with top performance and complete offline security.",
-                f1Title: "Instant Analytics & Reports",
-                f1Desc: "Real-time tracking of attendance, grades, and fees with instant export capabilities to Excel and PDF.",
-                f2Title: "Student & Academic Records",
-                f2Desc: "Comprehensive student profiles, behavior tracking, medical clinic logs, and master class schedules.",
-                f3Title: "Offline Storage & High Security",
-                f3Desc: "BCrypt encryption for user credentials and 100% secure local database storage with no external dependencies.",
-                f4Title: "Optional Cloud Updates",
-                f4Desc: "Integrated automated update checker retrieving new releases directly from GitHub to upgrade your system seamlessly.",
-                f5Title: "Standalone Self-Installer",
-                f5Desc: "Self-contained installation package running out-of-the-box without requiring separate Java runtime installation.",
-                f6Title: "Clean Official Uninstaller",
-                f6Desc: "Includes a standalone uninstaller registered in Windows Add/Remove Programs for clean removal.",
-                downloadBoxTitle: "Ready to Start Using SchoolSystem?",
-                downloadBoxDesc: "Download the installer now with a single click and set up your school for free.",
-                specOs: "Operating System: <strong>Windows 10 / 11 (64-bit)</strong>",
-                specSize: "Download Size: <strong>126.9 MB (~127 MB)</strong>",
-                specVer: "Version: <strong>v1.0.1</strong>",
-                boxDownloadBtn: "Download SchoolSystem_Setup.exe",
-                verifyTitle: "🛡️ File Integrity Check",
-                verifyFileNameLabel: "File Name:",
-                verifyExpectedSizeLabel: "Expected Size:",
-                verifyHashLabel: "SHA-256 Hash:",
-                verifyCmdLabel: "PowerShell Verification Command:",
-                footerText: "All Rights Reserved © 2026 <strong>SchoolSystem</strong> | Developed by <a href=\"https://github.com/aliali0301050-dev\" target=\"_blank\">aliali0301050-dev</a>"
-            }
-        };
+</main>
 
-        let currentLang = "ar";
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p id="footerText">جميع الحقوق محفوظة © 2026 <strong>SchoolSystem</strong> | تم التطوير بواسطة <a href="https://github.com/aliali0301050-dev" target="_blank">aliali0301050-dev</a></p>
+    </div>
+</footer>
 
-        function toggleLanguage() {
-            currentLang = currentLang === "ar" ? "en" : "ar";
-            const data = i18n[currentLang];
-
-            document.title = data.pageTitle;
-            document.documentElement.dir = data.dir;
-            document.documentElement.lang = currentLang;
-
-            document.getElementById("langBtnLabel").innerText = data.langBtn;
-            document.getElementById("navDownload").innerText = data.navDownload;
-            document.getElementById("badgeText").innerText = data.badgeText;
-            document.getElementById("heroTitle").innerText = data.heroTitle;
-            document.getElementById("heroDesc").innerText = data.heroDesc;
-            document.getElementById("heroDownloadBtn").innerHTML = `<span>${data.heroDownloadBtn}</span>`;
-            document.getElementById("repoBtn").innerHTML = `<span>${data.repoBtn}</span>`;
-            document.getElementById("smartscreenTitle").innerText = data.smartscreenTitle;
-            document.getElementById("smartscreenDesc").innerHTML = data.smartscreenDesc;
-
-            document.getElementById("featuresTitle").innerText = data.featuresTitle;
-            document.getElementById("featuresDesc").innerText = data.featuresDesc;
-            document.getElementById("f1Title").innerText = data.f1Title;
-            document.getElementById("f1Desc").innerText = data.f1Desc;
-            document.getElementById("f2Title").innerText = data.f2Title;
-            document.getElementById("f2Desc").innerText = data.f2Desc;
-            document.getElementById("f3Title").innerText = data.f3Title;
-            document.getElementById("f3Desc").innerText = data.f3Desc;
-            document.getElementById("f4Title").innerText = data.f4Title;
-            document.getElementById("f4Desc").innerText = data.f4Desc;
-            document.getElementById("f5Title").innerText = data.f5Title;
-            document.getElementById("f5Desc").innerText = data.f5Desc;
-            document.getElementById("f6Title").innerText = data.f6Title;
-            document.getElementById("f6Desc").innerText = data.f6Desc;
-
-            document.getElementById("downloadBoxTitle").innerText = data.downloadBoxTitle;
-            document.getElementById("downloadBoxDesc").innerText = data.downloadBoxDesc;
-            document.getElementById("specOs").innerHTML = data.specOs;
-            document.getElementById("specSize").innerHTML = data.specSize;
-            document.getElementById("specVer").innerHTML = data.specVer;
-            document.getElementById("boxDownloadBtn").innerHTML = `<span>${data.boxDownloadBtn}</span>`;
-
-            document.getElementById("verifyTitle").innerText = data.verifyTitle;
-            document.getElementById("verifyFileNameLabel").innerText = data.verifyFileNameLabel;
-            document.getElementById("verifyExpectedSizeLabel").innerText = data.verifyExpectedSizeLabel;
-            document.getElementById("verifyHashLabel").innerText = data.verifyHashLabel;
-            document.getElementById("verifyCmdLabel").innerText = data.verifyCmdLabel;
-
-            document.getElementById("footerText").innerHTML = data.footerText;
+<!-- Interactive i18n Script -->
+<script>
+    const i18n = {
+        ar: {
+            dir: "rtl",
+            pageTitle: "نظام إدارة المدرسة المتكامل — SchoolSystem",
+            langBtn: "English",
+            navDownload: "تنزيل المثبّت",
+            badgeText: "الإصدار المستقر v1.0.1 متاح الآن",
+            heroTitle: "نظام إدارة المدرسة المتكامل الذكي",
+            heroDesc: "منظومة إدارية وتربوية متكاملة لسطح المكتب تضمن العمل أوفلاين بحفظ محلي كامل للبيانات، مع سهولة الإدارة والتحديث السحابي.",
+            heroDownloadBtn: "📥 تنزيل تثبيت الويندوز (SchoolSystem_Setup.exe)",
+            repoBtn: "مستودع GitHub",
+            smartscreenTitle: "ملاحظة عند التشغيل لأول مرة في ويندوز (Windows SmartScreen):",
+            smartscreenDesc: "عند تشغيل ملف التثبيت لأول مرة، قد تظهر شاشة حماية ويندوز. لتجاوزها والاستمرار للتثبيت: اضغط على <strong>More info</strong> (مزيد من المعلومات) ثم اختر <strong>Run anyway</strong> (تشغيل على أي حال).",
+            featuresTitle: "كل ما تحتاجه لإدارة مدرسية ناجحة",
+            featuresDesc: "صُمم النظام ليلبي كافة متطلبات الإدارة المدرسية الحديثة بكفاءة عالية وأمان أوفلاين كامل",
+            f1Title: "تقارير ومؤشرات فورية",
+            f1Desc: "متابعة دقيقة للحضور والغياب، والدرجات، والرسوم مع إمكانية تصدير التقارير الفورية كملفات Excel و PDF.",
+            f2Title: "إدارة الشؤون والطلاب",
+            f2Desc: "سجلات شاملة للطلاب، متابعة السلوك، العيادة الطبية، والجداول الدراسية لكل مرحلة.",
+            f3Title: "حفظ أوفلاين وأمان عالي",
+            f3Desc: "تشفير BCrypt لحسابات المستخدمين وحفظ محلي آمن 100% لقواعد البيانات دون الاعتماد على خوادم خارجية.",
+            f4Title: "تحديثات سحابية اختيارية",
+            f4Desc: "نظام آلي مدمج للتحقق من التحديثات المستقبلية فور صدورها على GitHub لترقية النظام بسلاسة.",
+            f5Title: "تثبيت ذاتي ومستقل",
+            f5Desc: "حزمة تثبيت مستقلة تعمل فوراً دون الحاجة لتثبيت بيئات Java أو برامج إضافية على جهازك.",
+            f6Title: "إلغاء تثبيت رسمية",
+            f6Desc: "يتضمن زر إلغاء تثبيت مستقل ومسجل في لوحة تحكم ويندوز لإزالة التطبيق بنظافة تامة.",
+            downloadBoxTitle: "جاهز لبدء استخدام نظام إدارة المدرسة؟",
+            downloadBoxDesc: "حمل برنامج التثبيت الآن بضغطة زر واحدة وابدأ إعداد مدرستك مجاناً.",
+            specOs: "نظام التشغيل: <strong>Windows 10 / 11 (64-bit)</strong>",
+            specSize: "حجم التنزيل: <strong>126.9 MB (~127 MB)</strong>",
+            specVer: "الإصدار: <strong>v1.0.1</strong>",
+            boxDownloadBtn: "تنزيل SchoolSystem_Setup.exe",
+            verifyTitle: "🛡️ التحقق من سلامة الملف (File Integrity Check)",
+            verifyFileNameLabel: "اسم الملف:",
+            verifyExpectedSizeLabel: "الحجم المتوقع:",
+            verifyHashLabel: "بصمة SHA-256:",
+            verifyCmdLabel: "أمر التحقق عبر PowerShell:",
+            footerText: "جميع الحقوق محفوظة © 2026 <strong>SchoolSystem</strong> | تم التطوير بواسطة <a href=\"https://github.com/aliali0301050-dev\" target=\"_blank\">aliali0301050-dev</a>"
+        },
+        en: {
+            dir: "ltr",
+            pageTitle: "Integrated School Management System — SchoolSystem",
+            langBtn: "العربية",
+            navDownload: "Download Installer",
+            badgeText: "Stable Release v1.0.1 Available Now",
+            heroTitle: "Smart Integrated School Management System",
+            heroDesc: "A complete desktop administrative and educational system operating 100% offline with local data storage, featuring seamless management and cloud updates.",
+            heroDownloadBtn: "📥 Download Windows Installer (SchoolSystem_Setup.exe)",
+            repoBtn: "GitHub Repository",
+            smartscreenTitle: "Notice for First-Time Run on Windows (SmartScreen):",
+            smartscreenDesc: "When launching the installer for the first time, Windows protection may appear. To bypass: click <strong>More info</strong> and select <strong>Run anyway</strong>.",
+            featuresTitle: "Everything You Need for Successful School Management",
+            featuresDesc: "Engineered to meet all modern school administration requirements with top performance and complete offline security.",
+            f1Title: "Instant Analytics & Reports",
+            f1Desc: "Real-time tracking of attendance, grades, and fees with instant export capabilities to Excel and PDF.",
+            f2Title: "Student & Academic Records",
+            f2Desc: "Comprehensive student profiles, behavior tracking, medical clinic logs, and master class schedules.",
+            f3Title: "Offline Storage & High Security",
+            f3Desc: "BCrypt encryption for user credentials and 100% secure local database storage with no external dependencies.",
+            f4Title: "Optional Cloud Updates",
+            f4Desc: "Integrated automated update checker retrieving new releases directly from GitHub to upgrade your system seamlessly.",
+            f5Title: "Standalone Self-Installer",
+            f5Desc: "Self-contained installation package running out-of-the-box without requiring separate Java runtime installation.",
+            f6Title: "Clean Official Uninstaller",
+            f6Desc: "Includes a standalone uninstaller registered in Windows Add/Remove Programs for clean removal.",
+            downloadBoxTitle: "Ready to Start Using SchoolSystem?",
+            downloadBoxDesc: "Download the installer now with a single click and set up your school for free.",
+            specOs: "Operating System: <strong>Windows 10 / 11 (64-bit)</strong>",
+            specSize: "Download Size: <strong>126.9 MB (~127 MB)</strong>",
+            specVer: "Version: <strong>v1.0.1</strong>",
+            boxDownloadBtn: "Download SchoolSystem_Setup.exe",
+            verifyTitle: "🛡️ File Integrity Check",
+            verifyFileNameLabel: "File Name:",
+            verifyExpectedSizeLabel: "Expected Size:",
+            verifyHashLabel: "SHA-256 Hash:",
+            verifyCmdLabel: "PowerShell Verification Command:",
+            footerText: "All Rights Reserved © 2026 <strong>SchoolSystem</strong> | Developed by <a href=\"https://github.com/aliali0301050-dev\" target=\"_blank\">aliali0301050-dev</a>"
         }
-    </script>
+    };
+
+    let currentLang = "ar";
+
+    function toggleLanguage() {
+        currentLang = currentLang === "ar" ? "en" : "ar";
+        const data = i18n[currentLang];
+
+        document.title = data.pageTitle;
+        document.documentElement.dir = data.dir;
+        document.documentElement.lang = currentLang;
+
+        document.getElementById("langBtnLabel").innerText = data.langBtn;
+        document.getElementById("navDownload").innerText = data.navDownload;
+        document.getElementById("badgeText").innerText = data.badgeText;
+        document.getElementById("heroTitle").innerText = data.heroTitle;
+        document.getElementById("heroDesc").innerText = data.heroDesc;
+        document.getElementById("heroDownloadBtn").innerHTML = `<span>${data.heroDownloadBtn}</span>`;
+        document.getElementById("repoBtn").innerHTML = `<span>${data.repoBtn}</span>`;
+        document.getElementById("smartscreenTitle").innerText = data.smartscreenTitle;
+        document.getElementById("smartscreenDesc").innerHTML = data.smartscreenDesc;
+
+        document.getElementById("featuresTitle").innerText = data.featuresTitle;
+        document.getElementById("featuresDesc").innerText = data.featuresDesc;
+        document.getElementById("f1Title").innerText = data.f1Title;
+        document.getElementById("f1Desc").innerText = data.f1Desc;
+        document.getElementById("f2Title").innerText = data.f2Title;
+        document.getElementById("f2Desc").innerText = data.f2Desc;
+        document.getElementById("f3Title").innerText = data.f3Title;
+        document.getElementById("f3Desc").innerText = data.f3Desc;
+        document.getElementById("f4Title").innerText = data.f4Title;
+        document.getElementById("f4Desc").innerText = data.f4Desc;
+        document.getElementById("f5Title").innerText = data.f5Title;
+        document.getElementById("f5Desc").innerText = data.f5Desc;
+        document.getElementById("f6Title").innerText = data.f6Title;
+        document.getElementById("f6Desc").innerText = data.f6Desc;
+
+        document.getElementById("downloadBoxTitle").innerText = data.downloadBoxTitle;
+        document.getElementById("downloadBoxDesc").innerText = data.downloadBoxDesc;
+        document.getElementById("specOs").innerHTML = data.specOs;
+        document.getElementById("specSize").innerHTML = data.specSize;
+        document.getElementById("specVer").innerHTML = data.specVer;
+        document.getElementById("boxDownloadBtn").innerHTML = `<span>${data.boxDownloadBtn}</span>`;
+
+        document.getElementById("verifyTitle").innerText = data.verifyTitle;
+        document.getElementById("verifyFileNameLabel").innerText = data.verifyFileNameLabel;
+        document.getElementById("verifyExpectedSizeLabel").innerText = data.verifyExpectedSizeLabel;
+        document.getElementById("verifyHashLabel").innerText = data.verifyHashLabel;
+        document.getElementById("verifyCmdLabel").innerText = data.verifyCmdLabel;
+
+        document.getElementById("footerText").innerHTML = data.footerText;
+    }
+</script>
 </body>
 </html>
