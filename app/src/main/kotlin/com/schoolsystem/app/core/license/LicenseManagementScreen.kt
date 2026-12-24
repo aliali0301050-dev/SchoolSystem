@@ -241,7 +241,7 @@ fun LicenseManagementDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "إدارة الرخص",
+                        text = com.schoolsystem.app.core.i18n.I18n.t("license_management"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = colors.onSurface
@@ -249,7 +249,7 @@ fun LicenseManagementDialog(
                     IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
                         Icon(
                             Icons.Outlined.Close,
-                            contentDescription = "إغلاق",
+                            contentDescription = com.schoolsystem.app.core.i18n.I18n.t("close"),
                             tint = colors.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
@@ -277,15 +277,15 @@ fun LicenseManagementDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "حالة الرخصة:",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("license_status") + ":",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.width(120.dp)
                             )
                             val (statusText, statusColor) = when (status) {
-                                is LicenseStatus.Active -> "منشط" to accentGreen
-                                is LicenseStatus.Trial -> "تجريبي" to accentAmber
-                                is LicenseStatus.Rejected, null -> "غير منشط" to accentRed
+                                is LicenseStatus.Active -> com.schoolsystem.app.core.i18n.I18n.t("active") to accentGreen
+                                is LicenseStatus.Trial -> com.schoolsystem.app.core.i18n.I18n.t("trial") to accentAmber
+                                is LicenseStatus.Rejected, null -> com.schoolsystem.app.core.i18n.I18n.t("inactive") to accentRed
                             }
                             Text(
                                 text = statusText,
@@ -301,7 +301,7 @@ fun LicenseManagementDialog(
                             verticalAlignment = Alignment.Top
                         ) {
                             Text(
-                                text = "رمز الرخصة:",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("license_key") + ":",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.width(120.dp).padding(top = 2.dp)
@@ -337,7 +337,7 @@ fun LicenseManagementDialog(
                                                 InlineActionLink("إنعاش", accentGreen) { refreshLicense() }
                                             }
                                             InlineActionLink(
-                                                if (showKeyInput) "إلغاء" else "تغيير الرخصة",
+                                                if (showKeyInput) com.schoolsystem.app.core.i18n.I18n.t("cancel") else "تغيير الرخصة",
                                                 accentGreen
                                             ) {
                                                 showKeyInput = !showKeyInput
@@ -422,7 +422,7 @@ fun LicenseManagementDialog(
                                                 unfocusedBorderColor = colors.outlineVariant
                                             )
                                         )
-                                        InlineActionLink("لصق", colors.primary) { pasteKey() }
+                                        InlineActionLink(com.schoolsystem.app.core.i18n.I18n.t("paste"), colors.primary) { pasteKey() }
                                         Button(
                                             onClick = ::activateKey,
                                             shape = RoundedCornerShape(8.dp),
@@ -432,7 +432,7 @@ fun LicenseManagementDialog(
                                             ),
                                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
                                         ) {
-                                            Text("تفعيل", fontWeight = FontWeight.Bold)
+                                            Text(com.schoolsystem.app.core.i18n.I18n.t("activate"), fontWeight = FontWeight.Bold)
                                         }
                                     }
                                     if (!errorMessage.isNullOrBlank()) {
@@ -452,7 +452,7 @@ fun LicenseManagementDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "تاريخ الانتهاء:",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("expiry_date") + ":",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.width(120.dp)
@@ -480,7 +480,7 @@ fun LicenseManagementDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "بصمة الجهاز:",
+                                text = com.schoolsystem.app.core.i18n.I18n.t("device_fingerprint") + ":",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colors.onSurfaceVariant,
                                 modifier = Modifier.width(120.dp)
@@ -505,7 +505,7 @@ fun LicenseManagementDialog(
                                             color = colors.onSurface
                                         )
                                     }
-                                    InlineActionLink(if (copied) "تم النسخ" else "نسخ", colors.primary) { copyFingerprint() }
+                                    InlineActionLink(if (copied) com.schoolsystem.app.core.i18n.I18n.t("copied") else com.schoolsystem.app.core.i18n.I18n.t("copy"), colors.primary) { copyFingerprint() }
                                 }
                                 Button(
                                     onClick = ::openWhatsApp,
@@ -518,7 +518,7 @@ fun LicenseManagementDialog(
                                 ) {
                                     Icon(Icons.AutoMirrored.Outlined.Chat, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    Text("تواصل عبر واتساب للحصول على ترخيص", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                    Text(com.schoolsystem.app.core.i18n.I18n.t("whatsapp_contact"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
