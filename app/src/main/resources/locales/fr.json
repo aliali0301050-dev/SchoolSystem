@@ -53,5 +53,19 @@
   "medical": "Clinique Médicale",
   "activities": "Activités & Événements",
   "operations": "Opérations & Affaires",
-  "license": "Gestion de Licence"
+  "license": "Gestion de Licence",
+  "brand_title": "Système Scolaire Intelligent",
+  "brand_subtitle": "Plateforme Intégrée de Gestion Scolaire",
+  "brand_hero": "Gestion Administrative Intégrée\nPour un Environnement Éducatif Plus Efficace",
+  "feature_reports_title": "Analyses et Rapports Instantanés",
+  "feature_reports_sub": "Suivi des présences, notes et frais via des exports Excel et PDF",
+  "feature_security_title": "Haute Sécurité des Données",
+  "feature_security_sub": "Sauvegarde automatique et registre sécurisé",
+  "feature_risk_title": "Détection Précoce des Risques",
+  "feature_risk_sub": "Analyse automatique de la discipline pour des décisions éclairées",
+  "footer_safe_system": "Système Local Sécurisé  •  Sauvegarde Automatique",
+  "login_prompt": "Entrez vos identifiants pour accéder à votre espace de travail",
+  "new_account_question": "Nouveau Compte?",
+  "reset_password": "Réinitialiser le Mot de Passe",
+  "logging_in": "Connexion en cours..."
 }

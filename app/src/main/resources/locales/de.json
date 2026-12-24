@@ -53,5 +53,19 @@
   "medical": "Schulmedizinische Klinik",
   "activities": "Aktivitäten & Events",
   "operations": "Betrieb & Verwaltung",
-  "license": "Lizenzverwaltung"
+  "license": "Lizenzverwaltung",
+  "brand_title": "Intelligentes Schulsystem",
+  "brand_subtitle": "Integrierte Schulverwaltungsplattform",
+  "brand_hero": "Integrierte Schulverwaltung\nFuer eine effizientere Bildungsumgebung",
+  "feature_reports_title": "Sofortige Analysen und Berichte",
+  "feature_reports_sub": "Anwesenheit, Noten und Gebuehren mit Excel- und PDF-Exporten verfolgen",
+  "feature_security_title": "Hohe Datensicherheit",
+  "feature_security_sub": "Sichere Aufzeichnungen mit automatischen lokalen Backups",
+  "feature_risk_title": "Frueherkennung von Abbrecher-Risiken",
+  "feature_risk_sub": "Automatische Disziplin-Analyse fuer intelligente Entscheidungen",
+  "footer_safe_system": "Sicheres lokales System  •  Automatische Speicherung",
+  "login_prompt": "Geben Sie Ihre Anmeldedaten ein, um auf Ihren Arbeitsbereich zuzugreifen",
+  "new_account_question": "Neues Konto?",
+  "reset_password": "Passwort zuruecksetzen",
+  "logging_in": "Anmeldung laeuft..."
 }

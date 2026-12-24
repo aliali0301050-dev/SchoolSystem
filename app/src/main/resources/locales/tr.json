@@ -53,5 +53,19 @@
   "medical": "Okul Reviri",
   "activities": "Etkinlikler ve Faaliyetler",
   "operations": "İdari İşler ve Operasyon",
-  "license": "Lisans Yönetimi"
+  "license": "Lisans Yönetimi",
+  "brand_title": "Akıllı Okul Sistemi",
+  "brand_subtitle": "Entegre Okul Yönetim Platformu",
+  "brand_hero": "Daha Verimli Bir Eğitim İçin\nEntegre İdari Yönetim",
+  "feature_reports_title": "Anlık Analiz ve Raporlar",
+  "feature_reports_sub": "Excel ve PDF raporları ile devam, not ve ücret takibi",
+  "feature_security_title": "Yüksek Veri Güvenliği",
+  "feature_security_sub": "Otomatik yerel yedekleme ile güvenli kayıtlar",
+  "feature_risk_title": "Erken Devamsızlık Uyarıları",
+  "feature_risk_sub": "Akıllı kararlar için otomatik disiplin analizi",
+  "footer_safe_system": "Güvenli Yerel Sistem  •  Otomatik Veri Kaydı",
+  "login_prompt": "Çalışma alanınıza erişmek için kullanıcı bilgilerinizi girin",
+  "new_account_question": "Yeni Hesap?",
+  "reset_password": "Şifremi Sıfırla",
+  "logging_in": "Giriş yapılıyor..."
 }

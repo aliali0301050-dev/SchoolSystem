@@ -53,5 +53,19 @@
   "medical": "Medical Clinic",
   "activities": "Activities & Events",
   "operations": "Operations & Affairs",
-  "license": "License Management"
+  "license": "License Management",
+  "brand_title": "Smart School System",
+  "brand_subtitle": "Integrated School Management System",
+  "brand_hero": "Integrated Administrative Management\nFor a More Efficient Educational Environment",
+  "feature_reports_title": "Instant Analytics & Reports",
+  "feature_reports_sub": "Track attendance, grades, and fees with Excel & PDF exports",
+  "feature_security_title": "High Data Security & Protection",
+  "feature_security_sub": "Secure system records with automated local backups",
+  "feature_risk_title": "Early Dropout Risk Detection",
+  "feature_risk_sub": "Automated discipline analysis for smart educational decisions",
+  "footer_safe_system": "Secure Local System  •  Automated Data Persistence",
+  "login_prompt": "Enter your account credentials to access your workspace",
+  "new_account_question": "New Account?",
+  "reset_password": "Reset Password",
+  "logging_in": "Logging in..."
 }

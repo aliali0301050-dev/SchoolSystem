@@ -53,5 +53,19 @@
   "medical": "Clínica Médica",
   "activities": "Actividades y Eventos",
   "operations": "Operaciones y Asuntos",
-  "license": "Gestión de Licencia"
+  "license": "Gestión de Licencia",
+  "brand_title": "Sistema Escolar Inteligente",
+  "brand_subtitle": "Plataforma Integrada de Gestión Escolar",
+  "brand_hero": "Gestión Administrativa Integrada\nPara un Entorno Educativo Más Eficiente",
+  "feature_reports_title": "Análisis y Reportes Instantáneos",
+  "feature_reports_sub": "Seguimiento de asistencia, notas y cuotas con exportación a Excel y PDF",
+  "feature_security_title": "Alta Seguridad de Datos",
+  "feature_security_sub": "Registros seguros con respaldos locales automáticos",
+  "feature_risk_title": "Detección Temprana de Deserción",
+  "feature_risk_sub": "Análisis de disciplina automatizado para decisiones inteligentes",
+  "footer_safe_system": "Sistema Local Seguro  •  Guardado Automático de Datos",
+  "login_prompt": "Ingrese sus credenciales de acceso para entrar al espacio de trabajo",
+  "new_account_question": "¿Cuenta Nueva?",
+  "reset_password": "Restablecer Contraseña",
+  "logging_in": "Iniciando Sesión..."
 }
