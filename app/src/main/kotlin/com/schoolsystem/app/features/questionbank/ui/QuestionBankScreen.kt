@@ -161,10 +161,10 @@ fun QuestionBankScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("بنك الأسئلة", "إدارة الأسئلة وتوليد الامتحانات الوزارية")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("question_bank"), com.schoolsystem.app.core.i18n.I18n.t("question_bank_subtitle"))
 
         TabRow(selectedTabIndex = tab) {
-            listOf("إنشاء ورقة الامتحان", "مكتبة الأسئلة").forEachIndexed { index, label ->
+            listOf(com.schoolsystem.app.core.i18n.I18n.t("create_exam_paper"), com.schoolsystem.app.core.i18n.I18n.t("question_library")).forEachIndexed { index, label ->
                 Tab(selected = tab == index, onClick = { tab = index }, text = { Text(label) })
             }
         }
@@ -181,7 +181,7 @@ fun QuestionBankScreen(
                 var showSavedPicker by remember { mutableStateOf(false) }
 
                 SectionCard(
-                    title = "1. بيانات الورقة والترويسة الامتحانية",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("exam_header_data"),
                     subtitle = "$ministryText • $schoolName • $gradeName • $durationText",
                     trailingContent = {
                         TextButton(onClick = { showAdvancedHeader = !showAdvancedHeader }) {

@@ -54,19 +54,19 @@ fun GradesScreen(service: SchoolService) {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("إدارة الدرجات والتقييمات", "تسجيل نتائج الاختبارات وحساب التقديرات الفصلية")
+        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("grades_management"), com.schoolsystem.app.core.i18n.I18n.t("grades_subtitle"))
 
-        SectionCard("إضافة درجة جديدة", subtitle = "اختر الطالب والمادة وأدخل نتيجة التقييم") {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_new_grade"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_grade_subtitle")) {
             FormRow {
                 StudentPicker(students, studentId) { studentId = it.id }
                 SubjectPicker(subjects, subjectId) { subjectId = it.id }
             }
             FormRow {
-                TextEntry("اسم التقييم (مثال: اختبار منتصف الفصل)", assessment, { assessment = it }, Modifier.weight(1.5f))
-                TextEntry("الدرجة المستحقة", score, { score = it }, Modifier.weight(1f))
-                TextEntry("الدرجة القصوى", maxScore, { maxScore = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("assessment_name"), assessment, { assessment = it }, Modifier.weight(1.5f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("earned_score"), score, { score = it }, Modifier.weight(1f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("max_score"), maxScore, { maxScore = it }, Modifier.weight(1f))
             }
-            ActionButton("حفظ الدرجة 📝") {
+            ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_grade")) {
                 try {
                     val actualScore = score.toDouble()
                     val maximum = maxScore.toDouble()
@@ -83,8 +83,15 @@ fun GradesScreen(service: SchoolService) {
             }
         }
 
-        SectionCard("سجل الدرجات ($totalRecords)", subtitle = "قائمة الدرجات المسجلة والتقدير التلقائي") {
-            DataTableHeader(listOf("الطالب", "المادة", "التقييم", "الدرجة", "النسبة", "التقدير"))
+        SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("grades_registry")} ($totalRecords)", subtitle = com.schoolsystem.app.core.i18n.I18n.t("grades_registry_sub")) {
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("student"),
+                com.schoolsystem.app.core.i18n.I18n.t("subject"),
+                com.schoolsystem.app.core.i18n.I18n.t("assessment"),
+                com.schoolsystem.app.core.i18n.I18n.t("score"),
+                com.schoolsystem.app.core.i18n.I18n.t("percentage"),
+                com.schoolsystem.app.core.i18n.I18n.t("grade")
+            ))
             records.forEachIndexed { index, grade ->
                 val gradeAssessment = service.assessGrade(grade.score, grade.maxScore)
                 DataLine(

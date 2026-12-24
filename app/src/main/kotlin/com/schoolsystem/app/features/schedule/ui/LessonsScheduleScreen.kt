@@ -358,7 +358,7 @@ private fun TimetableTab(
                             verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text("الحصة $period", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                            Text(com.schoolsystem.app.core.i18n.I18n.t("period_number", period), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurface)
                         }
                     }
 
@@ -393,7 +393,7 @@ private fun TimetableTab(
                             ) {
                                 if (hasData) {
                                     Text(
-                                        text = slot!!.subjectName.ifBlank { "بدون مادة" },
+                                        text = slot!!.subjectName.ifBlank { com.schoolsystem.app.core.i18n.I18n.t("no_subject") },
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = accent,
@@ -413,7 +413,7 @@ private fun TimetableTab(
                                             horizontalArrangement = Arrangement.spacedBy(2.dp)
                                         ) {
                                             Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = colors.error, modifier = Modifier.size(12.dp))
-                                            Text("تعارض", style = MaterialTheme.typography.labelSmall, color = colors.error, fontWeight = FontWeight.Bold)
+                                            Text(com.schoolsystem.app.core.i18n.I18n.t("conflict"), style = MaterialTheme.typography.labelSmall, color = colors.error, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 } else {
