@@ -97,7 +97,7 @@ private val navigation = listOf(
     NavPage("staff", "staff", "extra_section", Icons.Outlined.Badge, isCore = false),
     NavPage("operations", "operations", "extra_section", Icons.Outlined.BusinessCenter, isCore = false),
     NavPage("users", "users_audit", "extra_section", Icons.Outlined.AdminPanelSettings, isCore = false),
-    NavPage("license", "license", "extra_section", Icons.Outlined.VpnKey, isCore = false)
+    NavPage("license", "license", "main_section", Icons.Outlined.VpnKey, isCore = true)
 )
 
 private val stages = listOf("ALL" to "الكل", "PRIMARY" to "ابتدائي", "SECONDARY" to "ثانوي")
