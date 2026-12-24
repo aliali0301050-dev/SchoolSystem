@@ -143,11 +143,11 @@ object I18n {
         regex.findAll(json).forEach { match ->
             val key = match.groupValues[1]
             val value = match.groupValues[2]
+                .replace("\\\\", "\\")
                 .replace("\\\"", "\"")
                 .replace("\\n", "\n")
                 .replace("\\r", "\r")
                 .replace("\\t", "\t")
-                .replace("\\\\", "\\")
             result[key] = value
         }
         return result
