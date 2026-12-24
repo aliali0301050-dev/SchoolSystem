@@ -1,7 +1,17 @@
 package com.schoolsystem.app
 
+/*
+ * =====================================================================
+ * ⚠️ تحذير أمني: نقطة إقلاع النظام والتحقق من الترخيص ⚠️
+ * =====================================================================
+ * يحظر تماماً تعديل أو تجاوز فحص الترخيص (`checkOrActivateLicense`).
+ * =====================================================================
+ */
+
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.loadImageBitmap
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -11,6 +21,7 @@ import androidx.compose.ui.window.application
 import com.schoolsystem.app.core.database.BackupService
 import com.schoolsystem.app.core.database.DatabaseIntegrityException
 import com.schoolsystem.app.core.database.DatabaseManager
+import com.schoolsystem.app.core.i18n.I18n
 import com.schoolsystem.app.core.license.DeviceFingerprint
 import com.schoolsystem.app.core.license.LicenseManager
 import com.schoolsystem.app.core.license.LicenseStateStore
@@ -40,11 +51,13 @@ fun main() {
             }
             Window(
                 onCloseRequest = ::exitApplication,
-                title = "نظام إدارة المدرسة المتكامل",
+                title = I18n.t("app_title"),
                 icon = appIcon,
                 state = WindowState(size = DpSize(1280.dp, 820.dp)),
             ) {
-                AppShell(container = container)
+                CompositionLocalProvider(LocalLayoutDirection provides I18n.layoutDirection) {
+                    AppShell(container = container)
+                }
             }
         }
     } catch (e: Throwable) {

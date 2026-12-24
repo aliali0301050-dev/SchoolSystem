@@ -14,7 +14,7 @@ data class UpdateResult(
 )
 
 object UpdateChecker {
-    private const val CURRENT_VERSION = "1.0.0"
+    private const val CURRENT_VERSION = "1.0.1"
     var githubOwner: String = "aliali0301050-dev"
     var githubRepo: String = "SchoolSystem"
 

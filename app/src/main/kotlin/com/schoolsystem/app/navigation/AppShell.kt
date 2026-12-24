@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.schoolsystem.app.core.audit.AuditLogger
 import com.schoolsystem.app.core.config.SchoolProfile
 import com.schoolsystem.app.core.config.SchoolProfileStore
+import com.schoolsystem.app.core.i18n.I18n
+import com.schoolsystem.app.core.i18n.Language
 import com.schoolsystem.app.designsystem.components.AppLogo
 import com.schoolsystem.app.designsystem.components.ExportActionDialogHost
 import com.schoolsystem.app.designsystem.components.NotificationManager
@@ -122,6 +124,7 @@ fun AppShell(
     var showLicenseManager by remember { mutableStateOf(false) }
     var updateResult by remember { mutableStateOf<com.schoolsystem.app.core.update.UpdateResult?>(null) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     fun checkUpdates() {
@@ -173,8 +176,48 @@ fun AppShell(
         activeStage = "ALL"
     }
 
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(I18n.t("select_language"), fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Language.entries.forEach { lang ->
+                        val selected = lang == I18n.currentLanguage
+                        Surface(
+                            onClick = {
+                                I18n.setLanguage(lang)
+                                showLanguageDialog = false
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+                            border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(lang.displayName, fontWeight = FontWeight.Bold)
+                                if (selected) {
+                                    Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(I18n.t("cancel"))
+                }
+            }
+        )
+    }
+
     SchoolSystemTheme(isDarkMode = isDarkMode) {
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        CompositionLocalProvider(LocalLayoutDirection provides I18n.layoutDirection) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 Column(Modifier.fillMaxSize()) {
                     val currentLicense = licenseStatus
@@ -355,6 +398,7 @@ fun AppShell(
                                             expanded = expanded,
                                             onToggleMenu = { expanded = !expanded },
                                             onToggleTheme = { isDarkMode = !isDarkMode },
+                                            onToggleLanguage = { showLanguageDialog = true },
                                             onCheckUpdates = { checkUpdates() },
                                             isCheckingUpdate = isCheckingUpdate
                                         )
@@ -705,6 +749,7 @@ private fun TopBar(
     expanded: Boolean,
     onToggleMenu: () -> Unit,
     onToggleTheme: () -> Unit,
+    onToggleLanguage: () -> Unit,
     onCheckUpdates: () -> Unit,
     isCheckingUpdate: Boolean = false
 ) {
@@ -741,6 +786,14 @@ private fun TopBar(
                     color = colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            IconButton(onClick = onToggleLanguage) {
+                Icon(
+                    imageVector = Icons.Outlined.Translate,
+                    contentDescription = I18n.t("change_language"),
+                    tint = colors.onSurface
                 )
             }
 
