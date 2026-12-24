@@ -148,10 +148,10 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         PageHeader(
-            title = "التقارير والنسخ الاحتياطي",
-            subtitle = "تصدير السجلات الرسمية بصيغ متعددة وإدارة النسخ الاحتياطية لقاعدة البيانات",
+            title = com.schoolsystem.app.core.i18n.I18n.t("reports_and_backup"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("reports_subtitle"),
             action = {
-                ActionButton("تحديث القوائم", isSecondary = true, icon = Icons.Outlined.Refresh) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("refresh_lists"), isSecondary = true, icon = Icons.Outlined.Refresh) {
                     loadFiles()
                 }
             }
@@ -162,23 +162,23 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
         }
 
         SectionCard(
-            title = "تصدير سجلات الطلاب",
+            title = com.schoolsystem.app.core.i18n.I18n.t("export_student_records"),
             subtitle = "حفظ الكشوفات الرسمية في مجلد التقارير: ${AppConfig.exportDirectory}",
             icon = Icons.Outlined.Assessment,
             trailingContent = {
-                ActionButton("فتح المجلد", isSecondary = true, icon = Icons.Outlined.FolderOpen) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("open_folder"), isSecondary = true, icon = Icons.Outlined.FolderOpen) {
                     openFolder(AppConfig.exportDirectory)
                 }
             }
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                ActionButton("تصدير Excel", enabled = !busy, icon = Icons.Outlined.TableView) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_excel"), enabled = !busy, icon = Icons.Outlined.TableView) {
                     runAction("تم تصدير ملف Excel") { exportStudentsExcel(service.studentsForExport(), service) }
                 }
-                ActionButton("تصدير CSV", enabled = !busy, isSecondary = true, icon = Icons.Outlined.Description) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_csv"), enabled = !busy, isSecondary = true, icon = Icons.Outlined.Description) {
                     runAction("تم تصدير ملف CSV") { exportStudentsCsv(service.studentsForExport(), service) }
                 }
-                ActionButton("تقرير PDF", enabled = !busy, isSecondary = true, icon = Icons.Outlined.PictureAsPdf) {
+                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_pdf"), enabled = !busy, isSecondary = true, icon = Icons.Outlined.PictureAsPdf) {
                     runAction("تم إنشاء تقرير PDF") { exportStudentPdf(service.studentsForExport(), service, schoolName) }
                 }
             }
@@ -191,15 +191,15 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("اسم الملف", modifier = Modifier.weight(1.5f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الحجم", modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("تاريخ الإنشاء", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("إجراءات الطباعة والفتح", modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("filename"), modifier = Modifier.weight(1.5f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("size"), modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("creation_date"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("print_open_actions"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             if (exports.isEmpty()) {
                 EmptyStateBox(
-                    title = "لا توجد تقارير مصدّرة بعد",
-                    subtitle = "اختر إحدى صيغ التصدير أعلاه لإنشاء أول تقرير",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("no_exported_reports"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_exported_reports_sub"),
                     icon = Icons.Outlined.Assessment
                 )
             } else {
@@ -218,10 +218,10 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                             Text(file.sizeText, modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                             Text(file.modifiedText, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                             Row(modifier = Modifier.weight(1.3f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ActionButton("فتح", isSecondary = true, icon = Icons.Outlined.FolderOpen) {
+                                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("open"), isSecondary = true, icon = Icons.Outlined.FolderOpen) {
                                     openFile(file)
                                 }
-                                ActionButton("طباعة", icon = Icons.Outlined.Print) {
+                                ActionButton(com.schoolsystem.app.core.i18n.I18n.t("print"), icon = Icons.Outlined.Print) {
                                     printFile(file)
                                 }
                             }
@@ -233,16 +233,16 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
         }
 
         SectionCard(
-            title = "النسخ الاحتياطي لقاعدة البيانات",
+            title = com.schoolsystem.app.core.i18n.I18n.t("database_backup"),
             subtitle = "المسار: ${AppConfig.backupDirectory}",
             icon = Icons.Outlined.Backup,
             trailingContent = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ActionButton("فتح المجلد", isSecondary = true, icon = Icons.Outlined.FolderOpen) {
+                    ActionButton(com.schoolsystem.app.core.i18n.I18n.t("open_folder"), isSecondary = true, icon = Icons.Outlined.FolderOpen) {
                         openFolder(AppConfig.backupDirectory)
                     }
                     ActionButton(
-                        label = "إنشاء نسخة احتياطية",
+                        label = com.schoolsystem.app.core.i18n.I18n.t("create_backup"),
                         enabled = !busy && service.canCreateBackup(),
                         icon = Icons.Outlined.Backup
                     ) {
@@ -251,11 +251,15 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                 }
             }
         ) {
-            DataTableHeader(listOf("ملف النسخة الاحتياطية", "الحجم", "تاريخ الحفظ"))
+            DataTableHeader(listOf(
+                com.schoolsystem.app.core.i18n.I18n.t("backup_file"),
+                com.schoolsystem.app.core.i18n.I18n.t("size"),
+                com.schoolsystem.app.core.i18n.I18n.t("save_date")
+            ))
             if (backups.isEmpty()) {
                 EmptyStateBox(
-                    title = "لا توجد نسخ احتياطية حتى الآن",
-                    subtitle = "اضغط على «إنشاء نسخة احتياطية» لحفظ نسخة آمنة عبر VACUUM INTO",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("no_backups_yet"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_backups_sub"),
                     icon = Icons.Outlined.Backup
                 )
             } else {
