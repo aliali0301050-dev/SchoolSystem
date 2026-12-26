@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.students.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -155,18 +156,18 @@ fun StudentsScreen(
         )
 
         SectionCard(
-            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_student") else "تعديل بيانات الطالب: $name",
-            subtitle = if (schoolProfile != null) "أدخل بيانات الطالب (${schoolProfile.name})" else "أدخل بيانات الطالب وولي الأمر",
+            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_student") else I18n.t("stu_edit_title", name),
+            subtitle = if (schoolProfile != null) I18n.t("stu_form_school", schoolProfile.name) else I18n.t("stu_form"),
             icon = if (editingId == null) Icons.Outlined.PersonAdd else Icons.Outlined.Edit
         ) {
             if (schoolProfile == null) {
                 FormRow {
                     ActionButton(
-                        label = if (studentStage == "PRIMARY") "✓ المرحلة الابتدائية" else "المرحلة الابتدائية",
+                        label = if (studentStage == "PRIMARY") I18n.t("stu_primary_on") else I18n.t("stu_primary"),
                         isSecondary = studentStage != "PRIMARY"
                     ) { studentStage = "PRIMARY" }
                     ActionButton(
-                        label = if (studentStage == "SECONDARY") "✓ المرحلة الثانوية" else "المرحلة الثانوية",
+                        label = if (studentStage == "SECONDARY") I18n.t("stu_secondary_on") else I18n.t("stu_secondary"),
                         isSecondary = studentStage != "SECONDARY"
                     ) { studentStage = "SECONDARY" }
                 }
@@ -183,7 +184,7 @@ fun StudentsScreen(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ActionButton(
-                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_student") else "حفظ التعديلات",
+                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_student") else I18n.t("stu_save_changes"),
                     icon = Icons.Outlined.Save
                 ) {
                     try {
@@ -204,14 +205,14 @@ fun StudentsScreen(
                         clearForm()
                         page = 0
                         refreshData()
-                        NotificationManager.showSuccess(if (wasEditing) "تم تحديث بيانات الطالب بنجاح" else "تم حفظ الطالب بنجاح")
+                        NotificationManager.showSuccess(if (wasEditing) I18n.t("stu_updated") else I18n.t("stu_saved"))
                     } catch (exception: Exception) {
-                        NotificationManager.showError(exception.message ?: "تعذر حفظ الطالب")
+                        NotificationManager.showError(exception.message ?: I18n.t("stu_save_fail"))
                     }
                 }
 
                 if (editingId != null) {
-                    ActionButton("إلغاء التعديل", isSecondary = true, icon = Icons.Outlined.Clear) {
+                    ActionButton(I18n.t("stu_cancel_edit"), isSecondary = true, icon = Icons.Outlined.Clear) {
                         clearForm()
                     }
                 }
@@ -229,9 +230,9 @@ fun StudentsScreen(
                             }
                             refreshData()
                             if (result.importedCount > 0) {
-                                NotificationManager.showSuccess("تم استيراد ${result.importedCount} طالب بنجاح!")
+                                NotificationManager.showSuccess(I18n.t("stu_imported", result.importedCount))
                             } else {
-                                NotificationManager.showError("لم يتم استيراد أي طالب. تحقق من تنسيق الملف.")
+                                NotificationManager.showError(I18n.t("stu_import_none"))
                             }
                         }
                     }
@@ -253,7 +254,7 @@ fun StudentsScreen(
 
         SectionCard(
             title = "${com.schoolsystem.app.core.i18n.I18n.t("students_registry")} ($total)",
-            subtitle = if (schoolProfile != null) "طلاب مرحلة ${schoolProfile.stage.label} فقط" else "تصفية السجلات حسب المرحلة وحالة الدوام",
+            subtitle = if (schoolProfile != null) I18n.t("stu_stage_only", schoolProfile.stage.label) else I18n.t("stu_filter_hint"),
             icon = Icons.Outlined.People
         ) {
             Row(
@@ -350,7 +351,7 @@ fun StudentsScreen(
                         )
                         Row(modifier = Modifier.weight(0.7f)) {
                             StatusBadge(
-                                text = if (student.active) "مستمر" else "متسرب",
+                                text = if (student.active) I18n.t("stu_active") else I18n.t("stu_dropped"),
                                 type = if (student.active) StatusType.SUCCESS else StatusType.WARNING
                             )
                         }
@@ -370,7 +371,7 @@ fun StudentsScreen(
                                 phone = student.guardianPhone
                                 studentStage = student.stage
                             }) {
-                                Icon(Icons.Outlined.Edit, contentDescription = "تعديل", tint = colors.primary)
+                                Icon(Icons.Outlined.Edit, contentDescription = I18n.t("stu_edit"), tint = colors.primary)
                             }
                             IconButton(onClick = {
                                 scope.launch {
@@ -379,7 +380,7 @@ fun StudentsScreen(
                                             gradeRepository.averageBySubjectForStudent(student.id)
                                         }
                                         if (subjectScores.isEmpty()) {
-                                            NotificationManager.showWarning("لا توجد درجات مسجلة للطالب '${student.fullName}' بعد")
+                                            NotificationManager.showWarning(I18n.t("stu_no_grades", student.fullName))
                                             return@launch
                                         }
                                         val target = AppConfig.exportDirectory.resolve("transcript-${student.studentNumber}.pdf")
@@ -394,24 +395,24 @@ fun StudentsScreen(
                                                 header = ReportHeader(schoolName = schoolProfile?.name ?: com.schoolsystem.app.core.i18n.I18n.t("default_school_name"))
                                             )
                                         }
-                                        NotificationManager.showSuccess("تم تصدير بطاقة الدرجات: $target")
+                                        NotificationManager.showSuccess(I18n.t("stu_card_exported", target))
                                         com.schoolsystem.app.designsystem.components.ExportActionManager.notifyExported(
                                             path = target,
                                             title = com.schoolsystem.app.core.i18n.I18n.t("student_transcript_prepared_title")
                                         )
                                     } catch (e: Exception) {
-                                        NotificationManager.showError(e.message ?: "تعذر تصدير الشهادة")
+                                        NotificationManager.showError(e.message ?: I18n.t("stu_card_fail"))
                                     }
                                 }
                             }) {
-                                Icon(Icons.Outlined.PictureAsPdf, contentDescription = "شهادة PDF", tint = colors.secondary)
+                                Icon(Icons.Outlined.PictureAsPdf, contentDescription = I18n.t("stu_card_pdf"), tint = colors.secondary)
                             }
                             IconButton(onClick = { pendingToggleStatus = student }) {
                                 Icon(Icons.Outlined.SyncAlt, contentDescription = if (student.active) com.schoolsystem.app.core.i18n.I18n.t("mark_dropout") else com.schoolsystem.app.core.i18n.I18n.t("reactivate"), tint = colors.onSurfaceVariant)
                             }
                             if (service.canDeleteStudent()) {
                                 IconButton(onClick = { pendingDelete = student }) {
-                                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "حذف", tint = colors.error)
+                                    Icon(Icons.Outlined.DeleteOutline, contentDescription = I18n.t("stu_delete"), tint = colors.error)
                                 }
                             }
                         }
@@ -431,8 +432,8 @@ fun StudentsScreen(
         if (confirmPromote) {
             AlertDialog(
                 onDismissRequest = { confirmPromote = false },
-                title = { Text("تأكيد الترحيل للعام الدراسي الجديد", fontWeight = FontWeight.Bold) },
-                text = { Text("سيتم ترحيل جميع الطلاب المستمرين إلى الصف الأعلى وتخريج طلاب الصف المنتهي. هل تريد المتابعة؟") },
+                title = { Text(I18n.t("stu_promote_title"), fontWeight = FontWeight.Bold) },
+                text = { Text(I18n.t("stu_promote_body")) },
                 confirmButton = {
                     Button(onClick = {
                         confirmPromote = false
@@ -441,12 +442,12 @@ fun StudentsScreen(
                                 AcademicYearPromoter.promoteAllActiveStudents()
                             }
                             refreshData()
-                            NotificationManager.showSuccess("تم ترحيل ${result.promotedCount} طالب وتخريج ${result.graduatedCount} متخرج!")
+                            NotificationManager.showSuccess(I18n.t("stu_promoted", result.promotedCount, result.graduatedCount))
                         }
-                    }) { Text("تأكيد الترحيل") }
+                    }) { Text(I18n.t("stu_promote_ok")) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { confirmPromote = false }) { Text("إلغاء") }
+                    TextButton(onClick = { confirmPromote = false }) { Text(I18n.t("stu_cancel")) }
                 }
             )
         }
@@ -454,13 +455,13 @@ fun StudentsScreen(
         pendingToggleStatus?.let { student ->
             AlertDialog(
                 onDismissRequest = { pendingToggleStatus = null },
-                title = { Text("تغيير حالة الطالب", fontWeight = FontWeight.Bold) },
+                title = { Text(I18n.t("stu_status_title"), fontWeight = FontWeight.Bold) },
                 text = {
                     Text(
                         if (student.active)
-                            "هل تريد تسجيل الطالب '${student.fullName}' ضمن الطلاب المتسربين؟"
+                            I18n.t("stu_mark_dropped", student.fullName)
                         else
-                            "هل تريد إعادة تفعيل الطالب '${student.fullName}' ضمن الطلاب المستمرين؟"
+                            I18n.t("stu_reactivate", student.fullName)
                     )
                 },
                 confirmButton = {
@@ -468,16 +469,16 @@ fun StudentsScreen(
                         try {
                             service.saveStudent(student.copy(active = !student.active))
                             refreshData()
-                            NotificationManager.showSuccess("تم تحديث حالة الطالب بنجاح")
+                            NotificationManager.showSuccess(I18n.t("stu_status_ok"))
                         } catch (exception: Exception) {
-                            NotificationManager.showError(exception.message ?: "تعذر تحديث الحالة")
+                            NotificationManager.showError(exception.message ?: I18n.t("stu_status_fail"))
                         } finally {
                             pendingToggleStatus = null
                         }
-                    }) { Text("تأكيد") }
+                    }) { Text(I18n.t("stu_confirm")) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingToggleStatus = null }) { Text("إلغاء") }
+                    TextButton(onClick = { pendingToggleStatus = null }) { Text(I18n.t("stu_cancel")) }
                 }
             )
         }
@@ -485,8 +486,8 @@ fun StudentsScreen(
         pendingDelete?.let { student ->
             AlertDialog(
                 onDismissRequest = { pendingDelete = null },
-                title = { Text("تأكيد حذف الطالب", fontWeight = FontWeight.Bold) },
-                text = { Text("سيؤدي حذف الطالب '${student.fullName}' إلى إزالة بياناته وسجلاته. هل ترغب بالتأكيد؟") },
+                title = { Text(I18n.t("stu_delete_title"), fontWeight = FontWeight.Bold) },
+                text = { Text(I18n.t("stu_delete_body", student.fullName)) },
                 confirmButton = {
                     Button(
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
@@ -495,17 +496,17 @@ fun StudentsScreen(
                                 service.deleteStudent(student.id)
                                 if (editingId == student.id) clearForm()
                                 refreshData()
-                                NotificationManager.showSuccess("تم حذف الطالب بنجاح")
+                                NotificationManager.showSuccess(I18n.t("stu_deleted"))
                             } catch (exception: Exception) {
-                                NotificationManager.showError(exception.message ?: "تعذر حذف الطالب")
+                                NotificationManager.showError(exception.message ?: I18n.t("stu_delete_fail"))
                             } finally {
                                 pendingDelete = null
                             }
                         }
-                    ) { Text("تأكيد الحذف") }
+                    ) { Text(I18n.t("stu_delete_confirm")) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingDelete = null }) { Text("إلغاء") }
+                    TextButton(onClick = { pendingDelete = null }) { Text(I18n.t("stu_cancel")) }
                 }
             )
         }

@@ -114,7 +114,7 @@ fun MedicalScreen() {
         }
 
         SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("clinic_records")} (${records.size})", subtitle = com.schoolsystem.app.core.i18n.I18n.t("clinic_records_sub"), icon = Icons.Outlined.LocalHospital) {
-            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("search_medical_records"), search, { search = it }, Modifier.fillMaxWidth(), placeholder = "ابحث باسم الطالب أو التفاصيل...")
+            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("search_medical_records"), search, { search = it }, Modifier.fillMaxWidth(), placeholder = I18n.t("stu_med_search"))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
