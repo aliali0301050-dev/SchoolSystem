@@ -327,6 +327,7 @@
   "add_new_staff": "Add New Staff Member",
   "add_staff_sub": "Enter staff number, name, and role title",
   "staff_number": "Staff Number",
+  "staff_full_name": "Staff Full Name",
   "role_title": "Role Title",
   "department_specialty": "Department / Specialty",
   "save_employee": "Save Employee",
