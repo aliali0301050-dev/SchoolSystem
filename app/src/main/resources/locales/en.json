@@ -500,5 +500,16 @@
   "shell_upgrade_full": "Upgrade to the full version",
   "shell_full_activated": "Full version activated!",
   "shell_app_name": "School Management System",
-  "shell_avatar_fallback": "U"
+  "shell_avatar_fallback": "U",
+  "feesui_currency": "IQD",
+  "feesui_example_due": "Example: 500000",
+  "feesui_example_payment": "Example: 150000",
+  "feesui_note_hint": "First installment...",
+  "feesui_select_student_amount": "Select a student and enter a valid amount",
+  "feesui_due_saved": "Amount due updated",
+  "feesui_due_failed": "Could not save the amount due",
+  "feesui_invalid_payment": "Enter a positive amount and a valid receipt number",
+  "feesui_payment_saved": "Payment recorded",
+  "feesui_payment_failed": "Could not record the payment (the receipt number may be duplicated)",
+  "feesui_search_hint": "Type the student name or number..."
 }

@@ -500,5 +500,16 @@
   "shell_upgrade_full": "بەرزکردنەوە بۆ وەشانی تەواو",
   "shell_full_activated": "وەشانی تەواو چالاک کرا!",
   "shell_app_name": "سیستەمی بەڕێوەبردنی قوتابخانە",
-  "shell_avatar_fallback": "ب"
+  "shell_avatar_fallback": "ب",
+  "feesui_currency": "د.ع",
+  "feesui_example_due": "نموونە: 500000",
+  "feesui_example_payment": "نموونە: 150000",
+  "feesui_note_hint": "قیستی یەکەم...",
+  "feesui_select_student_amount": "تکایە قوتابییەک هەڵبژێرە و بڕێکی دروست بنووسە",
+  "feesui_due_saved": "بڕی داواکراو نوێکرایەوە",
+  "feesui_due_failed": "نەتوانرا قیست پاشەکەوت بکرێت",
+  "feesui_invalid_payment": "بڕێکی ئەرێنی و ژمارەی پسوولەی دروست بنووسە",
+  "feesui_payment_saved": "پارەدانەکە تۆمار کرا",
+  "feesui_payment_failed": "نەتوانرا پارەدان تۆمار بکرێت (لەوانەیە ژمارەی پسوولە دووبارە بێت)",
+  "feesui_search_hint": "ناو یان ژمارەی قوتابی بنووسە..."
 }

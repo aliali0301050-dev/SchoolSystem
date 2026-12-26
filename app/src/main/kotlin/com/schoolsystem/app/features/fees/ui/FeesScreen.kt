@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.fees.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -116,7 +117,7 @@ fun FeesScreen(currentUser: User? = null) {
         ) {
             KpiStatCard(
                 label = com.schoolsystem.app.core.i18n.I18n.t("total_dues"),
-                value = "${"%,.0f".format(totalDueSum)} د.ع",
+                value = "${"%,.0f".format(totalDueSum)} ${I18n.t("feesui_currency")}",
                 badgeText = com.schoolsystem.app.core.i18n.I18n.t("account_count", accounts.size),
                 badgeType = StatusType.INFO,
                 accentColor = colors.primary,
@@ -124,7 +125,7 @@ fun FeesScreen(currentUser: User? = null) {
             )
             KpiStatCard(
                 label = com.schoolsystem.app.core.i18n.I18n.t("total_collected"),
-                value = "${"%,.0f".format(totalPaidSum)} د.ع",
+                value = "${"%,.0f".format(totalPaidSum)} ${I18n.t("feesui_currency")}",
                 badgeText = if (totalDueSum > 0) "${((totalPaidSum / totalDueSum) * 100).toInt().coerceIn(0, 100)}%" else "0%",
                 badgeType = StatusType.SUCCESS,
                 accentColor = colors.secondary,
@@ -132,7 +133,7 @@ fun FeesScreen(currentUser: User? = null) {
             )
             KpiStatCard(
                 label = com.schoolsystem.app.core.i18n.I18n.t("remaining_balance"),
-                value = "${"%,.0f".format(totalBalanceSum)} د.ع",
+                value = "${"%,.0f".format(totalBalanceSum)} ${I18n.t("feesui_currency")}",
                 badgeText = if (totalBalanceSum > 0) com.schoolsystem.app.core.i18n.I18n.t("pending_collection") else com.schoolsystem.app.core.i18n.I18n.t("completed"),
                 badgeType = if (totalBalanceSum > 0) StatusType.WARNING else StatusType.SUCCESS,
                 accentColor = Color(0xFFD97706),
@@ -151,14 +152,14 @@ fun FeesScreen(currentUser: User? = null) {
                     label = com.schoolsystem.app.core.i18n.I18n.t("tuition_due_iqd"),
                     value = dueAmountText,
                     onValueChange = { dueAmountText = it },
-                    placeholder = "مثال: 500000",
+                    placeholder = I18n.t("feesui_example_due"),
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_tuition"), icon = Icons.Outlined.Save) {
                     val sid = selectedStudentId
                     val due = dueAmountText.toDoubleOrNull()
                     if (sid == null || due == null || due < 0.0) {
-                        NotificationManager.showError("يرجى اختيار طالب وإدخال مبلغ صحيح")
+                        NotificationManager.showError(I18n.t("feesui_select_student_amount"))
                         return@ActionButton
                     }
                     scope.launch {
@@ -180,9 +181,9 @@ fun FeesScreen(currentUser: User? = null) {
                             }
                             dueAmountText = ""
                             refresh()
-                            NotificationManager.showSuccess("تم تحديث القسط المستحق بنجاح")
+                            NotificationManager.showSuccess(I18n.t("feesui_due_saved"))
                         } catch (e: Exception) {
-                            NotificationManager.showError(e.message ?: "تعذر حفظ القسط")
+                            NotificationManager.showError(e.message ?: I18n.t("feesui_due_failed"))
                         }
                     }
                 }
@@ -195,7 +196,7 @@ fun FeesScreen(currentUser: User? = null) {
                     label = com.schoolsystem.app.core.i18n.I18n.t("payment_amount"),
                     value = payAmountText,
                     onValueChange = { payAmountText = it },
-                    placeholder = "مثال: 150000",
+                    placeholder = I18n.t("feesui_example_payment"),
                     modifier = Modifier.weight(1f)
                 )
                 TextEntry(
@@ -208,14 +209,14 @@ fun FeesScreen(currentUser: User? = null) {
                     label = com.schoolsystem.app.core.i18n.I18n.t("payment_note"),
                     value = paymentNote,
                     onValueChange = { paymentNote = it },
-                    placeholder = "القسط الأول...",
+                    placeholder = I18n.t("feesui_note_hint"),
                     modifier = Modifier.weight(1.2f)
                 )
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("record_payment"), icon = Icons.Outlined.ReceiptLong) {
                     val sid = selectedStudentId
                     val amt = payAmountText.toDoubleOrNull()
                     if (sid == null || amt == null || amt <= 0.0 || receiptNumber.isBlank()) {
-                        NotificationManager.showError("أدخل مبلغاً موجباً ورقم وصل صحيحاً")
+                        NotificationManager.showError(I18n.t("feesui_invalid_payment"))
                         return@ActionButton
                     }
                     val rec = receiptNumber.trim()
@@ -248,9 +249,9 @@ fun FeesScreen(currentUser: User? = null) {
                             paymentNote = ""
                             receiptNumber = "REC-${UUID.randomUUID().toString().take(6).uppercase()}"
                             refresh()
-                            NotificationManager.showSuccess("تم تسجيل الدفعة المالية بنجاح")
+                            NotificationManager.showSuccess(I18n.t("feesui_payment_saved"))
                         } catch (e: Exception) {
-                            NotificationManager.showError(e.message ?: "تعذر تسجيل الدفعة (ربما رقم الوصل مكرر)")
+                            NotificationManager.showError(e.message ?: I18n.t("feesui_payment_failed"))
                         }
                     }
                 }
@@ -266,7 +267,7 @@ fun FeesScreen(currentUser: User? = null) {
                 label = com.schoolsystem.app.core.i18n.I18n.t("search_students"),
                 value = search,
                 onValueChange = { search = it },
-                placeholder = "اكتب اسم الطالب أو رقمه...",
+                placeholder = I18n.t("feesui_search_hint"),
                 modifier = Modifier.fillMaxWidth()
             )
             DataTableHeader(listOf(
@@ -288,9 +289,9 @@ fun FeesScreen(currentUser: User? = null) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(acc.studentName, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                        Text("${"%,.0f".format(acc.totalDue)} د.ع", modifier = Modifier.weight(1f))
-                        Text("${"%,.0f".format(acc.totalPaid)} د.ع", modifier = Modifier.weight(1f))
-                        Text("${"%,.0f".format(acc.balance)} د.ع", modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                        Text("${"%,.0f".format(acc.totalDue)} ${I18n.t("feesui_currency")}", modifier = Modifier.weight(1f))
+                        Text("${"%,.0f".format(acc.totalPaid)} ${I18n.t("feesui_currency")}", modifier = Modifier.weight(1f))
+                        Text("${"%,.0f".format(acc.balance)} ${I18n.t("feesui_currency")}", modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
                         Row(modifier = Modifier.weight(1f)) {
                             val (statusText, statusType) = when {
                                 acc.totalDue <= 0.0 && acc.totalPaid <= 0.0 -> com.schoolsystem.app.core.i18n.I18n.t("unspecified") to StatusType.INFO
@@ -330,7 +331,7 @@ fun FeesScreen(currentUser: User? = null) {
                         values = listOf(
                             p.receiptNumber,
                             p.studentName,
-                            "${"%,.0f".format(p.amount)} د.ع",
+                            "${"%,.0f".format(p.amount)} ${I18n.t("feesui_currency")}",
                             p.paymentDate,
                             p.recordedBy.ifBlank { "—" },
                             p.note.ifBlank { "—" }

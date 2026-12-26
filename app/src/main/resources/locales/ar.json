@@ -504,5 +504,16 @@
   "shell_upgrade_full": "ترقية إلى النسخة الكاملة",
   "shell_full_activated": "تم تفعيل النسخة الكاملة بنجاح!",
   "shell_app_name": "نظام إدارة المدرسة",
-  "shell_avatar_fallback": "م"
+  "shell_avatar_fallback": "م",
+  "feesui_currency": "د.ع",
+  "feesui_example_due": "مثال: 500000",
+  "feesui_example_payment": "مثال: 150000",
+  "feesui_note_hint": "القسط الأول...",
+  "feesui_select_student_amount": "يرجى اختيار طالب وإدخال مبلغ صحيح",
+  "feesui_due_saved": "تم تحديث القسط المستحق بنجاح",
+  "feesui_due_failed": "تعذر حفظ القسط",
+  "feesui_invalid_payment": "أدخل مبلغاً موجباً ورقم وصل صحيحاً",
+  "feesui_payment_saved": "تم تسجيل الدفعة المالية بنجاح",
+  "feesui_payment_failed": "تعذر تسجيل الدفعة (ربما رقم الوصل مكرر)",
+  "feesui_search_hint": "اكتب اسم الطالب أو رقمه..."
 }
