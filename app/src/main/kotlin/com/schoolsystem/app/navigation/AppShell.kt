@@ -128,7 +128,6 @@ fun AppShell(
     var showLicenseManager by remember { mutableStateOf(false) }
     var updateResult by remember { mutableStateOf<com.schoolsystem.app.core.update.UpdateResult?>(null) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
-    var showLanguageDialog by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     fun checkUpdates() {
@@ -178,46 +177,6 @@ fun AppShell(
         user = null
         selectedPage = "dashboard"
         activeStage = "ALL"
-    }
-
-    if (showLanguageDialog) {
-        AlertDialog(
-            onDismissRequest = { showLanguageDialog = false },
-            title = { Text(I18n.t("select_language"), fontWeight = FontWeight.Bold) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Language.entries.forEach { lang ->
-                        val selected = lang == I18n.currentLanguage
-                        Surface(
-                            onClick = {
-                                I18n.setLanguage(lang)
-                                showLanguageDialog = false
-                            },
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
-                            border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(lang.displayName, fontWeight = FontWeight.Bold)
-                                if (selected) {
-                                    Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
-                    Text(I18n.t("cancel"))
-                }
-            }
-        )
     }
 
     SchoolSystemTheme(isDarkMode = isDarkMode) {
@@ -402,7 +361,6 @@ fun AppShell(
                                             expanded = expanded,
                                             onToggleMenu = { expanded = !expanded },
                                             onToggleTheme = { isDarkMode = !isDarkMode },
-                                            onToggleLanguage = { showLanguageDialog = true },
                                             onCheckUpdates = { checkUpdates() },
                                             isCheckingUpdate = isCheckingUpdate
                                         )
@@ -753,11 +711,11 @@ private fun TopBar(
     expanded: Boolean,
     onToggleMenu: () -> Unit,
     onToggleTheme: () -> Unit,
-    onToggleLanguage: () -> Unit,
     onCheckUpdates: () -> Unit,
     isCheckingUpdate: Boolean = false
 ) {
     val colors = MaterialTheme.colorScheme
+    var showSettingsMenu by remember { mutableStateOf(false) }
 
     Surface(color = colors.surface) {
         Row(
@@ -793,32 +751,57 @@ private fun TopBar(
                 )
             }
 
-            IconButton(onClick = onToggleLanguage) {
-                Icon(
-                    imageVector = Icons.Outlined.Translate,
-                    contentDescription = I18n.t("change_language"),
-                    tint = colors.onSurface
-                )
-            }
-
-            IconButton(onClick = onCheckUpdates, enabled = !isCheckingUpdate) {
-                if (isCheckingUpdate) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                    Icon(
-                        imageVector = Icons.Outlined.CloudDownload,
-                        contentDescription = I18n.t("check_updates"),
-                        tint = colors.onSurface
+            Box {
+                Surface(
+                    onClick = { showSettingsMenu = true },
+                    shape = RoundedCornerShape(10.dp),
+                    color = colors.surfaceContainerLow,
+                    border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.7f)),
+                    modifier = Modifier.size(38.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Outlined.Settings,
+                            contentDescription = I18n.t("settings"),
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+                DropdownMenu(
+                    expanded = showSettingsMenu,
+                    onDismissRequest = { showSettingsMenu = false }
+                ) {
+                    Language.entries.forEach { lang ->
+                        val selected = lang == I18n.currentLanguage
+                        DropdownMenuItem(
+                            text = { Text("🌐 ${lang.displayName}", fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
+                            trailingIcon = {
+                                if (selected) {
+                                    Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.primary)
+                                }
+                            },
+                            onClick = {
+                                I18n.setLanguage(lang)
+                                showSettingsMenu = false
+                            }
+                        )
+                    }
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    DropdownMenuItem(
+                        text = { Text(I18n.t("check_updates")) },
+                        leadingIcon = {
+                            if (isCheckingUpdate) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                            else Icon(Icons.Outlined.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                        },
+                        onClick = { showSettingsMenu = false; onCheckUpdates() }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(if (isDarkMode) I18n.t("light_mode") else I18n.t("dark_mode")) },
+                        leadingIcon = { Icon(if (isDarkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        onClick = { showSettingsMenu = false; onToggleTheme() }
                     )
                 }
-            }
-
-            IconButton(onClick = onToggleTheme) {
-                Icon(
-                    if (isDarkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                    contentDescription = if (isDarkMode) I18n.t("light_mode") else I18n.t("dark_mode"),
-                    tint = colors.onSurface
-                )
             }
         }
     }

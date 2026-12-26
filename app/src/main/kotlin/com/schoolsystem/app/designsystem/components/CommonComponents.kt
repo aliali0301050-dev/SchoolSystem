@@ -41,6 +41,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -643,7 +644,7 @@ fun SubjectPicker(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = selected?.name ?: com.schoolsystem.app.core.i18n.I18n.t("select_subject"),
+                    text = selected?.localizedName ?: com.schoolsystem.app.core.i18n.I18n.t("select_subject"),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -653,10 +654,52 @@ fun SubjectPicker(
             }
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            subjects.forEach { subject ->
+            subjects.distinctBy { it.localizedName }.forEach { subject ->
                 DropdownMenuItem(
-                    text = { Text(subject.name) },
+                    text = { Text(subject.localizedName) },
                     onClick = { onSelected(subject); expanded = false }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun DropdownSelectEntry(
+    label: String,
+    value: String,
+    options: List<String>,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Box(modifier = modifier) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            label = { Text(label) },
+            singleLine = true,
+            shape = RoundedCornerShape(10.dp),
+            trailingIcon = {
+                IconButton(onClick = { expanded = !expanded }) {
+                    Icon(Icons.Outlined.ArrowDropDown, contentDescription = label)
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.widthIn(min = 220.dp)
+        ) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    onClick = {
+                        onValueChange(option)
+                        expanded = false
+                    }
                 )
             }
         }

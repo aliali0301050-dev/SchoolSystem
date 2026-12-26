@@ -9,6 +9,14 @@ object SchemaMigrations {
             backup(connection)
             restrictSubjectDelete(connection)
         }
+        connection.createStatement().use { statement ->
+            statement.execute("DELETE FROM subjects WHERE name IN ('النشيد', 'نشيد')")
+        }
+        runCatching {
+            connection.createStatement().use { statement ->
+                statement.execute("ALTER TABLE staff_members ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
+            }
+        }
         ensureNotificationsTable(connection)
         uniqueIndex(connection, "ux_grades_assessment", "grades",
             "student_id, subject_id, assessment")

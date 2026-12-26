@@ -56,17 +56,18 @@ private data class QuestionDraft(
     val answer: String = ""
 )
 
-private val questionTemplates = listOf(
-    "فروع (أ / ب)" to "\n(أ) \n(ب) ",
-    "فروع (أ / ب / ج)" to "\n(أ) \n(ب) \n(ج) ",
-    "اختيارات (MCQ)" to "اختر الإجابة الصحيحة من بين الأقواس لما يلي:\n1- \n2- \n3- ",
-    "صح أم خطأ" to "ضع كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) مع تصحيح الخطأ:\n1- \n2- ",
-    "فراغات" to "أكمل الفراغات الآتية بما يناسبها علمياً:\n1- \n2- ",
-    "مزاوجة (أ/ب)" to "زاوج بين عناصر القائمة (أ) وما يناسبها من القائمة (ب):\nالقائمة أ: [1- ...]  |  القائمة ب: [أ- ...]",
-    "علل وتفسير" to "علل ما يلي تعليلاً علمياً دقيقاً:\n1- \n2- ",
-    "عرّف ومصطلحات" to "عرّف المفاهيم والمصطلحات التالية واذكر مثالاً عنها:\n1- ",
-    "مقارنة وفروق" to "قارن بين المصطلحات التالية مع ذكر النقاط الأساسية:\n1- ",
-    "ملاحظة ترك سؤال" to "ملاحظة: الإجابة عن أربعة أسئلة فقط (لكل سؤال 10 درجات)."
+@Composable
+private fun getQuestionTemplates() = listOf(
+    com.schoolsystem.app.core.i18n.I18n.t("template_branches_ab") to "\n(أ) \n(ب) ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_branches_abc") to "\n(أ) \n(ب) \n(ج) ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_mcq") to "اختر الإجابة الصحيحة من بين الأقواس لما يلي:\n1- \n2- \n3- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_true_false") to "ضع كلمة (صح) أمام العبارة الصحيحة وكلمة (خطأ) مع تصحيح الخطأ:\n1- \n2- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_fill_blanks") to "أكمل الفراغات الآتية بما يناسبها علمياً:\n1- \n2- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_matching") to "زاوج بين عناصر القائمة (أ) وما يناسبها من القائمة (ب):\nالقائمة أ: [1- ...]  |  القائمة ب: [أ- ...]",
+    com.schoolsystem.app.core.i18n.I18n.t("template_explain") to "علل ما يلي تعليلاً علمياً دقيقاً:\n1- \n2- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_define") to "عرّف المفاهيم والمصطلحات التالية واذكر مثالاً عنها:\n1- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_compare") to "قارن بين المصطلحات التالية مع ذكر النقاط الأساسية:\n1- ",
+    com.schoolsystem.app.core.i18n.I18n.t("template_skip_note") to "ملاحظة: الإجابة عن أربعة أسئلة فقط (لكل سؤال 10 درجات)."
 )
 
 @Composable
@@ -74,6 +75,7 @@ fun QuestionBankScreen(
     service: SchoolService,
     schoolProfile: SchoolProfile? = null
 ) {
+    val questionTemplates = getQuestionTemplates()
     val allSubjects = remember { SubjectRepository().all() }
     val subjects = remember(allSubjects, schoolProfile) {
         if (schoolProfile == null) allSubjects
@@ -86,18 +88,38 @@ fun QuestionBankScreen(
 
     val subjectPicks = remember { mutableStateMapOf<Long?, SnapshotStateList<Pick>>() }
 
-    var ministryText by remember { mutableStateOf("جمهورية العراق - وزارة التربية") }
+    var ministryText by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("default_ministry_text")) }
     var schoolName by remember(schoolProfile) {
-        mutableStateOf(schoolProfile?.name ?: "مدرسة الأمل النموذجية")
+        mutableStateOf(schoolProfile?.name ?: com.schoolsystem.app.core.i18n.I18n.t("default_school_name"))
     }
-    var examTitle by remember { mutableStateOf("الامتحان الشهري - الشهر الأول") }
+    var examTitle by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("default_exam_title")) }
     var gradeName by remember(schoolProfile) {
-        mutableStateOf(schoolProfile?.let { SchoolProfileStore.gradesFor(it.stage).first() } ?: "الأول متوسط")
+        mutableStateOf(schoolProfile?.let { SchoolProfileStore.gradesFor(it.stage).first() } ?: com.schoolsystem.app.core.i18n.I18n.t("grade_middle_1"))
     }
-    var durationText by remember { mutableStateOf("الوقت: ساعة واحدة") }
-    var teacherName by remember { mutableStateOf("أستاذ المادة المحترم") }
-    var examNote by remember { mutableStateOf("ملاحظة: الإجابة عن جميع الأسئلة الآتية.") }
+    var durationText by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("default_duration_text")) }
+    var teacherName by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("default_teacher_name")) }
+    var examNote by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("default_exam_note")) }
     var answerLines by remember { mutableStateOf("0") }
+
+    val today = remember { java.time.LocalDate.now() }
+    var examDateText by remember { mutableStateOf(today.toString()) }
+    var examDayText by remember(examDateText, com.schoolsystem.app.core.i18n.I18n.currentLanguage) {
+        val parsed = parseDate(examDateText)
+        mutableStateOf(
+            if (parsed != null) dayName(parsed)
+            else when (today.dayOfWeek) {
+                java.time.DayOfWeek.SUNDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_sunday")
+                java.time.DayOfWeek.MONDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_monday")
+                java.time.DayOfWeek.TUESDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_tuesday")
+                java.time.DayOfWeek.WEDNESDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_wednesday")
+                java.time.DayOfWeek.THURSDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_thursday")
+                java.time.DayOfWeek.FRIDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_friday")
+                java.time.DayOfWeek.SATURDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_saturday")
+                else -> ""
+            }
+        )
+    }
+    var examYearText by remember { mutableStateOf("${today.year}-${today.year + 1}") }
 
     var questionCount by remember { mutableIntStateOf(1) }
     val questionDrafts = remember { mutableStateListOf(QuestionDraft()) }
@@ -185,24 +207,69 @@ fun QuestionBankScreen(
                     subtitle = "$ministryText • $schoolName • $gradeName • $durationText",
                     trailingContent = {
                         TextButton(onClick = { showAdvancedHeader = !showAdvancedHeader }) {
-                            Text(if (showAdvancedHeader) "إخفاء الترويسة" else "تعديل الترويسة")
+                            Text(if (showAdvancedHeader) com.schoolsystem.app.core.i18n.I18n.t("hide_header") else com.schoolsystem.app.core.i18n.I18n.t("edit_header"))
                         }
                     }
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-                            TextEntry("الدولة / الوزارة", ministryText, { ministryText = it }, Modifier.weight(1.2f))
-                            TextEntry("عنوان الامتحان", examTitle, { examTitle = it }, Modifier.weight(1.2f))
-                            TextEntry("الصف", gradeName, { gradeName = it }, Modifier.weight(1f))
+                            com.schoolsystem.app.designsystem.components.DropdownSelectEntry(
+                                label = com.schoolsystem.app.core.i18n.I18n.t("country_ministry"),
+                                value = ministryText,
+                                options = listOf(
+                                    "جمهورية العراق - وزارة التربية",
+                                    "اقليم كردستان - وزارة التربية",
+                                    "Republic of Iraq - Ministry of Education",
+                                    "Kurdistan Region - Ministry of Education"
+                                ),
+                                onValueChange = { ministryText = it },
+                                modifier = Modifier.weight(1.2f)
+                            )
+                            com.schoolsystem.app.designsystem.components.DropdownSelectEntry(
+                                label = com.schoolsystem.app.core.i18n.I18n.t("exam_title_label"),
+                                value = examTitle,
+                                options = listOf(
+                                    "الامتحان الشهري - الشهر الأول",
+                                    "الامتحان الشهري - الشهر الثاني",
+                                    "امتحانات نصف السنة",
+                                    "امتحانات نهاية السنة",
+                                    "الامتحان الوزاري",
+                                    "Monthly Exam - 1st Month",
+                                    "Mid-Term Exam",
+                                    "Final Exam"
+                                ),
+                                onValueChange = { examTitle = it },
+                                modifier = Modifier.weight(1.2f)
+                            )
+                            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("grade_label"), gradeName, { gradeName = it }, Modifier.weight(1f))
                         }
                         if (showAdvancedHeader) {
                             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-                                TextEntry("اسم المدرسة", schoolName, { schoolName = it }, Modifier.weight(1f))
-                                TextEntry("الوقت", durationText, { durationText = it }, Modifier.weight(1f))
-                                TextEntry("مدرس المادة", teacherName, { teacherName = it }, Modifier.weight(1f))
-                                TextEntry("أسطر الإجابة", answerLines, { answerLines = it }, Modifier.weight(0.7f))
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("school_name_label"), schoolName, { schoolName = it }, Modifier.weight(1f))
+                                com.schoolsystem.app.designsystem.components.DropdownSelectEntry(
+                                    label = com.schoolsystem.app.core.i18n.I18n.t("duration_label"),
+                                    value = durationText,
+                                    options = listOf(
+                                        "الوقت: ساعة واحدة",
+                                        "الوقت: ساعتان",
+                                        "الوقت: ساعة ونصف",
+                                        "الوقت: ساعتان ونصف",
+                                        "Duration: 1 Hour",
+                                        "Duration: 2 Hours",
+                                        "Duration: 1.5 Hours"
+                                    ),
+                                    onValueChange = { durationText = it },
+                                    modifier = Modifier.weight(1f)
+                                )
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("subject_teacher_label"), teacherName, { teacherName = it }, Modifier.weight(1f))
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("answer_lines_label"), answerLines, { answerLines = it }, Modifier.weight(0.7f))
                             }
-                            TextEntry("الملاحظة", examNote, { examNote = it }, Modifier.fillMaxWidth())
+                            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("sch_date"), examDateText, { examDateText = it }, Modifier.weight(1f))
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("sch_day"), examDayText, { examDayText = it }, Modifier.weight(1f))
+                                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("academic_year_label"), examYearText, { examYearText = it }, Modifier.weight(1f))
+                            }
+                            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("note_label"), examNote, { examNote = it }, Modifier.fillMaxWidth())
                         }
                     }
                 }
@@ -213,8 +280,8 @@ fun QuestionBankScreen(
                     trailingContent = {
                         TextButton(onClick = { showSavedPicker = !showSavedPicker }) {
                             Text(
-                                if (showSavedPicker) "إخفاء المحفوظة (${allSubjectQuestions.size})"
-                                else "اختيار من المحفوظة (${allSubjectQuestions.size})"
+                                if (showSavedPicker) com.schoolsystem.app.core.i18n.I18n.t("hide_saved", allSubjectQuestions.size)
+                                else com.schoolsystem.app.core.i18n.I18n.t("select_from_saved", allSubjectQuestions.size)
                             )
                         }
                     }
@@ -225,7 +292,7 @@ fun QuestionBankScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("قوالب:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(com.schoolsystem.app.core.i18n.I18n.t("templates_label"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             questionTemplates.forEach { (label, snippet) ->
                                 AssistChip(
                                     onClick = {
@@ -239,8 +306,8 @@ fun QuestionBankScreen(
                         OutlinedTextField(
                             value = quickPrompt,
                             onValueChange = { quickPrompt = it },
-                            label = { Text("نص السؤال") },
-                            placeholder = { Text("اكتب السؤال أو استخدم القوالب أعلاه...") },
+                            label = { Text(com.schoolsystem.app.core.i18n.I18n.t("question_prompt_label")) },
+                            placeholder = { Text(com.schoolsystem.app.core.i18n.I18n.t("question_prompt_placeholder")) },
                             singleLine = false,
                             minLines = 3,
                             maxLines = 8,
@@ -248,10 +315,10 @@ fun QuestionBankScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                            TextEntry("الإجابة النموذجية (اختياري)", quickAnswer, { quickAnswer = it }, Modifier.weight(1.5f))
-                            TextEntry("الدرجة", quickMarks, { quickMarks = it }, Modifier.weight(0.5f))
+                            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("sample_answer_optional"), quickAnswer, { quickAnswer = it }, Modifier.weight(1.5f))
+                            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("marks_label"), quickMarks, { quickMarks = it }, Modifier.weight(0.5f))
                             ActionButton(
-                                label = "إضافة للورقة",
+                                label = com.schoolsystem.app.core.i18n.I18n.t("add_to_paper"),
                                 icon = Icons.Outlined.AddCircleOutline,
                                 enabled = subjectId != null && quickPrompt.isNotBlank() && !busy
                             ) {
@@ -355,10 +422,13 @@ fun QuestionBankScreen(
                                     teacherName = teacherName,
                                     detailedQuestions = activePicks.map {
                                         ExamQuestion(it.prompt, it.marks.toInt(), answerLines = lines)
-                                    }
+                                    },
+                                    date = examDateText,
+                                    dayName = examDayText,
+                                    year = examYearText
                                 )
                                 export("exam-paper") { PdfReportService.exportExamPaper(data, it) }
-                            }) { Text("تصدير وطباعة ورقة الامتحان") }
+                            }) { Text(com.schoolsystem.app.core.i18n.I18n.t("export_exam_paper_btn")) }
 
                             OutlinedButton(enabled = ready, onClick = {
                                 val title = com.schoolsystem.app.core.i18n.I18n.t("answer_model_title", name.orEmpty(), gradeName)
@@ -373,7 +443,7 @@ fun QuestionBankScreen(
                                         header = ReportHeader(schoolName = schoolName)
                                     )
                                 }
-                            }) { Text("تصدير نموذج الإجابة") }
+                            }) { Text(com.schoolsystem.app.core.i18n.I18n.t("export_answer_key_btn")) }
                         }
                     }
                 }
@@ -385,8 +455,8 @@ fun QuestionBankScreen(
                 icon = Icons.Outlined.Quiz
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TextEntry("ابحث في الأسئلة", query, { query = it; page = 0 }, Modifier.fillMaxWidth())
-                    DataTableHeader(listOf("نص السؤال", "الإجابة النموذجية"))
+                    TextEntry(com.schoolsystem.app.core.i18n.I18n.t("search_questions_label"), query, { query = it; page = 0 }, Modifier.fillMaxWidth())
+                    DataTableHeader(listOf(com.schoolsystem.app.core.i18n.I18n.t("col_question_text"), com.schoolsystem.app.core.i18n.I18n.t("col_model_answer")))
                     if (currentQuestions.isEmpty()) {
                         EmptyStateBox(
                             title = com.schoolsystem.app.core.i18n.I18n.t("no_matching_questions_title"),
@@ -418,4 +488,21 @@ fun QuestionBankScreen(
             }
         }
     }
+}
+
+private fun dayName(date: java.time.LocalDate) = when (date.dayOfWeek) {
+    java.time.DayOfWeek.SUNDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_sunday")
+    java.time.DayOfWeek.MONDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_monday")
+    java.time.DayOfWeek.TUESDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_tuesday")
+    java.time.DayOfWeek.WEDNESDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_wednesday")
+    java.time.DayOfWeek.THURSDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_thursday")
+    java.time.DayOfWeek.FRIDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_friday")
+    java.time.DayOfWeek.SATURDAY -> com.schoolsystem.app.core.i18n.I18n.t("day_saturday")
+    else -> ""
+}
+
+private fun parseDate(text: String): java.time.LocalDate? {
+    val normalized = text.trim().map { if (it.isDigit()) Character.digit(it, 10).toString() else it.toString() }
+        .joinToString("")
+    return runCatching { java.time.LocalDate.parse(normalized) }.getOrNull()
 }

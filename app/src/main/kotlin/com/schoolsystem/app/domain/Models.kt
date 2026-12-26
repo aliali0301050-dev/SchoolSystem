@@ -51,7 +51,32 @@ data class Subject(
     val name: String,
     val grade: String,
     val stage: String = "SECONDARY"
-)
+) {
+    val localizedName: String
+        get() {
+            val key = when (name.trim()) {
+                "التربية الإسلامية", "التربية الاسلامية", "اسلامية" -> "subject_islamic"
+                "اللغة العربية", "عربي" -> "subject_arabic"
+                "القراءة" -> "subject_reading"
+                "اللغة الإنكليزية", "اللغة الانكليزية", "اللغة الإنجليزية", "انجليزي" -> "subject_english"
+                "الرياضيات", "رياضيات" -> "subject_math"
+                "العلوم", "علوم" -> "subject_science"
+                "الاجتماعيات", "اجتماعيات" -> "subject_social"
+                "التربية الوطنية" -> "subject_national"
+                "التربية الأخلاقية", "اخلاقية", "الأخلاقية" -> "subject_ethics"
+                "الحاسوب", "حاسوب" -> "subject_computer"
+                "التربية الفنية", "فنية" -> "subject_art"
+                "التربية الرياضية", "رياضة" -> "subject_sports"
+                "النشيد" -> "subject_anthem"
+                "الخط" -> "subject_calligraphy"
+                "الأحياء", "احياء" -> "subject_biology"
+                "الفيزياء", "فيزياء" -> "subject_physics"
+                "الكيمياء", "كيمياء" -> "subject_chemistry"
+                else -> return name
+            }
+            return com.schoolsystem.app.core.i18n.I18n.t(key)
+        }
+}
 
 data class Question(
     val id: Long,
@@ -126,7 +151,8 @@ data class StaffMember(
     val department: String,
     val phone: String,
     val email: String,
-    val active: Boolean
+    val active: Boolean,
+    val notes: String = ""
 )
 
 data class StaffAttendance(

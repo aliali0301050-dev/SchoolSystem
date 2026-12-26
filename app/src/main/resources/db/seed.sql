@@ -8,6 +8,8 @@ UPDATE OR IGNORE subjects SET name = 'الفيزياء' WHERE name = 'فيزيا
 UPDATE OR IGNORE subjects SET name = 'الكيمياء' WHERE name = 'كيمياء' AND stage = 'SECONDARY';
 UPDATE OR IGNORE subjects SET name = 'التربية الأخلاقية' WHERE name IN ('اخلاقية', 'الأخلاقية') AND stage = 'SECONDARY';
 
+DELETE FROM subjects WHERE name IN ('النشيد', 'نشيد');
+
 INSERT OR IGNORE INTO subjects(name, grade, stage) VALUES
 ('التربية الإسلامية', 'الابتدائية', 'PRIMARY'),
 ('اللغة العربية', 'الابتدائية', 'PRIMARY'),
@@ -21,7 +23,6 @@ INSERT OR IGNORE INTO subjects(name, grade, stage) VALUES
 ('الحاسوب', 'الابتدائية', 'PRIMARY'),
 ('التربية الفنية', 'الابتدائية', 'PRIMARY'),
 ('التربية الرياضية', 'الابتدائية', 'PRIMARY'),
-('النشيد', 'الابتدائية', 'PRIMARY'),
 ('الخط', 'الابتدائية', 'PRIMARY'),
 
 ('التربية الإسلامية', 'الثانوية', 'SECONDARY'),

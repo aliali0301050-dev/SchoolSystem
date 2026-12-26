@@ -35,7 +35,10 @@ data class ExamPaperData(
     val note: String = "ملاحظة: الإجابة عن جميع الأسئلة الآتية.",
     val questions: List<String> = emptyList(),
     val teacherName: String = "أستاذ المادة المحترم",
-    val detailedQuestions: List<ExamQuestion> = emptyList()
+    val detailedQuestions: List<ExamQuestion> = emptyList(),
+    val date: String = "",
+    val dayName: String = "",
+    val year: String = ""
 )
 
 data class ExamScheduleEntry(

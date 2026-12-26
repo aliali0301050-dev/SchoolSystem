@@ -39,6 +39,7 @@ fun StaffScreen() {
     var department by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
+    var notes by remember { mutableStateOf("") }
     var active by remember { mutableStateOf(true) }
 
     fun clearForm() {
@@ -49,6 +50,7 @@ fun StaffScreen() {
         department = ""
         phone = ""
         email = ""
+        notes = ""
         active = true
     }
 
@@ -60,8 +62,6 @@ fun StaffScreen() {
         modifier = Modifier.fillMaxWidth().padding(24.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader(com.schoolsystem.app.core.i18n.I18n.t("staff_management"), com.schoolsystem.app.core.i18n.I18n.t("staff_subtitle"))
-
         SectionCard(
             title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_staff") else I18n.t("stf2_edit_title", fullName),
             subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_staff_sub"),
@@ -70,13 +70,27 @@ fun StaffScreen() {
             FormRow {
                 TextEntry(com.schoolsystem.app.core.i18n.I18n.t("staff_number"), staffNumber, { staffNumber = it }, Modifier.weight(0.9f))
                 TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), fullName, { fullName = it }, Modifier.weight(1.3f))
-                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("role_title"), roleTitle, { roleTitle = it }, Modifier.weight(1f))
+                DropdownSelectEntry(
+                    label = com.schoolsystem.app.core.i18n.I18n.t("role_title"),
+                    value = roleTitle,
+                    options = listOf("معلم", "مدرس", "استاذ", "إداري", "معاون مدير", "مدير المدرسة", "مرشد تربوي", "أمين مكتبة", "محاسب"),
+                    onValueChange = { roleTitle = it },
+                    modifier = Modifier.weight(1f)
+                )
             }
             FormRow {
-                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("department_specialty"), department, { department = it }, Modifier.weight(1f))
+                DropdownSelectEntry(
+                    label = com.schoolsystem.app.core.i18n.I18n.t("department_specialty"),
+                    value = department,
+                    options = listOf("اللغة العربية", "الرياضيات", "اللغة الإنكليزية", "العلوم", "الاجتماعيات", "الفيزياء", "الكيمياء", "الأحياء", "الحاسوب", "التربية الإسلامية", "الشؤون الإدارية والمالية"),
+                    onValueChange = { department = it },
+                    modifier = Modifier.weight(1f)
+                )
                 TextEntry(com.schoolsystem.app.core.i18n.I18n.t("phone_number"), phone, { phone = it }, Modifier.weight(1f))
                 TextEntry(com.schoolsystem.app.core.i18n.I18n.t("email"), email, { email = it }, Modifier.weight(1f))
             }
+            TextEntry(com.schoolsystem.app.core.i18n.I18n.t("note"), notes, { notes = it }, Modifier.fillMaxWidth())
+
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ActionButton(
                     label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_employee") else I18n.t("stf2_save_changes"),
@@ -91,7 +105,8 @@ fun StaffScreen() {
                         department = department.trim(),
                         phone = phone.trim(),
                         email = email.trim(),
-                        active = active
+                        active = active,
+                        notes = notes.trim()
                     )
                     scope.launch {
                         runCatching {
@@ -128,6 +143,7 @@ fun StaffScreen() {
                 Text(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("role_title"), modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("phone"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("note"), modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("status"), modifier = Modifier.weight(0.65f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("edit"), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
@@ -150,6 +166,7 @@ fun StaffScreen() {
                             color = colors.onSurfaceVariant
                         )
                         Text(staff.phone.ifBlank { "—" }, modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.bodySmall)
+                        Text(staff.notes.ifBlank { "—" }, modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         Row(modifier = Modifier.weight(0.65f)) {
                             StatusBadge(if (staff.active) com.schoolsystem.app.core.i18n.I18n.t("active") else com.schoolsystem.app.core.i18n.I18n.t("suspended"), if (staff.active) StatusType.SUCCESS else StatusType.WARNING)
                         }
@@ -161,6 +178,7 @@ fun StaffScreen() {
                             department = staff.department
                             phone = staff.phone
                             email = staff.email
+                            notes = staff.notes
                             active = staff.active
                         }) {
                             Icon(Icons.Outlined.Edit, contentDescription = com.schoolsystem.app.core.i18n.I18n.t("edit"), tint = colors.primary)

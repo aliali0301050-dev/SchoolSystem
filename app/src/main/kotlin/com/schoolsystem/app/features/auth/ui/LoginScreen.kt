@@ -467,17 +467,38 @@ private fun RegisterDialog(
                         value = roles.firstOrNull { it.first == regRole }?.second ?: regRole,
                         onValueChange = {},
                         readOnly = true,
+                        enabled = false,
                         label = { Text(com.schoolsystem.app.core.i18n.I18n.t("job_role")) },
-                        modifier = Modifier.fillMaxWidth().clickable { expandedRole = true }
+                        trailingIcon = {
+                            Icon(Icons.Outlined.ArrowDropDown, contentDescription = com.schoolsystem.app.core.i18n.I18n.t("job_role"))
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                            disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            disabledBorderColor = MaterialTheme.colorScheme.outline,
+                            disabledTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clickable { expandedRole = true }
                     )
                     DropdownMenu(
                         expanded = expandedRole,
                         onDismissRequest = { expandedRole = false },
-                        modifier = Modifier.fillMaxWidth(0.8f)
+                        modifier = Modifier.widthIn(min = 280.dp, max = 340.dp)
                     ) {
                         roles.forEach { (code, label) ->
                             DropdownMenuItem(
-                                text = { Text(label) },
+                                text = { Text(label, fontWeight = if (code == regRole) FontWeight.Bold else FontWeight.Normal) },
+                                trailingIcon = {
+                                    if (code == regRole) {
+                                        Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                                    }
+                                },
                                 onClick = {
                                     regRole = code
                                     expandedRole = false

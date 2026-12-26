@@ -117,17 +117,28 @@ object SchoolProfileStore {
 
     fun gradesFor(stage: SchoolStage): List<String> = when (stage) {
         SchoolStage.PRIMARY -> listOf(
-            "الأول الابتدائي", "الثاني الابتدائي", "الثالث الابتدائي",
-            "الرابع الابتدائي", "الخامس الابتدائي", "السادس الابتدائي"
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_1"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_2"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_3"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_4"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_5"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_primary_6")
         )
         SchoolStage.INTERMEDIATE -> listOf(
-            "الأول متوسط", "الثاني متوسط", "الثالث متوسط"
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_1"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_2"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_3")
         )
         SchoolStage.SECONDARY -> listOf(
-            "الأول متوسط", "الثاني متوسط", "الثالث متوسط",
-            "الرابع العلمي", "الرابع الأدبي",
-            "الخامس العلمي", "الخامس الأدبي",
-            "السادس العلمي", "السادس الأدبي"
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_1"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_2"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_middle_3"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_sci_4"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_lit_4"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_sci_5"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_lit_5"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_sci_6"),
+            com.schoolsystem.app.core.i18n.I18n.t("grade_lit_6")
         )
     }
 
@@ -135,7 +146,7 @@ object SchoolProfileStore {
         if (studentStage != stage.dbStage) return false
         if (stage == SchoolStage.INTERMEDIATE) {
             return studentGrade.contains("متوسط") ||
-                studentGrade.trim() in setOf("الأول", "الثاني", "الثالث")
+                studentGrade.trim() in setOf("الأول", "الثاني", "الثالث", "1st Intermediate", "2nd Intermediate", "3rd Intermediate")
         }
         return true
     }

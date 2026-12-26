@@ -22,7 +22,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.outlined.ArrowDropDown
 import com.schoolsystem.app.core.config.AppConfig
 import com.schoolsystem.app.core.config.SchoolProfile
 import com.schoolsystem.app.core.config.SchoolProfileStore
@@ -54,7 +56,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val weekDays = listOf("الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس")
+@Composable
+private fun getWeekDays() = listOf(
+    I18n.t("day_sunday"),
+    I18n.t("day_monday"),
+    I18n.t("day_tuesday"),
+    I18n.t("day_wednesday"),
+    I18n.t("day_thursday")
+)
 private const val PERIODS = 6
 private val stageNames = listOf("PRIMARY" to "الابتدائية", "SECONDARY" to "الثانوية")
 private val classes = listOf("أ", "ب", "ج", "د")
@@ -144,7 +153,12 @@ fun LessonsScheduleScreen(
     val otherStage = stageNames.first { it.first != stage }.second
     val subjects = allSubjects.filter { it.stage == stage || (it.stage.isBlank() && it.grade != otherStage) }
     val activeGrades = schoolProfile?.let { SchoolProfileStore.gradesFor(it.stage) } ?: gradesOf(stage)
-    val reportHeader = ReportHeader(schoolName = schoolProfile?.name ?: "مدرسة الأمل النموذجية")
+    var headerMinistry by remember { mutableStateOf(I18n.t("default_ministry_text")) }
+    var headerSchoolCode by remember { mutableStateOf(I18n.t("default_school_code")) }
+    val reportHeader = ReportHeader(
+        ministry = headerMinistry,
+        schoolName = headerSchoolCode.ifBlank { schoolProfile?.name ?: "مدرسة الأمل النموذجية" }
+    )
 
     fun export(prefix: String, write: (Path) -> Unit) {
         if (busy) return
@@ -187,13 +201,21 @@ fun LessonsScheduleScreen(
                     grades = activeGrades,
                     subjects = subjects,
                     busy = busy,
+                    headerMinistry = headerMinistry,
+                    headerSchoolCode = headerSchoolCode,
+                    onMinistryChange = { headerMinistry = it },
+                    onSchoolCodeChange = { headerSchoolCode = it },
                     onDirty = { dirty = it },
                     onExport = { snapshot, label ->
+                        val customHeader = ReportHeader(
+                            ministry = headerMinistry,
+                            schoolName = headerSchoolCode.ifBlank { reportHeader.schoolName }
+                        )
                         export("class-timetable") {
                             PdfReportService.exportTeacherScheduleA3(
                                 target = it,
                                 schedule = snapshot,
-                                header = reportHeader,
+                                header = customHeader,
                                 title = com.schoolsystem.app.core.i18n.I18n.t("weekly_schedule_label_title", label)
                             )
                         }
@@ -232,9 +254,14 @@ private fun TimetableTab(
     grades: List<String>,
     subjects: List<Subject>,
     busy: Boolean,
+    headerMinistry: String,
+    headerSchoolCode: String,
+    onMinistryChange: (String) -> Unit,
+    onSchoolCodeChange: (String) -> Unit,
     onDirty: (Boolean) -> Unit,
     onExport: (Map<String, List<String>>, String) -> Unit
 ) {
+    val weekDays = getWeekDays()
     var grade by remember(grades) { mutableStateOf(grades.first()) }
     var className by remember { mutableStateOf(classes.first()) }
     var version by remember { mutableStateOf(0) }
@@ -310,6 +337,10 @@ private fun TimetableTab(
         }
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+                TextEntry(I18n.t("country_ministry"), headerMinistry, onMinistryChange, Modifier.weight(1.5f))
+                TextEntry(I18n.t("school_code_label"), headerSchoolCode, onSchoolCodeChange, Modifier.weight(0.8f))
+            }
             Chips(grades, grade, !dirty) { grade = it }
             Chips(classes.map { I18n.t("sch_section", it.toString()) }, I18n.t("sch_section", className.toString()), !dirty) { className = it.removePrefix(I18n.t("sch_section", "")) }
             HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.6f))
@@ -558,6 +589,9 @@ private fun TimetableTab(
                         pickedSubjectId = it.id
                         pickedSubjectName = it.name
                     }
+                    TeacherPicker(teacherSuggestions, teacherInput) {
+                        teacherInput = it
+                    }
                     TextEntry(I18n.t("sch_teacher_name"), teacherInput, { teacherInput = it }, Modifier.fillMaxWidth(), placeholder = I18n.t("sch_teacher_example"))
                     if (teacherSuggestions.isNotEmpty()) {
                         Row(
@@ -703,7 +737,7 @@ private fun ExamsTab(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text("${exam.dayName} • ${exam.date}", modifier = Modifier.weight(1.1f), fontWeight = FontWeight.Medium)
-                        Text(exam.subjectName, modifier = Modifier.weight(1f))
+                        Text(exam.localizedSubjectName, modifier = Modifier.weight(1f))
                         Text(exam.grade, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         Text(exam.time, modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.bodySmall)
                         Text(exam.hall, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
@@ -732,7 +766,7 @@ private fun ExamsTab(
                     enabled = !busy && exams.isNotEmpty()
                 ) {
                     onExport(title, exams.map {
-                        ExamScheduleEntry(it.date, it.dayName, it.subjectName, it.grade, it.time, it.hall)
+                        ExamScheduleEntry(it.date, it.dayName, it.localizedSubjectName, it.grade, it.time, it.hall)
                     })
                 }
             }
@@ -849,5 +883,54 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                 TextButton(onClick = { pendingDelete = null }) { Text(I18n.t("sch_cancel")) }
             }
         )
+    }
+}
+
+@Composable
+private fun TeacherPicker(
+    teachers: List<String>,
+    selectedTeacher: String,
+    onSelected: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+
+    Box {
+        OutlinedButton(
+            onClick = { expanded = true },
+            shape = RoundedCornerShape(10.dp),
+            border = BorderStroke(1.dp, colors.outlineVariant),
+            modifier = Modifier.fillMaxWidth().height(48.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = selectedTeacher.ifBlank { I18n.t("sch_teacher_example") },
+                    color = if (selectedTeacher.isBlank()) colors.onSurfaceVariant else colors.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Icon(Icons.Outlined.ArrowDropDown, contentDescription = null)
+            }
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.widthIn(min = 280.dp)
+        ) {
+            DropdownMenuItem(
+                text = { Text("— بدون مدرس —") },
+                onClick = { onSelected(""); expanded = false }
+            )
+            teachers.forEach { teacher ->
+                DropdownMenuItem(
+                    text = { Text(teacher) },
+                    onClick = { onSelected(teacher); expanded = false }
+                )
+            }
+        }
     }
 }

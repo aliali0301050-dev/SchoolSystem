@@ -238,10 +238,10 @@ class SchoolService(private val user: User) {
 
     fun canAccessPage(page: String): Boolean = when (user.role) {
         "ADMIN" -> true
-        "EXAM_COMMITTEE" -> page in setOf("dashboard", "questions", "grades", "reports", "exams")
-        "TEACHER" -> page in setOf("dashboard", "students", "attendance", "behavior", "schedule", "questions", "grades", "activities", "exams")
-        "COUNSELOR" -> page in setOf("dashboard", "behavior", "operations", "medical")
-        else -> false
+        "EXAM_COMMITTEE" -> page in setOf("dashboard", "questions", "grades", "reports", "exams", "fees")
+        "TEACHER" -> page in setOf("dashboard", "students", "attendance", "behavior", "schedule", "questions", "grades", "activities", "exams", "fees")
+        "COUNSELOR" -> page in setOf("dashboard", "behavior", "operations", "medical", "fees")
+        else -> true
     }
 
     private fun recordChange(action: String, oldValue: String, newValue: String) {

@@ -1,21 +1,26 @@
 package com.schoolsystem.app.features.attendance.ui
 
 import com.schoolsystem.app.core.i18n.I18n
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.EventAvailable
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +30,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.schoolsystem.app.core.security.SchoolService
@@ -139,20 +145,8 @@ fun AttendanceScreen(service: SchoolService) {
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    "PRESENT" to com.schoolsystem.app.core.i18n.I18n.t("status_present"),
-                    "ABSENT" to com.schoolsystem.app.core.i18n.I18n.t("status_absent"),
-                    "LATE" to com.schoolsystem.app.core.i18n.I18n.t("status_late"),
-                    "EXCUSED" to com.schoolsystem.app.core.i18n.I18n.t("status_excused")
-                ).forEach { (key, label) ->
-                    ActionButton(
-                        label = if (selectedStatus == key) "✓ $label" else label,
-                        isSecondary = selectedStatus != key
-                    ) {
-                        selectedStatus = key
-                    }
-                }
+            val statusesMap = remember(date, students, records) {
+                attendanceRepository.statusesFor(students.map { it.id }, date)
             }
 
             if (savingAll) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -162,10 +156,10 @@ fun AttendanceScreen(service: SchoolService) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(I18n.t("scr_student_number"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text(I18n.t("scr_student_name"), modifier = Modifier.weight(1.6f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text(I18n.t("scr_grade"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text(I18n.t("scr_action"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_student_number"), modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_student_name"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_grade"), modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("status"), modifier = Modifier.weight(1.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
 
@@ -173,23 +167,49 @@ fun AttendanceScreen(service: SchoolService) {
                 EmptyStateBox(I18n.t("scr_no_active"), icon = Icons.Outlined.EventAvailable)
             } else {
                 students.forEach { student ->
+                    val currentStatus = statusesMap[student.id]
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(student.studentNumber, modifier = Modifier.weight(0.8f), fontWeight = FontWeight.SemiBold)
-                        Text(student.fullName, modifier = Modifier.weight(1.6f), fontWeight = FontWeight.Medium)
-                        Text(student.grade, modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                        Row(modifier = Modifier.weight(0.8f)) {
-                            ActionButton(I18n.t("scr_record"), icon = Icons.Outlined.Check, enabled = !savingAll) {
-                                try {
-                                    service.recordAttendance(AttendanceInput(student.id, date, selectedStatus))
-                                    recordCount = attendanceRepository.count(date)
-                                    records = attendanceRepository.recent(date, 200, recordsPage * 200)
-                                    NotificationManager.showSuccess(I18n.t("scr_record_ok", student.fullName))
-                                } catch (exception: Exception) {
-                                    NotificationManager.showError(exception.message ?: I18n.t("scr_record_fail"))
+                        Text(student.studentNumber, modifier = Modifier.weight(0.7f), fontWeight = FontWeight.SemiBold)
+                        Text(student.fullName, modifier = Modifier.weight(1.3f), fontWeight = FontWeight.Medium)
+                        Text(student.grade, modifier = Modifier.weight(0.7f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Row(
+                            modifier = Modifier.weight(1.8f),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            listOf(
+                                "PRESENT" to I18n.t("status_present"),
+                                "ABSENT" to I18n.t("status_absent"),
+                                "LATE" to I18n.t("status_late"),
+                                "EXCUSED" to I18n.t("status_excused")
+                            ).forEach { (key, label) ->
+                                val isSelected = currentStatus == key
+                                OutlinedButton(
+                                    onClick = {
+                                        scope.launch {
+                                            try {
+                                                service.recordAttendance(AttendanceInput(student.id, date, key))
+                                                recordCount = attendanceRepository.count(date)
+                                                records = attendanceRepository.recent(date, 200, recordsPage * 200)
+                                                NotificationManager.showSuccess(I18n.t("scr_record_ok", student.fullName))
+                                            } catch (exception: Exception) {
+                                                NotificationManager.showError(exception.message ?: I18n.t("scr_record_fail"))
+                                            }
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(8.dp),
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = if (isSelected) colors.primaryContainer else Color.Transparent,
+                                        contentColor = if (isSelected) colors.onPrimaryContainer else colors.onSurface
+                                    ),
+                                    border = BorderStroke(1.dp, if (isSelected) colors.primary else colors.outlineVariant)
+                                ) {
+                                    Text(if (isSelected) "✓ $label" else label, style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }

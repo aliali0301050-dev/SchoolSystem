@@ -186,7 +186,7 @@
   "question_bank_subtitle": "إدارة الأسئلة وتوليد الامتحانات الوزارية",
   "create_exam_paper": "إنشاء ورقة الامتحان",
   "question_library": "مكتبة الأسئلة",
-  "exam_header_data": "بيانات الورقة والترويسة الامتحانية",
+  "exam_header_data": "بيانات ورقة الامتحان الأساسية",
   "add_question_directly": "إضافة سؤال للورقة مباشرة",
   "period_number": "الحصة {0}",
   "no_subject": "بدون مادة",

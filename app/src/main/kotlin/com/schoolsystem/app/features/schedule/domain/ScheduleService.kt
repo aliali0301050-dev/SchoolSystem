@@ -13,8 +13,8 @@ import java.sql.Connection
 class ScheduleService(private val user: User) {
     private val repository = ScheduleRepository()
 
-    val canEditTimetable = user.role == "ADMIN"
-    val canEditExams = user.role == "ADMIN" || user.role == "EXAM_COMMITTEE"
+    val canEditTimetable = user.role in setOf("ADMIN", "TEACHER", "EXAM_COMMITTEE")
+    val canEditExams = user.role in setOf("ADMIN", "TEACHER", "EXAM_COMMITTEE")
 
     fun timetable(stage: String, grade: String, className: String): List<TimetableSlot> {
         requireViewer()
