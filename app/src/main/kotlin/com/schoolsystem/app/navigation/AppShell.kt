@@ -100,7 +100,7 @@ private val navigation = listOf(
     NavPage("license", "license", "main_section", Icons.Outlined.VpnKey, isCore = true)
 )
 
-private val stages = listOf("ALL" to "الكل", "PRIMARY" to "ابتدائي", "SECONDARY" to "ثانوي")
+private val stages: List<Pair<String, String>> get() = listOf("ALL" to I18n.t("shell_stage_all"), "PRIMARY" to I18n.t("shell_stage_primary"), "SECONDARY" to I18n.t("shell_stage_secondary"))
 
 private fun roleDisplayName(role: String): String = when (role) {
     "ADMIN" -> I18n.t("role_admin")
@@ -153,16 +153,16 @@ fun AppShell(
                     container.authService.authenticate(username, password)
                 }
                 if (authenticated == null) {
-                    loginError = "اسم المستخدم أو كلمة المرور غير صحيحة"
+                    loginError = I18n.t("shell_login_invalid")
                 } else {
                     AuditLogger.record(authenticated.username, "LOGIN")
                     user = authenticated
-                    NotificationManager.showSuccess("مرحباً بك ${authenticated.fullName}")
+                    NotificationManager.showSuccess(I18n.t("shell_welcome", authenticated.fullName))
                 }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (exception: Exception) {
-                loginError = exception.message ?: "تعذر تسجيل الدخول"
+                loginError = exception.message ?: I18n.t("shell_login_failed")
             } finally {
                 isLoggingIn = false
             }
@@ -305,7 +305,7 @@ fun AppShell(
                                 ) {
                                     Icon(Icons.Outlined.VpnKey, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    Text("إدخال مفتاح تفعيل")
+                                    Text(I18n.t("shell_enter_key"))
                                 }
                             }
                         }
@@ -335,7 +335,7 @@ fun AppShell(
                                 username = currentUser.username,
                                 onDone = {
                                     user = null
-                                    NotificationManager.showSuccess("تم تغيير كلمة المرور بنجاح. يرجى تسجيل الدخول مجدداً.")
+                                    NotificationManager.showSuccess(I18n.t("shell_password_changed"))
                                 },
                                 onCancel = { logout(currentUser) }
                             )
@@ -350,9 +350,9 @@ fun AppShell(
                                         schoolProfile = saved
                                         activeStage = saved.stage.dbStage
                                         editingSchoolProfile = false
-                                        NotificationManager.showSuccess("تم حفظ إعدادات ${saved.name} (${saved.stage.label})")
+                                        NotificationManager.showSuccess(I18n.t("shell_school_saved", saved.name, saved.stage.label))
                                     }.onFailure {
-                                        NotificationManager.showError(it.message ?: "تعذر حفظ بيانات المدرسة")
+                                        NotificationManager.showError(it.message ?: I18n.t("shell_school_save_failed"))
                                     }
                                 },
                                 onCancel = { editingSchoolProfile = false }
@@ -527,12 +527,12 @@ fun AppShell(
                             Box(modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
                                 com.schoolsystem.app.core.license.LicenseActivationCard(
                                     manager = manager,
-                                    initialReason = "ترقية إلى النسخة الكاملة",
+                                    initialReason = I18n.t("shell_upgrade_full"),
                                     isDarkMode = isDarkMode,
                                     onActivated = { active ->
                                         licenseStatus = active
                                         showLicenseDialog = false
-                                        NotificationManager.showSuccess("تم تفعيل النسخة الكاملة بنجاح!")
+                                        NotificationManager.showSuccess(I18n.t("shell_full_activated"))
                                     },
                                     onCancel = { showLicenseDialog = false }
                                 )
@@ -592,7 +592,7 @@ private fun Sidebar(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.School,
-                                contentDescription = "نظام إدارة المدرسة",
+                                contentDescription = I18n.t("shell_app_name"),
                                 tint = colors.onPrimary,
                                 modifier = Modifier.size(22.dp)
                             )
@@ -658,7 +658,7 @@ private fun Sidebar(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = user.fullName.take(1).ifBlank { "م" },
+                            text = user.fullName.take(1).ifBlank { I18n.t("shell_avatar_fallback") },
                             color = colors.onPrimaryContainer,
                             fontWeight = FontWeight.Bold
                         )

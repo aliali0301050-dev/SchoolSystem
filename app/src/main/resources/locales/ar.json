@@ -490,5 +490,19 @@
   "export_open_file_failed": "تعذر فتح الملف: {0}",
   "export_open_folder_failed": "تعذر فتح المجلد: {0}",
   "export_saved_at": "تم حفظ الملف في: {0}",
-  "export_save_failed": "تعذر حفظ الملف: {0}"
+  "export_save_failed": "تعذر حفظ الملف: {0}",
+  "shell_stage_all": "الكل",
+  "shell_stage_primary": "ابتدائي",
+  "shell_stage_secondary": "ثانوي",
+  "shell_login_invalid": "اسم المستخدم أو كلمة المرور غير صحيحة",
+  "shell_welcome": "مرحباً بك {0}",
+  "shell_login_failed": "تعذر تسجيل الدخول",
+  "shell_enter_key": "إدخال مفتاح تفعيل",
+  "shell_password_changed": "تم تغيير كلمة المرور بنجاح. يرجى تسجيل الدخول مجدداً.",
+  "shell_school_saved": "تم حفظ إعدادات {0} ({1})",
+  "shell_school_save_failed": "تعذر حفظ بيانات المدرسة",
+  "shell_upgrade_full": "ترقية إلى النسخة الكاملة",
+  "shell_full_activated": "تم تفعيل النسخة الكاملة بنجاح!",
+  "shell_app_name": "نظام إدارة المدرسة",
+  "shell_avatar_fallback": "م"
 }

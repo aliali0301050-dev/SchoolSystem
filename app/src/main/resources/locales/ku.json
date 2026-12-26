@@ -486,5 +486,19 @@
   "export_open_file_failed": "نەتوانرا فایلەکە بکرێتەوە: {0}",
   "export_open_folder_failed": "نەتوانرا بوخچەکە بکرێتەوە: {0}",
   "export_saved_at": "فایلەکە پاشەکەوت کرا لە: {0}",
-  "export_save_failed": "نەتوانرا فایلەکە پاشەکەوت بکرێت: {0}"
+  "export_save_failed": "نەتوانرا فایلەکە پاشەکەوت بکرێت: {0}",
+  "shell_stage_all": "هەموو",
+  "shell_stage_primary": "سەرەتایی",
+  "shell_stage_secondary": "ئامادەیی",
+  "shell_login_invalid": "ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە",
+  "shell_welcome": "بەخێربێیت {0}",
+  "shell_login_failed": "نەتوانرا بچیتە ژوورەوە",
+  "shell_enter_key": "کلیلی چالاککردن بنووسە",
+  "shell_password_changed": "وشەی نهێنی گۆڕدرا. تکایە دووبارە بچۆ ژوورەوە.",
+  "shell_school_saved": "ڕێکخستنەکانی {0} پاشەکەوت کرا ({1})",
+  "shell_school_save_failed": "نەتوانرا زانیاری قوتابخانە پاشەکەوت بکرێت",
+  "shell_upgrade_full": "بەرزکردنەوە بۆ وەشانی تەواو",
+  "shell_full_activated": "وەشانی تەواو چالاک کرا!",
+  "shell_app_name": "سیستەمی بەڕێوەبردنی قوتابخانە",
+  "shell_avatar_fallback": "ب"
 }
