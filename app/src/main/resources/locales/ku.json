@@ -474,5 +474,17 @@
     "school_management_system": "سیستەمی بەڕێوەبردنی قوتابخانە",
     "smart_school_system_brand": "سیستەمی ژیری قوتابخانە",
     "smart_school": "قوتابخانەی ژیر",
-    "school_administration": "بەڕێوەبردنی قوتابخانە"
+    "school_administration": "بەڕێوەبردنی قوتابخانە",
+  "export_ready_title": "فایلەکە بە سەرکەوتوویی ئامادە کرا",
+  "export_file_not_found": "فایلەکە نەدۆزرایەوە: {0}",
+  "export_print_unsupported": "چاپکردنی خۆکار لەم سیستەمەدا پشتگیری ناکرێت",
+  "export_sent_to_printer": "فایلەکە نێردرا بۆ چاپکەر",
+  "export_press_ctrl_p": "فایلەکە کرایەوە — Ctrl+P دابگرە بۆ چاپکردن",
+  "export_print_fallback": "نەتوانرا ڕاستەوخۆ چاپ بکرێت ({0})، فایلەکە کرایەوە بۆ چاپکردن بە Ctrl+P",
+  "export_print_failed": "چاپکردن سەرکەوتوو نەبوو: {0}",
+  "export_open_unsupported": "کردنەوەی فایل پشتگیری ناکرێت",
+  "export_open_file_failed": "نەتوانرا فایلەکە بکرێتەوە: {0}",
+  "export_open_folder_failed": "نەتوانرا بوخچەکە بکرێتەوە: {0}",
+  "export_saved_at": "فایلەکە پاشەکەوت کرا لە: {0}",
+  "export_save_failed": "نەتوانرا فایلەکە پاشەکەوت بکرێت: {0}"
 }

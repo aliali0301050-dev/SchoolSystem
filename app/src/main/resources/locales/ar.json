@@ -478,5 +478,17 @@
   "school_management_system": "نظام إدارة المدرسة",
   "smart_school_system_brand": "منظومة المدرسة الذكية",
   "smart_school": "المدرسة الذكية",
-  "school_administration": "الإدارة المدرسية"
+  "school_administration": "الإدارة المدرسية",
+  "export_ready_title": "تم تجهيز الملف بنجاح",
+  "export_file_not_found": "الملف غير موجود: {0}",
+  "export_print_unsupported": "الطباعة التلقائية غير مدعومة على هذا النظام",
+  "export_sent_to_printer": "تم إرسال الملف إلى الطابعة",
+  "export_press_ctrl_p": "تم فتح الملف — اضغط Ctrl+P للطباعة",
+  "export_print_fallback": "تعذر فتح الطابعة مباشرة ({0})، تم فتح الملف للطباعة عبر Ctrl+P",
+  "export_print_failed": "تعذرت الطباعة: {0}",
+  "export_open_unsupported": "فتح الملفات غير مدعوم",
+  "export_open_file_failed": "تعذر فتح الملف: {0}",
+  "export_open_folder_failed": "تعذر فتح المجلد: {0}",
+  "export_saved_at": "تم حفظ الملف في: {0}",
+  "export_save_failed": "تعذر حفظ الملف: {0}"
 }

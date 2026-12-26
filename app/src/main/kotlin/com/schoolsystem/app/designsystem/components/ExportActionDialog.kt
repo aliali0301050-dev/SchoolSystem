@@ -1,4 +1,4 @@
-﻿package com.schoolsystem.app.designsystem.components
+package com.schoolsystem.app.designsystem.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.schoolsystem.app.core.i18n.I18n
 import java.awt.Desktop
 import java.io.File
 import java.nio.file.Files
@@ -49,14 +50,14 @@ import kotlinx.coroutines.flow.asStateFlow
 
 data class ExportedFile(
     val path: Path,
-    val title: String = "تم تجهيز الملف بنجاح"
+    val title: String = I18n.t("export_ready_title")
 )
 
 object ExportActionManager {
     private val _pendingExport = MutableStateFlow<ExportedFile?>(null)
     val pendingExport: StateFlow<ExportedFile?> = _pendingExport.asStateFlow()
 
-    fun notifyExported(path: Path, title: String = "تم تجهيز الملف بنجاح") {
+    fun notifyExported(path: Path, title: String = I18n.t("export_ready_title")) {
         _pendingExport.value = ExportedFile(path = path, title = title)
     }
 
@@ -66,20 +67,20 @@ object ExportActionManager {
 
     fun printFile(path: Path) {
         if (!Files.exists(path)) {
-            NotificationManager.showError("الملف غير موجود: $path")
+            NotificationManager.showError(I18n.t("export_file_not_found", path))
             return
         }
         runCatching {
             if (!Desktop.isDesktopSupported()) {
-                error("الطباعة التلقائية غير مدعومة على هذا النظام")
+                error(I18n.t("export_print_unsupported"))
             }
             val desktop = Desktop.getDesktop()
             if (desktop.isSupported(Desktop.Action.PRINT)) {
                 desktop.print(path.toFile())
-                NotificationManager.showSuccess("تم إرسال الملف إلى الطابعة")
+                NotificationManager.showSuccess(I18n.t("export_sent_to_printer"))
             } else {
                 desktop.open(path.toFile())
-                NotificationManager.showInfo("تم فتح الملف — اضغط Ctrl+P للطباعة")
+                NotificationManager.showInfo(I18n.t("export_press_ctrl_p"))
             }
         }.onFailure { err ->
             val opened = runCatching {
@@ -89,26 +90,26 @@ object ExportActionManager {
                 } else false
             }.getOrDefault(false)
             if (opened) {
-                NotificationManager.showWarning("تعذر فتح الطابعة مباشرة (${err.message})، تم فتح الملف للطباعة عبر Ctrl+P")
+                NotificationManager.showWarning(I18n.t("export_print_fallback", "${err.message}"))
             } else {
-                NotificationManager.showError("تعذرت الطباعة: ${err.message}")
+                NotificationManager.showError(I18n.t("export_print_failed", "${err.message}"))
             }
         }
     }
 
     fun openFile(path: Path) {
         if (!Files.exists(path)) {
-            NotificationManager.showError("الملف غير موجود: $path")
+            NotificationManager.showError(I18n.t("export_file_not_found", path))
             return
         }
         runCatching {
             if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().open(path.toFile())
             } else {
-                error("فتح الملفات غير مدعوم")
+                error(I18n.t("export_open_unsupported"))
             }
         }.onFailure {
-            NotificationManager.showError("تعذر فتح الملف: ${it.message}")
+            NotificationManager.showError(I18n.t("export_open_file_failed", "${it.message}"))
         }
     }
 
@@ -120,13 +121,13 @@ object ExportActionManager {
                 Desktop.getDesktop().open(dir.toFile())
             }
         }.onFailure {
-            NotificationManager.showError("تعذر فتح المجلد: ${it.message}")
+            NotificationManager.showError(I18n.t("export_open_folder_failed", "${it.message}"))
         }
     }
 
     fun saveAs(sourcePath: Path, alsoPrint: Boolean = false): Path? {
         if (!Files.exists(sourcePath)) {
-            NotificationManager.showError("الملف غير موجود: $sourcePath")
+            NotificationManager.showError(I18n.t("export_file_not_found", sourcePath))
             return null
         }
         val chooser = JFileChooser().apply {
@@ -138,13 +139,13 @@ object ExportActionManager {
         return runCatching {
             target.toAbsolutePath().parent?.let { Files.createDirectories(it) }
             Files.copy(sourcePath, target, StandardCopyOption.REPLACE_EXISTING)
-            NotificationManager.showSuccess("تم حفظ الملف في: $target")
+            NotificationManager.showSuccess(I18n.t("export_saved_at", target))
             if (alsoPrint) {
                 printFile(target)
             }
             target
         }.onFailure {
-            NotificationManager.showError("تعذر حفظ الملف: ${it.message}")
+            NotificationManager.showError(I18n.t("export_save_failed", "${it.message}"))
         }.getOrNull()
     }
 }

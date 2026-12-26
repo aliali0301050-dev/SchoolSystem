@@ -474,5 +474,17 @@
   "school_management_system": "School Management System",
   "smart_school_system_brand": "Smart School System",
   "smart_school": "Smart School",
-  "school_administration": "School Administration"
+  "school_administration": "School Administration",
+  "export_ready_title": "File is ready",
+  "export_file_not_found": "File not found: {0}",
+  "export_print_unsupported": "Automatic printing is not supported on this system",
+  "export_sent_to_printer": "File sent to the printer",
+  "export_press_ctrl_p": "File opened. Press Ctrl+P to print",
+  "export_print_fallback": "Could not print directly ({0}). File opened so you can print with Ctrl+P",
+  "export_print_failed": "Printing failed: {0}",
+  "export_open_unsupported": "Opening files is not supported",
+  "export_open_file_failed": "Could not open file: {0}",
+  "export_open_folder_failed": "Could not open folder: {0}",
+  "export_saved_at": "File saved to: {0}",
+  "export_save_failed": "Could not save file: {0}"
 }
