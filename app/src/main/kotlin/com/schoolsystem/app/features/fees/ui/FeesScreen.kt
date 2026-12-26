@@ -1,22 +1,34 @@
 package com.schoolsystem.app.features.fees.ui
 
 import com.schoolsystem.app.core.i18n.I18n
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.AttachMoney
 import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +43,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.schoolsystem.app.core.audit.AuditEvent
 import com.schoolsystem.app.core.audit.AuditLogger
+import com.schoolsystem.app.core.config.AppConfig
 import com.schoolsystem.app.core.database.DatabaseManager
+import com.schoolsystem.app.designsystem.components.ExportActionManager
+import com.schoolsystem.app.core.reports.PdfReportService
+import com.schoolsystem.app.core.reports.ReceiptData
 import com.schoolsystem.app.designsystem.components.ActionButton
 import com.schoolsystem.app.designsystem.components.DataLine
 import com.schoolsystem.app.designsystem.components.DataTableHeader
@@ -51,7 +67,11 @@ import com.schoolsystem.app.domain.Student
 import com.schoolsystem.app.domain.User
 import com.schoolsystem.app.features.fees.data.FeeRepository
 import com.schoolsystem.app.features.students.data.StudentRepository
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -72,6 +92,7 @@ fun FeesScreen(currentUser: User? = null) {
     var payAmountText by remember { mutableStateOf("") }
     var receiptNumber by remember { mutableStateOf("REC-${UUID.randomUUID().toString().take(6).uppercase()}") }
     var paymentNote by remember { mutableStateOf("") }
+    var showPrintReceiptDialog by remember { mutableStateOf(false) }
 
     fun refresh() {
         scope.launch {
@@ -92,6 +113,25 @@ fun FeesScreen(currentUser: User? = null) {
 
     LaunchedEffect(search) {
         refresh()
+    }
+
+    fun exportReceiptPdf(receipt: ReceiptData) {
+        scope.launch {
+            try {
+                val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
+                val target = AppConfig.exportDirectory.resolve("receipt-$stamp.pdf")
+                withContext(Dispatchers.IO) {
+                    PdfReportService.exportReceipt(receipt, target)
+                }
+                NotificationManager.showSuccess("تم تصدير وطباعة الوصل: $target")
+                ExportActionManager.notifyExported(path = target, title = "إيصال قبض مالية")
+                showPrintReceiptDialog = false
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (exception: Exception) {
+                NotificationManager.showError(exception.message ?: "تعذر تصدير الوصل")
+            }
+        }
     }
 
     val totalDueSum = accounts.sumOf { it.totalDue }
@@ -309,7 +349,16 @@ fun FeesScreen(currentUser: User? = null) {
         SectionCard(
             title = "${com.schoolsystem.app.core.i18n.I18n.t("recent_receipts_registry")} (${payments.size})",
             subtitle = com.schoolsystem.app.core.i18n.I18n.t("recent_receipts_sub"),
-            icon = Icons.Outlined.ReceiptLong
+            icon = Icons.Outlined.ReceiptLong,
+            trailingContent = {
+                ActionButton(
+                    label = "طباعة / تخصيص وصل",
+                    icon = Icons.Outlined.Print,
+                    isSecondary = true
+                ) {
+                    showPrintReceiptDialog = true
+                }
+            }
         ) {
             DataTableHeader(listOf(
                 com.schoolsystem.app.core.i18n.I18n.t("receipt_no_col"),
@@ -342,4 +391,87 @@ fun FeesScreen(currentUser: User? = null) {
             }
         }
     }
+
+    if (showPrintReceiptDialog) {
+        ReceiptPrintDialog(
+            payments = payments,
+            onDismiss = { showPrintReceiptDialog = false },
+            onPrint = { receipt -> exportReceiptPdf(receipt) }
+        )
+    }
+}
+
+@Composable
+private fun ReceiptPrintDialog(
+    payments: List<FeePayment>,
+    onDismiss: () -> Unit,
+    onPrint: (ReceiptData) -> Unit
+) {
+    var customReceiptNo by remember { mutableStateOf("REC-${UUID.randomUUID().toString().take(6).uppercase()}") }
+    var customStudentName by remember { mutableStateOf("") }
+    var customAmountText by remember { mutableStateOf("") }
+    var customNote by remember { mutableStateOf("") }
+    var customBy by remember { mutableStateOf("الإدارة") }
+    val colors = MaterialTheme.colorScheme
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("طباعة وتخصيص إيصال قبض", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.widthIn(min = 420.dp)) {
+                Text("قم بتعبئة أو تعديل حقول الوصل للطباعة (فارغ أو مخصص):", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                TextEntry("رقم الوصل", customReceiptNo, { customReceiptNo = it }, Modifier.fillMaxWidth())
+                TextEntry("اسم الطالب / المستفيد", customStudentName, { customStudentName = it }, Modifier.fillMaxWidth())
+                TextEntry("المبلغ (د.ع)", customAmountText, { customAmountText = it }, Modifier.fillMaxWidth())
+                TextEntry("البيان / الملاحظة", customNote, { customNote = it }, Modifier.fillMaxWidth())
+                TextEntry("الموظف المُستلم", customBy, { customBy = it }, Modifier.fillMaxWidth())
+
+                if (payments.isNotEmpty()) {
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.5f))
+                    Text("أو اختر من الإيصالات المسجلة مسبقاً:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        payments.take(15).forEach { p ->
+                            AssistChip(
+                                onClick = {
+                                    customReceiptNo = p.receiptNumber
+                                    customStudentName = p.studentName
+                                    customAmountText = p.amount.toString()
+                                    customNote = p.note
+                                    customBy = p.recordedBy
+                                },
+                                label = { Text("${p.receiptNumber} (${p.studentName})") }
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val amt = customAmountText.toDoubleOrNull() ?: 0.0
+                    onPrint(
+                        ReceiptData(
+                            receiptNumber = customReceiptNo.trim().ifBlank { "REC-000000" },
+                            studentName = customStudentName.trim().ifBlank { "طالب غير محدد" },
+                            amount = amt,
+                            date = LocalDate.now().toString(),
+                            note = customNote.trim(),
+                            recordedBy = customBy.trim()
+                        )
+                    )
+                }
+            ) {
+                Icon(Icons.Outlined.Print, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("طباعة الوصل PDF")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("إغلاق") }
+        }
+    )
 }

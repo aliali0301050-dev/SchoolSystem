@@ -58,6 +58,15 @@ data class MasterScheduleEntry(
     val teacherName: String
 )
 
+data class ReceiptData(
+    val receiptNumber: String,
+    val studentName: String,
+    val amount: Double,
+    val date: String,
+    val note: String,
+    val recordedBy: String
+)
+
 object PdfReportService {
     private const val RTL = PdfWriter.RUN_DIRECTION_RTL
 
@@ -696,4 +705,54 @@ object PdfReportService {
             footer.setKeepTogether(true)
             document.add(footer)
         }
+
+    fun exportReceipt(
+        receipt: ReceiptData,
+        target: Path,
+        header: ReportHeader = ReportHeader()
+    ): Path = render(target, PageSize.A5, header.schoolName) { document ->
+        val headerTable = table(1f, 1f).apply {
+            widthPercentage = 100f
+        }
+        headerTable.addCell(cell("${header.ministry}\n${header.schoolName}", 11f, bold = true, align = START))
+        headerTable.addCell(cell("إيصال قبض مالية\nرقم الوصل: ${receipt.receiptNumber.ifBlank { "................" }}\nالتاريخ: ${receipt.date.ifBlank { "............/..../...." }}", 11f, bold = true, align = END))
+        headerTable.setSpacingBefore(10f)
+        document.add(headerTable)
+
+        val divider = table(1f)
+        divider.addCell(cell("").apply {
+            minimumHeight = 4f
+            border = Rectangle.BOTTOM
+            borderColor = Color.BLACK
+        })
+        divider.setSpacingBefore(8f)
+        document.add(divider)
+
+        val details = table(1.2f, 3f).apply {
+            widthPercentage = 100f
+        }
+
+        fun addRow(label: String, value: String) {
+            details.addCell(cell(label, 11f, bold = true, align = START))
+            details.addCell(cell(value.ifBlank { "............................................................" }, 11f, align = START))
+        }
+
+        addRow("اسم الطالب / المستفيد:", receipt.studentName)
+        val amountStr = if (receipt.amount > 0.0) "${"%,.0f".format(receipt.amount)} دينار عراقي" else "............................................ دينار عراقي"
+        addRow("المبلغ الواصل:", amountStr)
+        addRow("البيان / الوصف:", receipt.note)
+        addRow("الموظف المُستلم:", receipt.recordedBy)
+
+        details.setSpacingBefore(10f)
+        document.add(details)
+
+        val sigTable = table(1f, 1f).apply {
+            widthPercentage = 100f
+        }
+        sigTable.addCell(cell("توقيع المحاسب / المُستلم\n\n..................................", 10f, bold = true, align = START))
+        sigTable.addCell(cell("توقيع المدير / الختم\n\n..................................", 10f, bold = true, align = END))
+        sigTable.setSpacingBefore(35f)
+        sigTable.setKeepTogether(true)
+        document.add(sigTable)
+    }
 }

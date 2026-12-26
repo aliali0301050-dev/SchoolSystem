@@ -20,6 +20,8 @@ dependencies {
     implementation("org.mindrot:jbcrypt:0.4")
     implementation("org.apache.poi:poi-ooxml:5.3.0")
     implementation("com.github.librepdf:openpdf:2.0.3")
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.google.zxing:javase:3.5.3")
     testImplementation(kotlin("test"))
 }
 
