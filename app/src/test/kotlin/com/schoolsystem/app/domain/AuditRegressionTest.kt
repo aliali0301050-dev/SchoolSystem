@@ -26,6 +26,7 @@ class AuditRegressionTest {
 
     @Test
     fun lowGradeAlertKeepsSchoolSignatureWhenDetailsProvided() {
+        com.schoolsystem.app.core.i18n.I18n.setLanguage(com.schoolsystem.app.core.i18n.Language.ARABIC)
         val student = Student(1, "S1", "أحمد علي", "الأول متوسط", "أ", "علي", "07701234567", true, "SECONDARY")
         val notice = NotificationGenerator.generateNotice(
             student = student,

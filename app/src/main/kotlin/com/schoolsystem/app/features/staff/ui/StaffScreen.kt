@@ -69,7 +69,7 @@ fun StaffScreen() {
         ) {
             FormRow {
                 TextEntry(com.schoolsystem.app.core.i18n.I18n.t("staff_number"), staffNumber, { staffNumber = it }, Modifier.weight(0.9f))
-                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), fullName, { fullName = it }, Modifier.weight(1.3f))
+                TextEntry(com.schoolsystem.app.core.i18n.I18n.t("staff_full_name"), fullName, { fullName = it }, Modifier.weight(1.3f))
                 DropdownSelectEntry(
                     label = com.schoolsystem.app.core.i18n.I18n.t("role_title"),
                     value = roleTitle,
@@ -139,8 +139,8 @@ fun StaffScreen() {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text(com.schoolsystem.app.core.i18n.I18n.t("student_number"), modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("staff_number"), modifier = Modifier.weight(0.75f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("staff_full_name"), modifier = Modifier.weight(1.3f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("role_title"), modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("phone"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 Text(com.schoolsystem.app.core.i18n.I18n.t("note"), modifier = Modifier.weight(1.2f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)

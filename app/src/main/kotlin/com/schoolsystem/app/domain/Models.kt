@@ -76,6 +76,12 @@ data class Subject(
             }
             return com.schoolsystem.app.core.i18n.I18n.t(key)
         }
+
+    val localizedStage: String
+        get() = when (stage.trim().uppercase()) {
+            "PRIMARY" -> com.schoolsystem.app.core.i18n.I18n.t("stage_primary")
+            else -> com.schoolsystem.app.core.i18n.I18n.t("stage_secondary")
+        }
 }
 
 data class Question(

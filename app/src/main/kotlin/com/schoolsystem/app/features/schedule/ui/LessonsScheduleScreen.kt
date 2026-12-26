@@ -845,8 +845,8 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(subject.id.toString(), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            Text(subject.name, modifier = Modifier.weight(1.4f), fontWeight = FontWeight.Medium)
-                            Text(subject.grade.ifBlank { I18n.t("sch_all_grades") }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                            Text(subject.localizedName, modifier = Modifier.weight(1.4f), fontWeight = FontWeight.Medium)
+                            Text(subject.localizedStage, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                             IconButton(
                                 modifier = Modifier.width(48.dp),
                                 onClick = { pendingDelete = subject }
