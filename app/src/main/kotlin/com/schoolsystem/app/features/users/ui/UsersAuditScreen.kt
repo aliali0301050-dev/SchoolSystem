@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.users.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,9 +61,9 @@ fun UsersAuditScreen(service: SchoolService) {
                     entries = service.auditEntries()
                     newUsername = ""; newFullName = ""; newUserPassword = ""
                     newUserRole = "TEACHER"
-                    NotificationManager.showSuccess("تم إنشاء الحساب بنجاح")
+                    NotificationManager.showSuccess(I18n.t("scr_account_ok"))
                 } catch (exception: Exception) {
-                    NotificationManager.showError(exception.message ?: "تعذر إنشاء الحساب")
+                    NotificationManager.showError(exception.message ?: I18n.t("scr_account_fail"))
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.grades.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -70,15 +71,15 @@ fun GradesScreen(service: SchoolService) {
                 try {
                     val actualScore = score.toDouble()
                     val maximum = maxScore.toDouble()
-                    val student = studentId ?: error("اختر طالباً")
-                    val subject = subjectId ?: error("اختر مادة")
+                    val student = studentId ?: error(I18n.t("scr_pick_student"))
+                    val subject = subjectId ?: error(I18n.t("scr_pick_subject"))
                     service.addGrade(GradeInput(student, subject, assessment, actualScore, maximum))
                     records = repository.all(limit = pageSize, offset = page * pageSize)
                     totalRecords = repository.count()
                     assessment = ""; score = ""
-                    NotificationManager.showSuccess("تم حفظ الدرجة بنجاح")
+                    NotificationManager.showSuccess(I18n.t("scr_grade_ok"))
                 } catch (exception: Exception) {
-                    NotificationManager.showError(exception.message ?: "تعذر حفظ الدرجة")
+                    NotificationManager.showError(exception.message ?: I18n.t("scr_grade_fail"))
                 }
             }
         }

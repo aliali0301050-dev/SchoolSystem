@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.behavior.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -104,14 +105,14 @@ fun DropoutBehaviorScreen(service: SchoolService) {
             }
             ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_behavior_record")) {
                 try {
-                    val studentId = checkNotNull(selectedStudent) { "اختر طالباً أولاً" }
+                    val studentId = checkNotNull(selectedStudent) { I18n.t("scr_pick_student_first") }
                     service.addBehavior(studentId, date, category, details, points.toInt())
                     records = repository.all(limit = pageSize, offset = page * pageSize)
                     totalRecords = repository.count()
                     category = ""; details = ""; points = "0"
-                    NotificationManager.showSuccess("تم حفظ السجل السلوكي بنجاح")
+                    NotificationManager.showSuccess(I18n.t("scr_behavior_ok"))
                 } catch (exception: Exception) {
-                    NotificationManager.showError(exception.message ?: "تعذر حفظ السجل")
+                    NotificationManager.showError(exception.message ?: I18n.t("scr_behavior_fail"))
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.activities.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -69,9 +70,9 @@ fun ActivitiesScreen() {
                         location = ""
                         description = ""
                         version++
-                        NotificationManager.showSuccess("تمت إضافة النشاط بنجاح")
+                        NotificationManager.showSuccess(I18n.t("scr_activity_ok"))
                     }.onFailure {
-                        NotificationManager.showError(it.message ?: "تعذر حفظ النشاط")
+                        NotificationManager.showError(it.message ?: I18n.t("scr_activity_fail"))
                     }
                 }
             }

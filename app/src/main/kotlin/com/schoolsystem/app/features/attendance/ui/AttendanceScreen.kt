@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.attendance.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -97,7 +98,7 @@ fun AttendanceScreen(service: SchoolService) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextEntry(
-                    label = "التاريخ (YYYY-MM-DD)",
+                    label = I18n.t("scr_date_label"),
                     value = date,
                     onValueChange = {
                         date = it
@@ -109,7 +110,7 @@ fun AttendanceScreen(service: SchoolService) {
                 )
 
                 ActionButton(
-                    label = "تسجيل للجميع ($studentCount)",
+                    label = I18n.t("scr_mark_all", studentCount),
                     icon = Icons.Outlined.DoneAll,
                     enabled = !savingAll
                 ) {
@@ -126,11 +127,11 @@ fun AttendanceScreen(service: SchoolService) {
                                 recordsPage = 0
                                 records = attendanceRepository.recent(batchDate, 200, 0)
                             }
-                            NotificationManager.showSuccess("تم تسجيل الحضور الجماعي بنجاح")
+                            NotificationManager.showSuccess(I18n.t("scr_mark_all_ok"))
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (exception: Exception) {
-                            NotificationManager.showError(exception.message ?: "تعذر تسجيل الحضور الجماعي")
+                            NotificationManager.showError(exception.message ?: I18n.t("scr_mark_all_fail"))
                         } finally {
                             savingAll = false
                         }
@@ -161,15 +162,15 @@ fun AttendanceScreen(service: SchoolService) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("الرقم المدرسي", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("اسم الطالب", modifier = Modifier.weight(1.6f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الصف", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الإجراء", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_student_number"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_student_name"), modifier = Modifier.weight(1.6f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_grade"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(I18n.t("scr_action"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
 
             if (students.isEmpty()) {
-                EmptyStateBox("لا يوجد طلاب نشطون", icon = Icons.Outlined.EventAvailable)
+                EmptyStateBox(I18n.t("scr_no_active"), icon = Icons.Outlined.EventAvailable)
             } else {
                 students.forEach { student ->
                     Row(
@@ -181,14 +182,14 @@ fun AttendanceScreen(service: SchoolService) {
                         Text(student.fullName, modifier = Modifier.weight(1.6f), fontWeight = FontWeight.Medium)
                         Text(student.grade, modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         Row(modifier = Modifier.weight(0.8f)) {
-                            ActionButton("تسجيل", icon = Icons.Outlined.Check, enabled = !savingAll) {
+                            ActionButton(I18n.t("scr_record"), icon = Icons.Outlined.Check, enabled = !savingAll) {
                                 try {
                                     service.recordAttendance(AttendanceInput(student.id, date, selectedStatus))
                                     recordCount = attendanceRepository.count(date)
                                     records = attendanceRepository.recent(date, 200, recordsPage * 200)
-                                    NotificationManager.showSuccess("تم تسجيل حضور ${student.fullName}")
+                                    NotificationManager.showSuccess(I18n.t("scr_record_ok", student.fullName))
                                 } catch (exception: Exception) {
-                                    NotificationManager.showError(exception.message ?: "تعذر تسجيل الحضور")
+                                    NotificationManager.showError(exception.message ?: I18n.t("scr_record_fail"))
                                 }
                             }
                         }

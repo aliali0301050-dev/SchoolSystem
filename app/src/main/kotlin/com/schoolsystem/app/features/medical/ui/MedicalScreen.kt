@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.medical.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -103,9 +104,9 @@ fun MedicalScreen() {
                             details = ""
                             treatment = ""
                             version++
-                            NotificationManager.showSuccess("تم حفظ السجل الطبي بنجاح")
+                            NotificationManager.showSuccess(I18n.t("scr_medical_ok"))
                         }.onFailure {
-                            NotificationManager.showError(it.message ?: "تعذر حفظ السجل الطبي")
+                            NotificationManager.showError(it.message ?: I18n.t("scr_medical_fail"))
                         }
                     }
                 }
