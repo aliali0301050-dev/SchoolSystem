@@ -1,10 +1,16 @@
 ﻿package com.schoolsystem.app.core.reports
 
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.client.j2se.MatrixToImageWriter
+import com.google.zxing.qrcode.QRCodeWriter
 import com.lowagie.text.*
 import com.lowagie.text.pdf.*
 import java.awt.Color
+import java.io.ByteArrayOutputStream
+import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.Path
+import java.text.DecimalFormat
 import java.time.LocalDate
 import kotlin.collections.List
 
@@ -754,5 +760,246 @@ object PdfReportService {
         sigTable.setSpacingBefore(35f)
         sigTable.setKeepTogether(true)
         document.add(sigTable)
+    }
+
+    private fun generateQrImage(text: String): Image {
+        return try {
+            val qrWriter = QRCodeWriter()
+            val matrix = qrWriter.encode(text, BarcodeFormat.QR_CODE, 120, 120)
+            val out = ByteArrayOutputStream()
+            MatrixToImageWriter.writeToStream(matrix, "PNG", out)
+            Image.getInstance(out.toByteArray())
+        } catch (e: Exception) {
+            Image.getInstance(ByteArray(0))
+        }
+    }
+
+    fun generateDualReceiptPdf(receipt: SchoolReceipt, target: Path): Path {
+        val document = Document(PageSize.A4, 25f, 25f, 20f, 20f)
+        PdfWriter.getInstance(document, FileOutputStream(target.toFile()))
+        document.open()
+
+        document.add(buildSingleReceiptBlock(receipt, "نسخة ولي الأمر"))
+
+        val separator = Paragraph("-------------------------------------------------- قص من هنا --------------------------------------------------", font(8f)).apply {
+            alignment = Element.ALIGN_CENTER
+            spacingBefore = 10f
+            spacingAfter = 10f
+        }
+        document.add(separator)
+
+        document.add(buildSingleReceiptBlock(receipt, "نسخة الإدارة / المحاسبة"))
+        document.close()
+        return target
+    }
+
+    private fun buildSingleReceiptBlock(r: SchoolReceipt, copyLabel: String): PdfPTable {
+        val outerTable = PdfPTable(1).apply {
+            widthPercentage = 100f
+            runDirection = PdfWriter.RUN_DIRECTION_RTL
+        }
+
+        val containerCell = PdfPCell().apply {
+            borderColor = Color(26, 54, 93)
+            borderWidth = 1.5f
+            setPadding(10f)
+        }
+
+        val font = font(10f, false)
+        val boldFont = font(10f, true)
+        val titleFont = font(14f, true)
+        val smallFont = font(8f, false)
+        val redBoldFont = Font(boldFile ?: regular, 11f, Font.BOLD, Color(197, 48, 48))
+
+        val numFormat = DecimalFormat("#,###")
+
+        val headerTable = PdfPTable(3).apply {
+            widthPercentage = 100f
+            setWidths(floatArrayOf(50f, 35f, 15f))
+            runDirection = PdfWriter.RUN_DIRECTION_RTL
+        }
+
+        val schoolInfoCell = PdfPCell().apply {
+            border = Rectangle.NO_BORDER
+            addElement(Paragraph(r.schoolName, titleFont))
+            addElement(Paragraph(r.licenseInfo, smallFont))
+            addElement(Paragraph(r.addressAndPhone, smallFont))
+        }
+
+        val receiptMetaCell = PdfPCell().apply {
+            border = Rectangle.NO_BORDER
+            addElement(Paragraph("وصل قبض قسط مدرسي", boldFont))
+            addElement(Paragraph("رقم الوصل: #${r.receiptNumber}", redBoldFont))
+            addElement(Paragraph("التاريخ: ${r.date}", font))
+            addElement(Paragraph("($copyLabel)", smallFont))
+        }
+
+        val qrCell = PdfPCell(generateQrImage("ID:${r.receiptNumber}|STD:${r.studentCode}|AMT:${r.amountPaid}"), true).apply {
+            border = Rectangle.NO_BORDER
+            fixedHeight = 50f
+            horizontalAlignment = Element.ALIGN_LEFT
+        }
+
+        headerTable.addCell(schoolInfoCell)
+        headerTable.addCell(receiptMetaCell)
+        headerTable.addCell(qrCell)
+        containerCell.addElement(headerTable)
+
+        val detailsTable = PdfPTable(2).apply {
+            widthPercentage = 100f
+            setWidths(floatArrayOf(22f, 78f))
+            setSpacingBefore(8f)
+            runDirection = PdfWriter.RUN_DIRECTION_RTL
+        }
+
+        fun addDetailRow(label: String, value: String, valueFont: Font = font) {
+            detailsTable.addCell(PdfPCell(Phrase(label, boldFont)).apply {
+                border = Rectangle.BOTTOM
+                borderColor = Color.LIGHT_GRAY
+                setPadding(4f)
+            })
+            detailsTable.addCell(PdfPCell(Phrase(value, valueFont)).apply {
+                border = Rectangle.BOTTOM
+                borderColor = Color.LIGHT_GRAY
+                setPadding(4f)
+            })
+        }
+
+        val studentDisplay = if (r.studentName.isBlank()) "............................................................" else "${r.studentName}   (الكود: ${r.studentCode})"
+        addDetailRow("اسم الطالب:", studentDisplay)
+
+        val gradeDisplay = if (r.gradeAndSection.isBlank()) "............................................................" else "${r.gradeAndSection}   |   العام الدراسي: ${r.academicYear}"
+        addDetailRow("الصف والشعبة:", gradeDisplay)
+
+        addDetailRow("استلمنا من السيد:", r.guardianName.ifBlank { "............................................................" })
+
+        val amountDisplay = if (r.amountPaid > 0L) {
+            "${numFormat.format(r.amountPaid)} دينار عراقي  (${IraqiDinarTafqeet.convert(r.amountPaid)})"
+        } else {
+            ".................................................................................................."
+        }
+        addDetailRow("مبلغاً وقدره:", amountDisplay)
+
+        val paymentInfo = if (r.paymentCategory.isNotBlank() || r.paymentMethod.isNotBlank()) {
+            "${r.paymentCategory}   —   طريقة الدفع: ${r.paymentMethod}"
+        } else {
+            ".................................................................................................."
+        }
+        addDetailRow("وذلك عن:", paymentInfo)
+
+        containerCell.addElement(detailsTable)
+
+        val summaryTable = PdfPTable(4).apply {
+            widthPercentage = 100f
+            setSpacingBefore(8f)
+            runDirection = PdfWriter.RUN_DIRECTION_RTL
+        }
+
+        val headers = listOf("القسط الكلي الصافي", "المدفوع سابقاً", "المدفوع حالياً", "المتبقي بذمة الطالب")
+        headers.forEach { title ->
+            summaryTable.addCell(PdfPCell(Phrase(title, boldFont)).apply {
+                backgroundColor = Color(237, 242, 247)
+                horizontalAlignment = Element.ALIGN_CENTER
+                setPadding(4f)
+            })
+        }
+
+        val values = listOf(
+            "${numFormat.format(r.totalAnnualFee)} د.ع",
+            "${numFormat.format(r.previousPaid)} د.ع",
+            "${numFormat.format(r.amountPaid)} د.ع",
+            "${numFormat.format(r.remainingBalance)} د.ع"
+        )
+        values.forEachIndexed { index, value ->
+            summaryTable.addCell(PdfPCell(Phrase(value, if (index == 3) redBoldFont else boldFont)).apply {
+                horizontalAlignment = Element.ALIGN_CENTER
+                setPadding(4f)
+            })
+        }
+        containerCell.addElement(summaryTable)
+
+        val footerTable = PdfPTable(3).apply {
+            widthPercentage = 100f
+            setSpacingBefore(10f)
+            runDirection = PdfWriter.RUN_DIRECTION_RTL
+        }
+
+        footerTable.addCell(PdfPCell(Phrase("توقيع المحاسب (${r.cashierName}): ................", smallFont)).apply { border = Rectangle.NO_BORDER })
+        footerTable.addCell(PdfPCell(Phrase("توقيع ولي الأمر: ................", smallFont)).apply { border = Rectangle.NO_BORDER })
+        footerTable.addCell(PdfPCell(Phrase("ختم إدارة المدرسة:", boldFont)).apply { border = Rectangle.NO_BORDER })
+
+        containerCell.addElement(footerTable)
+        outerTable.addCell(containerCell)
+        return outerTable
+    }
+}
+
+data class SchoolReceipt(
+    val schoolName: String,
+    val licenseInfo: String,
+    val addressAndPhone: String,
+    val academicYear: String,
+    val receiptNumber: String,
+    val date: String,
+    val studentName: String,
+    val studentCode: String,
+    val gradeAndSection: String,
+    val guardianName: String,
+    val amountPaid: Long,
+    val paymentCategory: String,
+    val paymentMethod: String,
+    val totalAnnualFee: Long,
+    val previousPaid: Long,
+    val cashierName: String
+) {
+    val remainingBalance: Long
+        get() = totalAnnualFee - (previousPaid + amountPaid)
+}
+
+object IraqiDinarTafqeet {
+    private val ones = arrayOf("", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة")
+    private val teens = arrayOf("عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر")
+    private val tens = arrayOf("", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون")
+    private val hundreds = arrayOf("", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة")
+
+    fun convert(amount: Long): String {
+        if (amount == 0L) return "صفر دينار عراقي"
+        return "فقط ${convertNumber(amount)} دينار عراقي لا غير"
+    }
+
+    private fun convertNumber(n: Long): String {
+        if (n < 10) return ones[n.toInt()]
+        if (n < 20) return teens[(n - 10).toInt()]
+        if (n < 100) {
+            val rem = (n % 10).toInt()
+            return if (rem == 0) tens[(n / 10).toInt()] else "${ones[rem]} و${tens[(n / 10).toInt()]}"
+        }
+        if (n < 1000) {
+            val rem = n % 100
+            return if (rem == 0L) hundreds[(n / 100).toInt()] else "${hundreds[(n / 100).toInt()]} و${convertNumber(rem)}"
+        }
+        if (n < 1_000_000) {
+            val thousands = n / 1000
+            val rem = n % 1000
+            val thousandWord = when (thousands) {
+                1L -> "ألف"
+                2L -> "ألفان"
+                in 3..10 -> "${convertNumber(thousands)} آلاف"
+                else -> "${convertNumber(thousands)} ألف"
+            }
+            return if (rem == 0L) thousandWord else "$thousandWord و${convertNumber(rem)}"
+        }
+        if (n < 1_000_000_000) {
+            val millions = n / 1_000_000
+            val rem = n % 1_000_000
+            val millionWord = when (millions) {
+                1L -> "مليون"
+                2L -> "مليونان"
+                in 3..10 -> "${convertNumber(millions)} ملايين"
+                else -> "${convertNumber(millions)} مليون"
+            }
+            return if (rem == 0L) millionWord else "$millionWord و${convertNumber(rem)}"
+        }
+        return n.toString()
     }
 }

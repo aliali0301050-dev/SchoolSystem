@@ -455,10 +455,10 @@ private fun ReceiptPrintDialog(
                     val amt = customAmountText.toDoubleOrNull() ?: 0.0
                     onPrint(
                         ReceiptData(
-                            receiptNumber = customReceiptNo.trim().ifBlank { "REC-000000" },
-                            studentName = customStudentName.trim().ifBlank { "طالب غير محدد" },
+                            receiptNumber = customReceiptNo.trim(),
+                            studentName = customStudentName.trim(),
                             amount = amt,
-                            date = LocalDate.now().toString(),
+                            date = if (customReceiptNo.isNotBlank()) LocalDate.now().toString() else "",
                             note = customNote.trim(),
                             recordedBy = customBy.trim()
                         )
