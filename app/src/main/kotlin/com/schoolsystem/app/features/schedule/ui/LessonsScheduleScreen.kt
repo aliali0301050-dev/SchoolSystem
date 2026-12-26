@@ -1,4 +1,4 @@
-﻿package com.schoolsystem.app.features.schedule.ui
+package com.schoolsystem.app.features.schedule.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -154,12 +154,12 @@ fun LessonsScheduleScreen(
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 val target = AppConfig.exportDirectory.resolve("$prefix-$stamp.pdf")
                 withContext(Dispatchers.IO) { write(target) }
-                NotificationManager.showSuccess("تم التصدير: $target")
+                NotificationManager.showSuccess(I18n.t("sch_exported_to", target))
                 ExportActionManager.notifyExported(path = target, title = com.schoolsystem.app.core.i18n.I18n.t("schedule_exported_success_title"))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر التصدير")
+                NotificationManager.showError(exception.message ?: I18n.t("sch_export_fail"))
             } finally {
                 busy = false
             }
@@ -271,28 +271,28 @@ private fun TimetableTab(
         trailingContent = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (service.canEditTimetable) {
-                    ActionButton("حفظ الجدول", icon = Icons.Outlined.Save, enabled = dirty) {
+                    ActionButton(I18n.t("sch_save_table"), icon = Icons.Outlined.Save, enabled = dirty) {
                         val rows = slots.values.filter { it.subjectId != null || it.teacherName.isNotBlank() }
-                        val saved = attempt("تعذر حفظ الجدول") {
+                        val saved = attempt(I18n.t("sch_save_table_fail")) {
                             service.saveTimetable(stage, grade, className, rows)
                         }
                         if (saved) {
                             markDirty(false)
                             version++
-                            NotificationManager.showSuccess("تم حفظ جدول $grade - شعبة $className بنجاح")
+                            NotificationManager.showSuccess(I18n.t("sch_table_saved", grade.toString(), className.toString()))
                         }
                     }
                     if (dirty) {
-                        TextButton(onClick = { markDirty(false); version++ }) { Text("تراجع") }
+                        TextButton(onClick = { markDirty(false); version++ }) { Text(I18n.t("sch_undo")) }
                     }
                     if (slots.isNotEmpty()) {
                         TextButton(onClick = { confirmClearWeek = true }) {
-                            Text("مسح الكل", color = colors.error)
+                            Text(I18n.t("sch_clear_all"), color = colors.error)
                         }
                     }
                 }
                 ActionButton(
-                    label = "تصدير جدول الصف",
+                    label = I18n.t("sch_export_class"),
                     isSecondary = true,
                     icon = Icons.Outlined.PictureAsPdf,
                     enabled = !busy && !dirty && slots.isNotEmpty()
@@ -311,9 +311,9 @@ private fun TimetableTab(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Chips(grades, grade, !dirty) { grade = it }
-            Chips(classes.map { "شعبة $it" }, "شعبة $className", !dirty) { className = it.removePrefix("شعبة ") }
+            Chips(classes.map { I18n.t("sch_section", it.toString()) }, I18n.t("sch_section", className.toString()), !dirty) { className = it.removePrefix(I18n.t("sch_section", "")) }
             HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.6f))
-            if (loaded.isFailure) Text("تعذر تحميل الجدول", color = colors.error)
+            if (loaded.isFailure) Text(I18n.t("sch_load_table_fail"), color = colors.error)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -326,7 +326,7 @@ private fun TimetableTab(
                     modifier = Modifier.width(86.dp).height(44.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text("الحصة", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                        Text(I18n.t("sch_period"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                     }
                 }
                 weekDays.forEach { d ->
@@ -419,7 +419,7 @@ private fun TimetableTab(
                                     }
                                 } else {
                                     Text(
-                                        text = if (editable) "+ إضافة" else "—",
+                                        text = if (editable) I18n.t("sch_add_cell") else "—",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
@@ -437,7 +437,7 @@ private fun TimetableTab(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(
-                                text = "فرصة واستراحة مدرسية",
+                                text = I18n.t("sch_break"),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onSecondaryContainer
@@ -470,7 +470,7 @@ private fun TimetableTab(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (subjectCounts.isNotEmpty()) {
-                    Text("المواد:", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_subjects"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                     Row(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -483,7 +483,7 @@ private fun TimetableTab(
                                 border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
                             ) {
                                 Text(
-                                    text = "$name: $count حصة",
+                                    text = I18n.t("sch_count", name.toString(), count.toString()),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = accent,
@@ -494,7 +494,7 @@ private fun TimetableTab(
                     }
                 }
                 if (teacherCounts.isNotEmpty()) {
-                    Text("المدرسون:", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_teachers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                     Row(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -505,7 +505,7 @@ private fun TimetableTab(
                                 color = colors.surfaceContainerHigh
                             ) {
                                 Text(
-                                    text = "$name: $count حصة",
+                                    text = I18n.t("sch_count", name.toString(), count.toString()),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.onSurface,
@@ -522,8 +522,8 @@ private fun TimetableTab(
     if (confirmClearWeek) {
         AlertDialog(
             onDismissRequest = { confirmClearWeek = false },
-            title = { Text("مسح جدول الأسبوع بالكامل", fontWeight = FontWeight.Bold) },
-            text = { Text("هل تريد مسح جميع الحصص في جدول $grade — شعبة $className؟ يمكنك التراجع قبل الضغط على «حفظ الجدول».") },
+            title = { Text(I18n.t("sch_clear_week_title"), fontWeight = FontWeight.Bold) },
+            text = { Text(I18n.t("sch_clear_week_body", grade.toString(), className.toString())) },
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = colors.error),
@@ -532,10 +532,10 @@ private fun TimetableTab(
                         markDirty(true)
                         confirmClearWeek = false
                     }
-                ) { Text("مسح الكل") }
+                ) { Text(I18n.t("sch_clear_all")) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClearWeek = false }) { Text("إلغاء") }
+                TextButton(onClick = { confirmClearWeek = false }) { Text(I18n.t("sch_cancel")) }
             }
         )
     }
@@ -551,14 +551,14 @@ private fun TimetableTab(
 
         AlertDialog(
             onDismissRequest = { editingCell = null },
-            title = { Text("$cellDay — الحصة $cellPeriod", fontWeight = FontWeight.Bold) },
+            title = { Text(I18n.t("sch_cell_title", cellDay.toString(), cellPeriod.toString()), fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SubjectPicker(subjects, pickedSubjectId) {
                         pickedSubjectId = it.id
                         pickedSubjectName = it.name
                     }
-                    TextEntry("اسم المدرس", teacherInput, { teacherInput = it }, Modifier.fillMaxWidth(), placeholder = "مثال: أ. محمد علي")
+                    TextEntry(I18n.t("sch_teacher_name"), teacherInput, { teacherInput = it }, Modifier.fillMaxWidth(), placeholder = I18n.t("sch_teacher_example"))
                     if (teacherSuggestions.isNotEmpty()) {
                         Row(
                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -574,7 +574,7 @@ private fun TimetableTab(
                     }
                     if (cellConflict != null) {
                         Text(
-                            text = "تنبيه تعارض: هذا المدرس لديه حصة أخرى في نفس الوقت ($cellConflict)",
+                            text = I18n.t("sch_conflict", cellConflict.toString()),
                             color = colors.error,
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold
@@ -597,7 +597,7 @@ private fun TimetableTab(
                     }
                     markDirty(true)
                     editingCell = null
-                }) { Text("تطبيق") }
+                }) { Text(I18n.t("sch_apply")) }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -606,9 +606,9 @@ private fun TimetableTab(
                             slots.remove(cellDay to cellPeriod)
                             markDirty(true)
                             editingCell = null
-                        }) { Text("مسح الخانة", color = colors.error) }
+                        }) { Text(I18n.t("sch_clear_cell"), color = colors.error) }
                     }
-                    TextButton(onClick = { editingCell = null }) { Text("إلغاء") }
+                    TextButton(onClick = { editingCell = null }) { Text(I18n.t("sch_cancel")) }
                 }
             }
         )
@@ -643,26 +643,26 @@ private fun ExamsTab(
                 Chips(grades, grade) { grade = it }
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                     SubjectPicker(subjects, subjectId) { subjectId = it.id }
-                    TextEntry("التاريخ (YYYY-MM-DD)", date, { date = it }, Modifier.weight(1f))
-                    TextEntry("الوقت", time, { time = it }, Modifier.weight(1f))
-                    TextEntry("القاعة", hall, { hall = it }, Modifier.weight(1f))
+                    TextEntry(I18n.t("sch_date"), date, { date = it }, Modifier.weight(1f))
+                    TextEntry(I18n.t("sch_time"), time, { time = it }, Modifier.weight(1f))
+                    TextEntry(I18n.t("sch_hall"), hall, { hall = it }, Modifier.weight(1f))
                 }
                 if (date.isNotBlank() && parsed == null) {
-                    Text("اكتب التاريخ بصيغة سنة-شهر-يوم (مثال: 2027-01-10)", color = colors.error)
+                    Text(I18n.t("sch_date_format"), color = colors.error)
                 }
-                if (clash) Text("هذا الصف لديه امتحان مسجل بنفس الموعد", color = colors.error)
+                if (clash) Text(I18n.t("sch_exam_clash"), color = colors.error)
                 ActionButton(
-                    label = "إضافة إلى الجدول",
+                    label = I18n.t("sch_add_to_table"),
                     icon = Icons.Outlined.Add,
                     enabled = parsed != null && !clash && subjectId != null && time.isNotBlank() && hall.isNotBlank()
                 ) {
                     val d = parsed ?: return@ActionButton
-                    val saved = attempt("تعذر إضافة الامتحان") {
+                    val saved = attempt(I18n.t("sch_exam_add_fail")) {
                         service.addExam(ExamRow(d.toString(), dayName(d), subjectId, grade, time.trim(), hall.trim(), stage))
                     }
                     if (saved) {
                         version++
-                        NotificationManager.showSuccess("تمت إضافة الامتحان بنجاح")
+                        NotificationManager.showSuccess(I18n.t("sch_exam_added"))
                     }
                 }
             }
@@ -676,9 +676,9 @@ private fun ExamsTab(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (loaded.isFailure) {
-                Text("تعذر تحميل الامتحانات", color = colors.error)
+                Text(I18n.t("sch_exams_load_fail"), color = colors.error)
             } else if (exams.isEmpty()) {
-                EmptyStateBox("لا توجد امتحانات مضافة بعد", icon = Icons.Outlined.EventNote)
+                EmptyStateBox(I18n.t("sch_no_exams"), icon = Icons.Outlined.EventNote)
             } else {
                 Row(
                     modifier = Modifier
@@ -687,13 +687,13 @@ private fun ExamsTab(
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text("التاريخ / اليوم", modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("المادة", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("الصف", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("الوقت", modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("القاعة", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_date_day"), modifier = Modifier.weight(1.1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_subject"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_grade"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_time"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_hall"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                     if (service.canEditExams) {
-                        Text("حذف", modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                        Text(I18n.t("sch_delete"), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                     }
                 }
                 exams.forEach { exam ->
@@ -711,13 +711,13 @@ private fun ExamsTab(
                             IconButton(
                                 modifier = Modifier.width(48.dp),
                                 onClick = {
-                                    if (attempt("تعذر الحذف") { service.deleteExam(exam) }) {
+                                    if (attempt(I18n.t("sch_delete_fail")) { service.deleteExam(exam) }) {
                                         version++
-                                        NotificationManager.showSuccess("تم حذف الامتحان")
+                                        NotificationManager.showSuccess(I18n.t("sch_exam_deleted"))
                                     }
                                 }
                             ) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "حذف", tint = colors.error)
+                                Icon(Icons.Outlined.DeleteOutline, contentDescription = I18n.t("sch_delete"), tint = colors.error)
                             }
                         }
                     }
@@ -725,9 +725,9 @@ private fun ExamsTab(
                 }
             }
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                TextEntry("عنوان الجدول المطبوع", title, { title = it }, Modifier.weight(1f))
+                TextEntry(I18n.t("sch_print_title"), title, { title = it }, Modifier.weight(1f))
                 ActionButton(
-                    label = "تصدير PDF",
+                    label = I18n.t("sch_export_pdf"),
                     icon = Icons.Outlined.PictureAsPdf,
                     enabled = !busy && exams.isNotEmpty()
                 ) {
@@ -762,9 +762,9 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextEntry("إضافة مادة جديدة للمرحلة", newSubjectName, { newSubjectName = it }, Modifier.weight(1f))
-                ActionButton("إضافة مادة", icon = Icons.Outlined.Add, enabled = newSubjectName.isNotBlank()) {
-                    if (attempt("تعذر إضافة المادة") {
+                TextEntry(I18n.t("sch_new_subject"), newSubjectName, { newSubjectName = it }, Modifier.weight(1f))
+                ActionButton(I18n.t("sch_add_subject"), icon = Icons.Outlined.Add, enabled = newSubjectName.isNotBlank()) {
+                    if (attempt(I18n.t("sch_add_subject_fail")) {
                             repo.add(
                                 name = newSubjectName.trim(),
                                 grade = schoolProfile?.stage?.label ?: "الثانوية",
@@ -775,16 +775,16 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                         newSubjectName = ""
                         version++
                         onChanged()
-                        NotificationManager.showSuccess("تمت إضافة المادة بنجاح")
+                        NotificationManager.showSuccess(I18n.t("sch_subject_added"))
                     }
                 }
             }
 
-            TextEntry("ابحث باسم المادة أو المرحلة", query, { query = it }, Modifier.fillMaxWidth())
+            TextEntry(I18n.t("sch_search_subject"), query, { query = it }, Modifier.fillMaxWidth())
 
             val all = result.getOrNull()
             if (all == null) {
-                Text("تعذر تحميل المواد", color = colors.error)
+                Text(I18n.t("sch_subjects_load_fail"), color = colors.error)
             } else {
                 val shown = all.filter {
                     it.name.contains(query.trim(), true) || it.grade.contains(query.trim(), true)
@@ -797,12 +797,12 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text("#", modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("اسم المادة", modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("المرحلة", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                    Text("حذف", modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_subject_name"), modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_stage"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Text(I18n.t("sch_delete"), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
                 }
                 if (shown.isEmpty()) {
-                    EmptyStateBox("لا توجد مواد مطابقة للبحث", icon = Icons.Outlined.MenuBook)
+                    EmptyStateBox(I18n.t("sch_no_subjects"), icon = Icons.Outlined.MenuBook)
                 } else {
                     shown.forEach { subject ->
                         Row(
@@ -812,12 +812,12 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
                         ) {
                             Text(subject.id.toString(), modifier = Modifier.width(48.dp), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             Text(subject.name, modifier = Modifier.weight(1.4f), fontWeight = FontWeight.Medium)
-                            Text(subject.grade.ifBlank { "جميع الصفوف" }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                            Text(subject.grade.ifBlank { I18n.t("sch_all_grades") }, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                             IconButton(
                                 modifier = Modifier.width(48.dp),
                                 onClick = { pendingDelete = subject }
                             ) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "حذف المادة", tint = colors.error)
+                                Icon(Icons.Outlined.DeleteOutline, contentDescription = I18n.t("sch_delete_subject"), tint = colors.error)
                             }
                         }
                         HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.4f))
@@ -830,23 +830,23 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
     pendingDelete?.let { subject ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("تأكيد حذف المادة", fontWeight = FontWeight.Bold) },
-            text = { Text("هل تريد حذف مادة '${subject.name}'؟ قد يؤثر ذلك على الجداول المرتبطة بها.") },
+            title = { Text(I18n.t("sch_delete_subject_title"), fontWeight = FontWeight.Bold) },
+            text = { Text(I18n.t("sch_delete_subject_body", subject.name)) },
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = colors.error),
                     onClick = {
-                        if (attempt("تعذر حذف المادة") { repo.delete(subject.id) }) {
+                        if (attempt(I18n.t("sch_delete_subject_fail")) { repo.delete(subject.id) }) {
                             version++
                             onChanged()
-                            NotificationManager.showSuccess("تم حذف المادة")
+                            NotificationManager.showSuccess(I18n.t("sch_subject_deleted"))
                         }
                         pendingDelete = null
                     }
-                ) { Text("حذف") }
+                ) { Text(I18n.t("sch_delete")) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { pendingDelete = null }) { Text(I18n.t("sch_cancel")) }
             }
         )
     }
