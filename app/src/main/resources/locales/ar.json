@@ -165,6 +165,7 @@
   "status_late": "متأخر",
   "status_excused": "بعذر",
   "attendance_subtitle": "تسجيل ومتابعة انضباط وحضور الطلاب اليومي",
+  "staff_full_name": "اسم الموظف / المعلم الثلاثي",
   "record_daily_attendance": "تسجيل الحضور اليومي",
   "record_daily_attendance_sub": "اختر التاريخ والحالة ثم سجّل الحضور فردياً أو جماعياً",
   "grades_management": "إدارة الدرجات والتقييمات",
