@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.reports.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.background
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -93,7 +94,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
             try {
                 val pathStr = withContext(Dispatchers.IO) { action() }
                 loadFiles()
-                NotificationManager.showSuccess("$actionName بنجاح: $pathStr")
+                NotificationManager.showSuccess(I18n.t("rep2_done", actionName, pathStr))
                 if (showExportDialog) {
                     com.schoolsystem.app.designsystem.components.ExportActionManager.notifyExported(
                         path = java.nio.file.Paths.get(pathStr),
@@ -103,7 +104,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر تنفيذ العملية")
+                NotificationManager.showError(exception.message ?: I18n.t("rep2_action_fail"))
             } finally {
                 busy = false
             }
@@ -117,7 +118,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                 Desktop.getDesktop().open(path.toFile())
             }
         }.onFailure {
-            NotificationManager.showError("تعذر فتح المجلد: ${it.message}")
+            NotificationManager.showError(I18n.t("rep2_folder_fail", it.message.toString()))
         }
     }
 
@@ -128,7 +129,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                 Desktop.getDesktop().open(path.toFile())
             }
         }.onFailure {
-            NotificationManager.showError("تعذر فتح الملف: ${it.message}")
+            NotificationManager.showError(I18n.t("rep2_file_fail", it.message.toString()))
         }
     }
 
@@ -173,13 +174,13 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_excel"), enabled = !busy, icon = Icons.Outlined.TableView) {
-                    runAction("تم تصدير ملف Excel") { exportStudentsExcel(service.studentsForExport(), service) }
+                    runAction(I18n.t("rep2_excel")) { exportStudentsExcel(service.studentsForExport(), service) }
                 }
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_csv"), enabled = !busy, isSecondary = true, icon = Icons.Outlined.Description) {
-                    runAction("تم تصدير ملف CSV") { exportStudentsCsv(service.studentsForExport(), service) }
+                    runAction(I18n.t("rep2_csv")) { exportStudentsCsv(service.studentsForExport(), service) }
                 }
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("export_pdf"), enabled = !busy, isSecondary = true, icon = Icons.Outlined.PictureAsPdf) {
-                    runAction("تم إنشاء تقرير PDF") { exportStudentPdf(service.studentsForExport(), service, schoolName) }
+                    runAction(I18n.t("rep2_pdf")) { exportStudentPdf(service.studentsForExport(), service, schoolName) }
                 }
             }
 
@@ -246,7 +247,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
                         enabled = !busy && service.canCreateBackup(),
                         icon = Icons.Outlined.Backup
                     ) {
-                        runAction("تم إنشاء النسخة الاحتياطية", showExportDialog = false) { service.createBackup().toString() }
+                        runAction(I18n.t("rep2_backup"), showExportDialog = false) { service.createBackup().toString() }
                     }
                 }
             }

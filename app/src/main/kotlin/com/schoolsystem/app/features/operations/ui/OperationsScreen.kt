@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.operations.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -75,7 +76,7 @@ private fun StaffTab(service: OperationsService, staff: List<StaffMember>, refre
     var attendanceStatus by remember { mutableStateOf("PRESENT") }
     var attendanceNote by remember { mutableStateOf("") }
 
-    SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_staff_member"), subtitle = "معلمون ومشرفون وموظفون إداريون") {
+    SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_staff_member"), subtitle = I18n.t("ops2_staff_sub")) {
         FormRow {
             TextEntry(com.schoolsystem.app.core.i18n.I18n.t("staff_number"), number, { number = it }, Modifier.weight(1f))
             TextEntry(com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), name, { name = it }, Modifier.weight(2f))
@@ -90,19 +91,19 @@ private fun StaffTab(service: OperationsService, staff: List<StaffMember>, refre
         }
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_employee")) {
             try {
-                require(number.isNotBlank() && name.isNotBlank()) { "الرقم والاسم مطلوبان" }
+                require(number.isNotBlank() && name.isNotBlank()) { I18n.t("ops2_number_name") }
                 service.saveStaff(StaffMember(0, number, name, title, department, phone, email, true))
                 number = ""; name = ""; title = ""; department = ""; phone = ""; email = ""
                 refresh()
-                NotificationManager.showSuccess("تم حفظ عضو الكادر")
+                NotificationManager.showSuccess(I18n.t("ops2_staff_saved"))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر الحفظ")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_save_fail"))
             }
         }
     }
 
     SectionCard(com.schoolsystem.app.core.i18n.I18n.t("staff_attendance_payroll"), subtitle = attendanceDate) {
-        TextEntry("التاريخ YYYY-MM-DD", attendanceDate, { attendanceDate = it }, Modifier.fillMaxWidth())
+        TextEntry(I18n.t("ops2_date"), attendanceDate, { attendanceDate = it }, Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         val statuses = listOf("PRESENT","ABSENT","LATE","LEAVE","EXCUSED")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -117,9 +118,9 @@ private fun StaffTab(service: OperationsService, staff: List<StaffMember>, refre
                 ActionButton(member.staffNumber) {
                     try {
                         service.recordStaffAttendance(member.id, attendanceDate, attendanceStatus, attendanceNote)
-                        NotificationManager.showSuccess("تم تسجيل دوام ${member.fullName}")
+                        NotificationManager.showSuccess(I18n.t("ops2_attended", member.fullName))
                     } catch (exception: Exception) {
-                        NotificationManager.showError(exception.message ?: "تعذر التسجيل")
+                        NotificationManager.showError(exception.message ?: I18n.t("ops2_record_fail"))
                     }
                 }
             }
@@ -129,7 +130,7 @@ private fun StaffTab(service: OperationsService, staff: List<StaffMember>, refre
     SectionCard("${com.schoolsystem.app.core.i18n.I18n.t("staff_list")} (${staff.size})") {
         DataTableHeader(listOf(com.schoolsystem.app.core.i18n.I18n.t("student_number"), com.schoolsystem.app.core.i18n.I18n.t("student_full_name"), com.schoolsystem.app.core.i18n.I18n.t("role_title"), com.schoolsystem.app.core.i18n.I18n.t("department_specialty"), com.schoolsystem.app.core.i18n.I18n.t("status")))
         staff.forEachIndexed { index, member ->
-            DataLine(listOf(member.staffNumber, member.fullName, member.roleTitle, member.department, if (member.active) com.schoolsystem.app.core.i18n.I18n.t("active") else "غير نشط"), isEven = index % 2 == 1)
+            DataLine(listOf(member.staffNumber, member.fullName, member.roleTitle, member.department, if (member.active) com.schoolsystem.app.core.i18n.I18n.t("active") else I18n.t("ops2_inactive")), isEven = index % 2 == 1)
         }
     }
 }
@@ -149,11 +150,11 @@ private fun FinanceTab(service: OperationsService, students: List<Student>) {
         TextEntry(com.schoolsystem.app.core.i18n.I18n.t("fee_total_due"), due, { due = it }, Modifier.fillMaxWidth())
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_tuition")) {
             try {
-                val id = studentId ?: throw IllegalArgumentException("اختر طالباً")
+                val id = studentId ?: throw IllegalArgumentException(I18n.t("ops2_pick_student"))
                 service.setFeeAccount(id, due.toDouble())
-                NotificationManager.showSuccess("تم حفظ الرصيد")
+                NotificationManager.showSuccess(I18n.t("ops2_balance_saved"))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر الحفظ")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_save_fail"))
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -162,12 +163,12 @@ private fun FinanceTab(service: OperationsService, students: List<Student>) {
         TextEntry(com.schoolsystem.app.core.i18n.I18n.t("note_col"), note, { note = it }, Modifier.fillMaxWidth())
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("issue_receipt")) {
             try {
-                val id = studentId ?: throw IllegalArgumentException("اختر طالباً")
+                val id = studentId ?: throw IllegalArgumentException(I18n.t("ops2_pick_student"))
                 val receipt = service.recordFeePayment(id, amount.toDouble(), paymentDate, note)
                 amount = ""; note = ""
-                NotificationManager.showSuccess("تم إصدار الإيصال: $receipt")
+                NotificationManager.showSuccess(I18n.t("ops2_receipt_ok", receipt))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر إنشاء الإيصال")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_receipt_fail"))
             }
         }
     }
@@ -206,13 +207,13 @@ private fun ActivitiesTab(service: OperationsService) {
         TextEntry(com.schoolsystem.app.core.i18n.I18n.t("description"), description, { description = it }, Modifier.fillMaxWidth())
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_activity")) {
             try {
-                require(title.isNotBlank()) { "عنوان الفعالية مطلوب" }
+                require(title.isNotBlank()) { I18n.t("ops2_event_title") }
                 service.addActivity(title, category, date, location, description)
                 title = ""; category = ""; location = ""; description = ""
                 version++
-                NotificationManager.showSuccess("تم حفظ النشاط")
+                NotificationManager.showSuccess(I18n.t("ops2_activity_saved"))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر الحفظ")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_save_fail"))
             }
         }
     }
@@ -249,12 +250,12 @@ private fun ClinicTab(service: OperationsService, students: List<Student>) {
         TextEntry(com.schoolsystem.app.core.i18n.I18n.t("treatment_action"), treatment, { treatment = it }, Modifier.fillMaxWidth())
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_health_record")) {
             try {
-                val id = studentId ?: throw IllegalArgumentException("اختر طالباً")
+                val id = studentId ?: throw IllegalArgumentException(I18n.t("ops2_pick_student"))
                 service.addMedicalRecord(id, date, type, details, treatment)
                 details = ""; treatment = ""; version++
-                NotificationManager.showSuccess("تم حفظ السجل الصحي")
+                NotificationManager.showSuccess(I18n.t("ops2_health_saved"))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر الحفظ")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_save_fail"))
             }
         }
     }
@@ -280,9 +281,9 @@ private fun LanguageTab(service: OperationsService) {
         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_language")) {
             try {
                 service.setLanguage(language)
-                NotificationManager.showSuccess("تم حفظ لغة النظام")
+                NotificationManager.showSuccess(I18n.t("ops2_lang_saved"))
             } catch (exception: Exception) {
-                NotificationManager.showError(exception.message ?: "تعذر الحفظ")
+                NotificationManager.showError(exception.message ?: I18n.t("ops2_save_fail"))
             }
         }
     }

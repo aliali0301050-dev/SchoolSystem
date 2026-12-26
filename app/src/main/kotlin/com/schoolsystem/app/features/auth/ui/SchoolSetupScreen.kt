@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.auth.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -143,7 +144,7 @@ fun SchoolSetupScreen(
                             if (error != null) error = null
                         },
                         label = { Text(com.schoolsystem.app.core.i18n.I18n.t("school_name")) },
-                        placeholder = { Text("مثال: مدرسة الأمل النموذجية") },
+                        placeholder = { Text(I18n.t("set2_school_example")) },
                         leadingIcon = { Icon(Icons.Outlined.School, contentDescription = null) },
                         singleLine = true,
                         isError = error != null,
@@ -299,7 +300,7 @@ fun SchoolSetupScreen(
                                 val cleanCountry = country.trim().replace("\n", "").replace("\r", "").take(60).ifBlank { "العراق" }
                                 val cleanCurrency = SchoolProfileStore.validateCurrencyCode(currencyCode)
                                 if (trimmed.isBlank()) {
-                                    error = "يرجى إدخال اسم المدرسة للمتابعة"
+                                    error = I18n.t("set2_name_required")
                                 } else {
                                     onSaved(SchoolProfile(trimmed, selectedStage, cleanCountry, cleanCurrency))
                                 }

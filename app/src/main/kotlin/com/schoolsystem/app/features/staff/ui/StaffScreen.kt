@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.staff.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -62,7 +63,7 @@ fun StaffScreen() {
         PageHeader(com.schoolsystem.app.core.i18n.I18n.t("staff_management"), com.schoolsystem.app.core.i18n.I18n.t("staff_subtitle"))
 
         SectionCard(
-            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_staff") else "تعديل بيانات: $fullName",
+            title = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("add_new_staff") else I18n.t("stf2_edit_title", fullName),
             subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_staff_sub"),
             icon = if (editingId == null) Icons.Outlined.PersonAdd else Icons.Outlined.Edit
         ) {
@@ -78,7 +79,7 @@ fun StaffScreen() {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ActionButton(
-                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_employee") else "حفظ التعديلات",
+                    label = if (editingId == null) com.schoolsystem.app.core.i18n.I18n.t("save_employee") else I18n.t("stf2_save_changes"),
                     icon = Icons.Outlined.Save,
                     enabled = staffNumber.isNotBlank() && fullName.isNotBlank()
                 ) {
@@ -100,9 +101,9 @@ fun StaffScreen() {
                         }.onSuccess {
                             clearForm()
                             version++
-                            NotificationManager.showSuccess("تم حفظ بيانات الموظف بنجاح")
+                            NotificationManager.showSuccess(I18n.t("stf2_saved"))
                         }.onFailure {
-                            NotificationManager.showError(it.message ?: "تعذر حفظ بيانات الموظف")
+                            NotificationManager.showError(it.message ?: I18n.t("stf2_save_fail"))
                         }
                     }
                 }

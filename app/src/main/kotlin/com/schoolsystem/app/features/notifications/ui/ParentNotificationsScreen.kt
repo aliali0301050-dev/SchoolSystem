@@ -1,5 +1,6 @@
 package com.schoolsystem.app.features.notifications.ui
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -96,7 +97,7 @@ fun ParentNotificationsScreen() {
                     label = com.schoolsystem.app.core.i18n.I18n.t("grade_level_optional"),
                     value = bulkGrade,
                     onValueChange = { bulkGrade = it },
-                    placeholder = "مثال: الثالث الابتدائي",
+                    placeholder = I18n.t("par2_grade_example"),
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("save_notice_all_grade")) {
@@ -104,7 +105,7 @@ fun ParentNotificationsScreen() {
                         val targets = students.filter {
                             bulkGrade.isBlank() || it.grade.contains(bulkGrade.trim(), ignoreCase = true)
                         }
-                        require(targets.isNotEmpty()) { "لا يوجد طلاب مطابقون للصف المحدد" }
+                        require(targets.isNotEmpty()) { I18n.t("par2_no_targets") }
                         targets.forEach { target ->
                             val generated = NotificationGenerator.generateNotice(
                                 target,
@@ -119,9 +120,9 @@ fun ParentNotificationsScreen() {
                             )
                         }
                         historyVersion++
-                        NotificationManager.showSuccess("تم حفظ ${targets.size} إشعاراً في السجل")
+                        NotificationManager.showSuccess(I18n.t("par2_bulk_saved", targets.size))
                     } catch (exception: Exception) {
-                        NotificationManager.showError(exception.message ?: "تعذر الإرسال الجماعي")
+                        NotificationManager.showError(exception.message ?: I18n.t("par2_bulk_fail"))
                     }
                 }
             }
@@ -135,7 +136,7 @@ fun ParentNotificationsScreen() {
                 label = com.schoolsystem.app.core.i18n.I18n.t("notice_details_label"),
                 value = customDetails,
                 onValueChange = { customDetails = it },
-                placeholder = "اكتب أي تفاصيل إضافية للرسالة...",
+                placeholder = I18n.t("par2_details_hint"),
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -144,7 +145,7 @@ fun ParentNotificationsScreen() {
             SectionCard(com.schoolsystem.app.core.i18n.I18n.t("preview_save_notice"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("preview_save_sub")) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "ولي الأمر: ${generatedNotice.student.guardianName} | هاتف: ${generatedNotice.student.guardianPhone.ifBlank { "غير مسجل" }}",
+                        text = I18n.t("par2_guardian_line", generatedNotice.student.guardianName, generatedNotice.student.guardianPhone.ifBlank { I18n.t("par2_not_registered") }),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -179,22 +180,22 @@ fun ParentNotificationsScreen() {
                                 if (generatedNotice.whatsappUrl.isNotBlank()) {
                                     if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
                                         Desktop.getDesktop().browse(URI(generatedNotice.whatsappUrl))
-                                        NotificationManager.showSuccess("تم حفظ الإشعار وفتح الواتساب بنجاح")
+                                        NotificationManager.showSuccess(I18n.t("par2_whatsapp_ok"))
                                     } else {
                                         clipboardManager.setText(AnnotatedString(generatedNotice.messageText))
-                                        NotificationManager.showSuccess("تم حفظ الإشعار ونسخ النص للحافظة")
+                                        NotificationManager.showSuccess(I18n.t("par2_copied_saved"))
                                     }
                                 } else {
-                                    NotificationManager.showError("رقم هاتف ولي الأمر غير مسجل")
+                                    NotificationManager.showError(I18n.t("par2_no_phone"))
                                 }
                             } catch (e: Exception) {
-                                NotificationManager.showError(e.message ?: "تعذر حفظ الإشعار")
+                                NotificationManager.showError(e.message ?: I18n.t("par2_save_fail"))
                             }
                         }
 
                         ActionButton(com.schoolsystem.app.core.i18n.I18n.t("copy_text_clipboard"), isSecondary = true) {
                             clipboardManager.setText(AnnotatedString(generatedNotice.messageText))
-                            NotificationManager.showSuccess("تم نسخ نص الرسالة للحافظة بنجاح")
+                            NotificationManager.showSuccess(I18n.t("par2_copied"))
                         }
                     }
                 }
