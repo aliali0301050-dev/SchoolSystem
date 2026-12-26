@@ -1,5 +1,6 @@
 package com.schoolsystem.app.designsystem.components
 
+import com.schoolsystem.app.core.i18n.I18n
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -108,7 +109,7 @@ fun InteractiveBarChart(
                                 color = colors.onSurface
                             )
                             Text(
-                                text = "المتوسط",
+                                text = I18n.t("average"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colors.onSurfaceVariant
                             )
@@ -127,7 +128,7 @@ fun InteractiveBarChart(
                                 color = colors.primary
                             )
                             Text(
-                                text = "أيام مسجلة",
+                                text = I18n.t("recorded_days"),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colors.onSurfaceVariant
                             )
@@ -140,8 +141,8 @@ fun InteractiveBarChart(
 
             if (items.isEmpty() || maxRaw <= 0f) {
                 EmptyStateBox(
-                    title = "لا توجد سجلات حضور مسجلة بعد",
-                    subtitle = "ستظهر الإحصائيات هنا تلقائياً عند تسجيل الحضور اليومي",
+                    title = I18n.t("no_attendance_records_chart_title"),
+                    subtitle = I18n.t("no_attendance_records_chart_sub"),
                     icon = Icons.Outlined.BarChart
                 )
             } else {
@@ -270,7 +271,7 @@ fun InteractiveDonutChart(
                         border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.2f))
                     ) {
                         Text(
-                            text = "إجمالي التقييمات: ${rawTotal.toInt()}",
+                            text = I18n.t("total_assessments_count", rawTotal.toInt()),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = colors.primary,
@@ -284,8 +285,8 @@ fun InteractiveDonutChart(
 
             if (items.isEmpty() || rawTotal <= 0f) {
                 EmptyStateBox(
-                    title = "لا توجد تقييمات درجات مسجلة بعد",
-                    subtitle = "أضف درجات الطلاب ليتم حساب توزيع المستويات تلقائياً",
+                    title = I18n.t("no_grade_records_chart_title"),
+                    subtitle = I18n.t("no_grade_records_chart_sub"),
                     icon = Icons.Outlined.PieChart
                 )
             } else {

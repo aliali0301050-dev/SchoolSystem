@@ -66,7 +66,7 @@ private data class FileEntry(
 
 @Composable
 fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = null) {
-    val schoolName = schoolProfile?.name ?: "مدرسة الأمل النموذجية"
+    val schoolName = schoolProfile?.name ?: com.schoolsystem.app.core.i18n.I18n.t("default_school_name")
     var busy by remember { mutableStateOf(false) }
     var backups by remember { mutableStateOf<List<FileEntry>>(emptyList()) }
     var exports by remember { mutableStateOf<List<FileEntry>>(emptyList()) }
@@ -163,7 +163,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
 
         SectionCard(
             title = com.schoolsystem.app.core.i18n.I18n.t("export_student_records"),
-            subtitle = "حفظ الكشوفات الرسمية في مجلد التقارير: ${AppConfig.exportDirectory}",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("reports_export_sub", AppConfig.exportDirectory),
             icon = Icons.Outlined.Assessment,
             trailingContent = {
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("open_folder"), isSecondary = true, icon = Icons.Outlined.FolderOpen) {
@@ -234,7 +234,7 @@ fun ReportsBackupScreen(service: SchoolService, schoolProfile: SchoolProfile? = 
 
         SectionCard(
             title = com.schoolsystem.app.core.i18n.I18n.t("database_backup"),
-            subtitle = "المسار: ${AppConfig.backupDirectory}",
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("backup_path_sub", AppConfig.backupDirectory),
             icon = Icons.Outlined.Backup,
             trailingContent = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

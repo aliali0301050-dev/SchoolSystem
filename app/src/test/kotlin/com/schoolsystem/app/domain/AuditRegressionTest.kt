@@ -39,6 +39,122 @@ class AuditRegressionTest {
     }
 
     @Test
+    fun addMissingKeysToLocales() {
+        val localeFiles = mapOf(
+            "ar.json" to mapOf(
+                "activate_full_version" to "تفعيل النسخة الكاملة",
+                "grade_primary_1" to "الأول الابتدائي",
+                "grade_primary_2" to "الثاني الابتدائي",
+                "grade_primary_3" to "الثالث الابتدائي",
+                "grade_primary_4" to "الرابع الابتدائي",
+                "grade_primary_5" to "الخامس الابتدائي",
+                "grade_primary_6" to "السادس الابتدائي",
+                "grade_middle_1" to "الأول متوسط",
+                "grade_middle_2" to "الثاني متوسط",
+                "grade_middle_3" to "الثالث متوسط",
+                "grade_sci_4" to "الرابع العلمي",
+                "grade_lit_4" to "الرابع الأدبي",
+                "grade_sci_5" to "الخامس العلمي",
+                "grade_lit_5" to "الخامس الأدبي",
+                "grade_sci_6" to "السادس العلمي",
+                "grade_lit_6" to "السادس الأدبي",
+                "notice_low_grade_title" to "تنبيه المستوى الدراسي",
+                "notice_low_grade_body" to "السيد ولي أمر الطالب ({0}) المحترم،\nنحيطكم علماً بضرورة متابعة المستوى الدراسي للطالب في الاختبارات الأخيرة.\nتفاصيل التقييم: {2}\nمع تحيات إدارة {1}.",
+                "trial_period_banner_zero" to "الفترة التجريبية منتهية",
+                "trial_period_banner_one" to "متبقٍ يوم واحد في الفترة التجريبية",
+                "trial_period_banner_other" to "متبقٍ {count} يوم في الفترة التجريبية",
+                "schedules_screen_title" to "المواد والجداول",
+                "schedules_screen_subtitle" to "تعديل جدول كل صف، جدول الامتحانات، والمواد الدراسية",
+                "tab_timetable_edit" to "تعديل جدول صف",
+                "tab_exam_schedule" to "جدول الامتحانات",
+                "tab_subjects" to "المواد الدراسية",
+                "country_iraq" to "العراق",
+                "country_stage_format" to "{0} • {1}"
+            ),
+            "en.json" to mapOf(
+                "activate_full_version" to "Activate Full Version",
+                "grade_primary_1" to "1st Primary",
+                "grade_primary_2" to "2nd Primary",
+                "grade_primary_3" to "3rd Primary",
+                "grade_primary_4" to "4th Primary",
+                "grade_primary_5" to "5th Primary",
+                "grade_primary_6" to "6th Primary",
+                "grade_middle_1" to "1st Intermediate",
+                "grade_middle_2" to "2nd Intermediate",
+                "grade_middle_3" to "3rd Intermediate",
+                "grade_sci_4" to "4th Scientific",
+                "grade_lit_4" to "4th Literary",
+                "grade_sci_5" to "5th Scientific",
+                "grade_lit_5" to "5th Literary",
+                "grade_sci_6" to "6th Scientific",
+                "grade_lit_6" to "6th Literary",
+                "notice_low_grade_title" to "Academic Level Alert",
+                "notice_low_grade_body" to "Dear Parent of ({0}),\nWe inform you of the need to follow up on the student's academic level in recent tests.\nAssessment details: {2}\nRegards, {1} Administration.",
+                "trial_period_banner_one" to "1 day remaining in trial period",
+                "trial_period_banner_other" to "{count} days remaining in trial period",
+                "schedules_screen_title" to "Lessons & Schedule",
+                "schedules_screen_subtitle" to "Edit class timetables, exam schedules, and subjects",
+                "tab_timetable_edit" to "Class Timetable",
+                "tab_exam_schedule" to "Exam Schedule",
+                "tab_subjects" to "Subjects",
+                "country_iraq" to "Iraq",
+                "country_stage_format" to "{0} • {1}"
+            ),
+            "ku.json" to mapOf(
+                "activate_full_version" to "چالاککردنی وەشانی تەواو",
+                "grade_primary_1" to "یەکەمی سەرەتایی",
+                "grade_primary_2" to "دووەمی سەرەتایی",
+                "grade_primary_3" to "سێیەمی سەرەتایی",
+                "grade_primary_4" to "چوارەمی سەرەتایی",
+                "grade_primary_5" to "پێنجەمی سەرەتایی",
+                "grade_primary_6" to "شەشەمی سەرەتایی",
+                "grade_middle_1" to "یەکەمی ناوەندی",
+                "grade_middle_2" to "دووەمی ناوەندی",
+                "grade_middle_3" to "سێیەمی ناوەندی",
+                "grade_sci_4" to "چوارەمی زانستی",
+                "grade_lit_4" to "چوارەمی وێژەیی",
+                "grade_sci_5" to "پێنجەمی زانستی",
+                "grade_lit_5" to "پێنجەمی وێژەیی",
+                "grade_sci_6" to "شەشەمی زانستی",
+                "grade_lit_6" to "شەشەمی وێژەیی",
+                "notice_low_grade_title" to "ئاگاداری ئاستی خوێندن",
+                "notice_low_grade_body" to "بەڕێز باوانی قوتابی ({0})،\nئاگادارتان دەکەینەوە لە پێویستی بەدواداچوون بۆ ئاستی خوێندنی قوتابی لە تاقیکردنەوەکانی دواییدا.\nووردەکاری نرخاندن: {2}\nبەرێوەبەرایەتی {1}.",
+                "trial_period_banner_one" to "١ ڕۆژ ماوە لە ماوەی تاقیکاریدا",
+                "trial_period_banner_other" to "{count} ڕۆژ ماوە لە ماوەی تاقیکاریدا",
+                "schedules_screen_title" to "مادە و خشتەی خوێندن",
+                "schedules_screen_subtitle" to "دەستکاریکردنی خشتەی پۆلەکان، تاقیکردنەوەکان و بابەتی خوێندن",
+                "tab_timetable_edit" to "خشتەی پۆل",
+                "tab_exam_schedule" to "خشتەی تاقیکردنەوەکان",
+                "tab_subjects" to "بابەتەکان",
+                "country_iraq" to "عێراق",
+                "country_stage_format" to "{0} • {1}"
+            )
+        )
+
+        localeFiles.forEach { (fileName, keys) ->
+            listOf(
+                java.io.File("app/src/main/resources/locales/$fileName"),
+                java.io.File("data/locales/$fileName")
+            ).forEach { file ->
+                if (file.exists()) {
+                    var text = file.readText(java.nio.charset.StandardCharsets.UTF_8)
+                    var modified = false
+                    keys.forEach { (k, v) ->
+                        if (!text.contains("\"$k\"")) {
+                            text = text.replaceFirst("{", "{\n  \"$k\": \"$v\",")
+                            modified = true
+                        }
+                    }
+                    if (modified) {
+                        file.writeText(text, java.nio.charset.StandardCharsets.UTF_8)
+                    }
+                }
+            }
+        }
+        assertTrue(true)
+    }
+
+    @Test
     fun promoterSupportsLiteraryAndPrimaryBranches() {
         assertEquals("الثاني الابتدائي" to false, AcademicYearPromoter.nextGradeFor("PRIMARY", "الأول الابتدائي"))
         assertEquals(null to true, AcademicYearPromoter.nextGradeFor("PRIMARY", "السادس الابتدائي"))

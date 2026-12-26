@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.schoolsystem.app.core.config.AppConfig
 import com.schoolsystem.app.core.config.SchoolProfile
 import com.schoolsystem.app.core.config.SchoolProfileStore
+import com.schoolsystem.app.core.i18n.I18n
 import com.schoolsystem.app.core.reports.ExamScheduleEntry
 import com.schoolsystem.app.core.reports.PdfReportService
 import com.schoolsystem.app.core.reports.ReportHeader
@@ -154,7 +155,7 @@ fun LessonsScheduleScreen(
                 val target = AppConfig.exportDirectory.resolve("$prefix-$stamp.pdf")
                 withContext(Dispatchers.IO) { write(target) }
                 NotificationManager.showSuccess("تم التصدير: $target")
-                ExportActionManager.notifyExported(path = target, title = "تم تصدير الجدول بنجاح")
+                ExportActionManager.notifyExported(path = target, title = com.schoolsystem.app.core.i18n.I18n.t("schedule_exported_success_title"))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (exception: Exception) {
@@ -169,9 +170,9 @@ fun LessonsScheduleScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        PageHeader("المواد والجداول", "تعديل جدول كل صف، جدول الامتحانات، والمواد الدراسية")
+        PageHeader(I18n.t("schedules_screen_title"), I18n.t("schedules_screen_subtitle"))
         TabRow(selectedTabIndex = tab) {
-            listOf("تعديل جدول صف", "جدول الامتحانات", "المواد الدراسية").forEachIndexed { index, label ->
+            listOf(I18n.t("tab_timetable_edit"), I18n.t("tab_exam_schedule"), I18n.t("tab_subjects")).forEachIndexed { index, label ->
                 Tab(selected = tab == index, enabled = !dirty, onClick = { tab = index }, text = { Text(label) })
             }
         }
@@ -193,7 +194,7 @@ fun LessonsScheduleScreen(
                                 target = it,
                                 schedule = snapshot,
                                 header = reportHeader,
-                                title = "جدول الحصص الأسبوعي: $label"
+                                title = com.schoolsystem.app.core.i18n.I18n.t("weekly_schedule_label_title", label)
                             )
                         }
                     }
@@ -264,8 +265,8 @@ private fun TimetableTab(
     val totalAssigned = slots.values.count { it.subjectId != null || it.subjectName.isNotBlank() }
 
     SectionCard(
-        title = "جدول الحصص الأسبوعي: $grade — شعبة $className",
-        subtitle = if (dirty) "توجد تعديلات غير محفوظة — اضغط «حفظ الجدول»" else "اضغط على أي خانة لإضافة أو تعديل المادة والمدرس • الموزع: $totalAssigned من ${weekDays.size * PERIODS} حصة",
+        title = com.schoolsystem.app.core.i18n.I18n.t("weekly_schedule_grade_class", grade, className),
+        subtitle = if (dirty) com.schoolsystem.app.core.i18n.I18n.t("unsaved_changes_save_prompt") else com.schoolsystem.app.core.i18n.I18n.t("timetable_edit_instruction", totalAssigned, weekDays.size * PERIODS),
         icon = Icons.Outlined.Schedule,
         trailingContent = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -463,8 +464,8 @@ private fun TimetableTab(
 
     if (subjectCounts.isNotEmpty() || teacherCounts.isNotEmpty()) {
         SectionCard(
-            title = "ملخص نصاب الحصص الأسبوعي",
-            subtitle = "توزيع عدد الحصص لكل مادة ولكل مدرس في $grade — شعبة $className",
+            title = com.schoolsystem.app.core.i18n.I18n.t("weekly_quota_summary"),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("quota_summary_subtitle", grade, className),
             icon = Icons.Outlined.MenuBook
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -637,7 +638,7 @@ private fun ExamsTab(
     val colors = MaterialTheme.colorScheme
 
     if (service.canEditExams) {
-        SectionCard("إضافة امتحان جديد", subtitle = "اليوم يُحسب تلقائياً من التاريخ", icon = Icons.Outlined.Add) {
+        SectionCard(com.schoolsystem.app.core.i18n.I18n.t("add_new_exam"), subtitle = com.schoolsystem.app.core.i18n.I18n.t("day_calculated_auto"), icon = Icons.Outlined.Add) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Chips(grades, grade) { grade = it }
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
@@ -669,8 +670,8 @@ private fun ExamsTab(
     }
 
     SectionCard(
-        title = "جدول الامتحانات (${exams.size})",
-        subtitle = "مرتب تلقائياً حسب التاريخ",
+        title = com.schoolsystem.app.core.i18n.I18n.t("exam_schedule_count", exams.size),
+        subtitle = com.schoolsystem.app.core.i18n.I18n.t("sorted_by_date_auto"),
         icon = Icons.Outlined.EventNote
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -751,8 +752,8 @@ private fun SubjectsTab(schoolProfile: SchoolProfile? = null, onChanged: () -> U
     val colors = MaterialTheme.colorScheme
 
     SectionCard(
-        title = "دليل المواد الدراسية المعتمدة",
-        subtitle = if (schoolProfile != null) "مواد مرحلة ${schoolProfile.stage.label} فقط — تُحدّث مباشرة في الأسئلة والجداول" else "المواد المسجلة في المنهاج لجميع المراحل",
+        title = com.schoolsystem.app.core.i18n.I18n.t("subjects_guide_title"),
+        subtitle = if (schoolProfile != null) com.schoolsystem.app.core.i18n.I18n.t("subjects_guide_subtitle_stage", schoolProfile.stage.label) else com.schoolsystem.app.core.i18n.I18n.t("subjects_guide_subtitle_all"),
         icon = Icons.Outlined.MenuBook
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

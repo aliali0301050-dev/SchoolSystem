@@ -21,7 +21,7 @@ class ScheduleService(private val user: User) {
         return repository.timetable(stage, grade, className)
     }
 
-    fun teacherConflicts(stage: String, excludeGrade: String, excludeClass: String): Map<Triple<String, Int, String>, String> {
+    fun teacherConflicts(stage: String, excludeGrade: String, excludeClass: String): Map<Triple<String, Int, String>, com.schoolsystem.app.features.schedule.data.TeacherConflict> {
         requireViewer()
         return repository.teacherConflicts(stage, excludeGrade, excludeClass)
     }

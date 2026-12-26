@@ -218,8 +218,8 @@ fun StudentsScreen(
 
                 ActionButton(com.schoolsystem.app.core.i18n.I18n.t("import_csv"), isSecondary = true, icon = Icons.Outlined.UploadFile) {
                     val chooser = javax.swing.JFileChooser().apply {
-                        dialogTitle = "اختر ملف الطلاب (CSV)"
-                        fileFilter = javax.swing.filechooser.FileNameExtensionFilter("ملفات CSV (*.csv)", "csv", "txt")
+                        dialogTitle = com.schoolsystem.app.core.i18n.I18n.t("select_csv_file_title")
+                        fileFilter = javax.swing.filechooser.FileNameExtensionFilter(com.schoolsystem.app.core.i18n.I18n.t("csv_files_filter"), "csv", "txt")
                     }
                     if (chooser.showOpenDialog(null) == javax.swing.JFileChooser.APPROVE_OPTION) {
                         val file = chooser.selectedFile
@@ -391,13 +391,13 @@ fun StudentsScreen(
                                                 className = student.className,
                                                 subjectScores = subjectScores,
                                                 target = target,
-                                                header = ReportHeader(schoolName = schoolProfile?.name ?: "مدرسة الأمل النموذجية")
+                                                header = ReportHeader(schoolName = schoolProfile?.name ?: com.schoolsystem.app.core.i18n.I18n.t("default_school_name"))
                                             )
                                         }
                                         NotificationManager.showSuccess("تم تصدير بطاقة الدرجات: $target")
                                         com.schoolsystem.app.designsystem.components.ExportActionManager.notifyExported(
                                             path = target,
-                                            title = "تم تجهيز بطاقة درجات الطالب"
+                                            title = com.schoolsystem.app.core.i18n.I18n.t("student_transcript_prepared_title")
                                         )
                                     } catch (e: Exception) {
                                         NotificationManager.showError(e.message ?: "تعذر تصدير الشهادة")
@@ -407,7 +407,7 @@ fun StudentsScreen(
                                 Icon(Icons.Outlined.PictureAsPdf, contentDescription = "شهادة PDF", tint = colors.secondary)
                             }
                             IconButton(onClick = { pendingToggleStatus = student }) {
-                                Icon(Icons.Outlined.SyncAlt, contentDescription = if (student.active) "تسجيل تسرب" else "إعادة تفعيل", tint = colors.onSurfaceVariant)
+                                Icon(Icons.Outlined.SyncAlt, contentDescription = if (student.active) com.schoolsystem.app.core.i18n.I18n.t("mark_dropout") else com.schoolsystem.app.core.i18n.I18n.t("reactivate"), tint = colors.onSurfaceVariant)
                             }
                             if (service.canDeleteStudent()) {
                                 IconButton(onClick = { pendingDelete = student }) {

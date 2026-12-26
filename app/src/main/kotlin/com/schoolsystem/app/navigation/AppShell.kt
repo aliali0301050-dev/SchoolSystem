@@ -103,10 +103,10 @@ private val navigation = listOf(
 private val stages = listOf("ALL" to "الكل", "PRIMARY" to "ابتدائي", "SECONDARY" to "ثانوي")
 
 private fun roleDisplayName(role: String): String = when (role) {
-    "ADMIN" -> "مدير النظام"
-    "EXAM_COMMITTEE" -> "لجنة الامتحانات"
-    "TEACHER" -> "معلم / مدرس"
-    "COUNSELOR" -> "مرشد طلابي"
+    "ADMIN" -> I18n.t("role_admin")
+    "EXAM_COMMITTEE" -> I18n.t("role_exam_committee")
+    "TEACHER" -> I18n.t("role_teacher")
+    "COUNSELOR" -> I18n.t("role_counselor")
     else -> role
 }
 
@@ -246,7 +246,7 @@ fun AppShell(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = I18n.t("trial_period_banner", currentLicense.daysRemaining),
+                                        text = I18n.tPlural("trial_period_banner", currentLicense.daysRemaining),
                                         fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.bodyMedium
                                     )
@@ -395,8 +395,8 @@ fun AppShell(
                                     VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                                     Column(Modifier.weight(1f).fillMaxHeight()) {
                                         TopBar(
-                                            title = currentNav?.title ?: "لوحة التحكم",
-                                            section = currentNav?.section ?: "نظرة عامة",
+                                            title = currentNav?.title ?: I18n.t("dashboard"),
+                                            section = currentNav?.section ?: I18n.t("overview"),
                                             user = currentUser,
                                             isDarkMode = isDarkMode,
                                             expanded = expanded,
@@ -581,7 +581,7 @@ private fun Sidebar(
                     contentAlignment = if (expanded) Alignment.CenterStart else Alignment.Center
                 ) {
                     if (expanded) {
-                        AppLogo(compact = true, subtitle = "العراق • ${schoolProfile.stage.label}")
+                        AppLogo(compact = true, subtitle = I18n.t("country_stage_format", schoolProfile.country, schoolProfile.stage.label))
                     } else {
                         Box(
                             modifier = Modifier
@@ -620,7 +620,7 @@ private fun Sidebar(
                     HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.5f))
                     Spacer(Modifier.height(6.dp))
                     NavItem(
-                        title = if (showExtra) "إخفاء الأقسام الإضافية" else "أقسام إضافية (${extraPages.size})",
+                        title = if (showExtra) I18n.t("hide_extra_sections") else I18n.t("extra_sections_count", extraPages.size),
                         icon = if (showExtra) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                         expanded = expanded,
                         selected = false
@@ -683,7 +683,7 @@ private fun Sidebar(
                 }
             }
             Spacer(Modifier.height(8.dp))
-            NavItem("تسجيل الخروج", Icons.Outlined.Logout, expanded, false, colors.error, onLogout)
+            NavItem(I18n.t("logout"), Icons.Outlined.Logout, expanded, false, colors.error, onLogout)
         }
     }
 }
@@ -775,7 +775,7 @@ private fun TopBar(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = if (expanded) Icons.AutoMirrored.Outlined.ViewSidebar else Icons.Outlined.MenuOpen,
-                        contentDescription = "إظهار أو طي القائمة",
+                        contentDescription = I18n.t("toggle_sidebar"),
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
@@ -807,7 +807,7 @@ private fun TopBar(
                 } else {
                     Icon(
                         imageVector = Icons.Outlined.CloudDownload,
-                        contentDescription = "التحقق من التحديثات",
+                        contentDescription = I18n.t("check_updates"),
                         tint = colors.onSurface
                     )
                 }
@@ -816,7 +816,7 @@ private fun TopBar(
             IconButton(onClick = onToggleTheme) {
                 Icon(
                     if (isDarkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                    contentDescription = if (isDarkMode) "الوضع الفاتح" else "الوضع الداكن",
+                    contentDescription = if (isDarkMode) I18n.t("light_mode") else I18n.t("dark_mode"),
                     tint = colors.onSurface
                 )
             }

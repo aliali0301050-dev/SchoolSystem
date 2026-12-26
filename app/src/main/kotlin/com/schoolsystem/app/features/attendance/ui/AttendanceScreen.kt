@@ -139,7 +139,12 @@ fun AttendanceScreen(service: SchoolService) {
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("PRESENT" to "حاضر", "ABSENT" to "غائب", "LATE" to "متأخر", "EXCUSED" to "بعذر").forEach { (key, label) ->
+                listOf(
+                    "PRESENT" to com.schoolsystem.app.core.i18n.I18n.t("status_present"),
+                    "ABSENT" to com.schoolsystem.app.core.i18n.I18n.t("status_absent"),
+                    "LATE" to com.schoolsystem.app.core.i18n.I18n.t("status_late"),
+                    "EXCUSED" to com.schoolsystem.app.core.i18n.I18n.t("status_excused")
+                ).forEach { (key, label) ->
                     ActionButton(
                         label = if (selectedStatus == key) "✓ $label" else label,
                         isSecondary = selectedStatus != key
@@ -203,8 +208,8 @@ fun AttendanceScreen(service: SchoolService) {
         }
 
         SectionCard(
-            title = "سجل الحضور ليوم $date ($recordCount)",
-            subtitle = "الحالات المسجلة لهذا التاريخ",
+            title = com.schoolsystem.app.core.i18n.I18n.t("attendance_log_title", date, recordCount),
+            subtitle = com.schoolsystem.app.core.i18n.I18n.t("attendance_log_sub"),
             icon = Icons.Outlined.History
         ) {
             Row(
@@ -212,15 +217,15 @@ fun AttendanceScreen(service: SchoolService) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("اسم الطالب", modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("التاريخ", modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("الحالة", modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text("ملاحظة", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("student_name"), modifier = Modifier.weight(1.4f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("date"), modifier = Modifier.weight(0.9f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("status"), modifier = Modifier.weight(0.8f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                Text(com.schoolsystem.app.core.i18n.I18n.t("note"), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
             }
             HorizontalDivider(color = colors.outlineVariant)
 
             if (records.isEmpty()) {
-                EmptyStateBox("لا توجد سجلات حضور مسجلة لهذا اليوم", icon = Icons.Outlined.History)
+                EmptyStateBox(com.schoolsystem.app.core.i18n.I18n.t("no_attendance_log_records"), icon = Icons.Outlined.History)
             } else {
                 records.forEach { r ->
                     val (label, badgeType) = statusMeta(r.status)

@@ -34,7 +34,7 @@ fun StaffScreen() {
     var editingId by remember { mutableStateOf<Long?>(null) }
     var staffNumber by remember { mutableStateOf("") }
     var fullName by remember { mutableStateOf("") }
-    var roleTitle by remember { mutableStateOf("معلم / مدرس") }
+    var roleTitle by remember { mutableStateOf(com.schoolsystem.app.core.i18n.I18n.t("role_teacher_default")) }
     var department by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -44,7 +44,7 @@ fun StaffScreen() {
         editingId = null
         staffNumber = ""
         fullName = ""
-        roleTitle = "معلم / مدرس"
+        roleTitle = com.schoolsystem.app.core.i18n.I18n.t("role_teacher_default")
         department = ""
         phone = ""
         email = ""

@@ -424,7 +424,7 @@ fun showStandaloneLicenseDialog(manager: LicenseManager, initialReason: String):
         }
         Window(
             onCloseRequest = ::exitApplication,
-            title = "تفعيل ترخيص SchoolSystem",
+            title = com.schoolsystem.app.core.i18n.I18n.t("activate_license_window_title"),
             icon = appIcon,
             resizable = true,
             state = WindowState(

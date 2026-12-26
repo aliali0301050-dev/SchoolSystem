@@ -3,6 +3,7 @@ package com.schoolsystem.app.features.auth.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowBack
@@ -47,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.schoolsystem.app.core.config.SchoolProfile
+import com.schoolsystem.app.core.config.SchoolProfileStore
 import com.schoolsystem.app.core.config.SchoolStage
 
 @Composable
@@ -58,6 +61,8 @@ fun SchoolSetupScreen(
 ) {
     var schoolName by remember(initialProfile) { mutableStateOf(initialProfile?.name ?: "") }
     var selectedStage by remember(initialProfile) { mutableStateOf(initialProfile?.stage ?: SchoolStage.PRIMARY) }
+    var country by remember(initialProfile) { mutableStateOf(initialProfile?.country ?: "العراق") }
+    var currencyCode by remember(initialProfile) { mutableStateOf(initialProfile?.currencyCode ?: "IQD") }
     var error by remember { mutableStateOf<String?>(null) }
     val colors = MaterialTheme.colorScheme
 
@@ -151,6 +156,57 @@ fun SchoolSetupScreen(
                         )
                     )
 
+                    OutlinedTextField(
+                        value = country,
+                        onValueChange = {
+                            country = it.replace("\n", "").replace("\r", "").take(60)
+                            if (error != null) error = null
+                        },
+                        label = { Text(com.schoolsystem.app.core.i18n.I18n.t("school_country")) },
+                        placeholder = { Text("العراق") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = colors.primary,
+                            unfocusedBorderColor = colors.outlineVariant,
+                            unfocusedContainerColor = colors.surfaceContainerLow
+                        )
+                    )
+
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = com.schoolsystem.app.core.i18n.I18n.t("school_currency"),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.onSurface
+                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            SchoolProfileStore.supportedCurrencies.forEach { curr ->
+                                val selected = currencyCode == curr
+                                Surface(
+                                    onClick = { currencyCode = curr },
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = if (selected) colors.primaryContainer else colors.surfaceContainerLow,
+                                    border = BorderStroke(1.dp, if (selected) colors.primary else colors.outlineVariant)
+                                ) {
+                                    Text(
+                                        text = curr,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                        color = if (selected) colors.onPrimaryContainer else colors.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             text = com.schoolsystem.app.core.i18n.I18n.t("choose_school_stage_prompt"),
@@ -240,10 +296,12 @@ fun SchoolSetupScreen(
                         Button(
                             onClick = {
                                 val trimmed = schoolName.trim()
+                                val cleanCountry = country.trim().replace("\n", "").replace("\r", "").take(60).ifBlank { "العراق" }
+                                val cleanCurrency = SchoolProfileStore.validateCurrencyCode(currencyCode)
                                 if (trimmed.isBlank()) {
                                     error = "يرجى إدخال اسم المدرسة للمتابعة"
                                 } else {
-                                    onSaved(SchoolProfile(trimmed, selectedStage))
+                                    onSaved(SchoolProfile(trimmed, selectedStage, cleanCountry, cleanCurrency))
                                 }
                             },
                             shape = RoundedCornerShape(12.dp),

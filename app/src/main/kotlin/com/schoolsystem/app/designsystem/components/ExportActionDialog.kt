@@ -130,7 +130,7 @@ object ExportActionManager {
             return null
         }
         val chooser = JFileChooser().apply {
-            dialogTitle = if (alsoPrint) "حفظ نسخة وطباعتها" else "حفظ نسخة من الملف"
+            dialogTitle = if (alsoPrint) com.schoolsystem.app.core.i18n.I18n.t("save_copy_and_print") else com.schoolsystem.app.core.i18n.I18n.t("save_copy_of_file")
             selectedFile = File(sourcePath.fileName.toString())
         }
         if (chooser.showSaveDialog(null) != JFileChooser.APPROVE_OPTION) return null
@@ -193,7 +193,7 @@ fun ExportActionDialogHost() {
                             color = colors.onSurface
                         )
                         Text(
-                            text = "اختر طباعة الملف مباشرة أو حفظ نسخة في مكان آخر",
+                            text = com.schoolsystem.app.core.i18n.I18n.t("export_action_dialog_desc"),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant
                         )
@@ -231,14 +231,14 @@ fun ExportActionDialogHost() {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     ActionButton(
-                        label = "طباعة (فتح الطابعة)",
+                        label = com.schoolsystem.app.core.i18n.I18n.t("print_direct"),
                         icon = Icons.Outlined.Print,
                         modifier = Modifier.weight(1f)
                     ) {
                         ExportActionManager.printFile(current.path)
                     }
                     ActionButton(
-                        label = "حفظ وطباعة",
+                        label = com.schoolsystem.app.core.i18n.I18n.t("save_and_print"),
                         isSecondary = true,
                         icon = Icons.Outlined.Save,
                         modifier = Modifier.weight(1f)
@@ -252,7 +252,7 @@ fun ExportActionDialogHost() {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     ActionButton(
-                        label = "حفظ في مكان آخر",
+                        label = com.schoolsystem.app.core.i18n.I18n.t("save_elsewhere"),
                         isSecondary = true,
                         icon = Icons.Outlined.Save,
                         modifier = Modifier.weight(1f)
@@ -260,7 +260,7 @@ fun ExportActionDialogHost() {
                         ExportActionManager.saveAs(current.path, alsoPrint = false)
                     }
                     ActionButton(
-                        label = "فتح الملف",
+                        label = com.schoolsystem.app.core.i18n.I18n.t("open_file"),
                         isSecondary = true,
                         icon = Icons.AutoMirrored.Outlined.OpenInNew,
                         modifier = Modifier.weight(1f)
@@ -279,10 +279,10 @@ fun ExportActionDialogHost() {
                     TextButton(onClick = { ExportActionManager.openContainingFolder(current.path) }) {
                         Icon(Icons.Outlined.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("فتح مجلد التصدير")
+                        Text(com.schoolsystem.app.core.i18n.I18n.t("open_export_folder"))
                     }
                     TextButton(onClick = { ExportActionManager.dismiss() }) {
-                        Text("إغلاق", fontWeight = FontWeight.Bold)
+                        Text(com.schoolsystem.app.core.i18n.I18n.t("close"), fontWeight = FontWeight.Bold)
                     }
                 }
             }

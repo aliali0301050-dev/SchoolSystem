@@ -141,7 +141,7 @@ fun QuestionBankScreen(
                 NotificationManager.showSuccess("تم التصدير: $target")
                 com.schoolsystem.app.designsystem.components.ExportActionManager.notifyExported(
                     path = target,
-                    title = "تم تصدير ملف الأسئلة / الامتحان"
+                    title = com.schoolsystem.app.core.i18n.I18n.t("exported_question_file_title")
                 )
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -208,8 +208,8 @@ fun QuestionBankScreen(
                 }
 
                 SectionCard(
-                    title = "2. إضافة سؤال للورقة مباشرة",
-                    subtitle = "اكتب السؤال هنا ليُضاف للورقة ويُحفظ تلقائياً في البنك",
+                    title = com.schoolsystem.app.core.i18n.I18n.t("add_question_to_paper_step"),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("add_question_to_paper_sub"),
                     trailingContent = {
                         TextButton(onClick = { showSavedPicker = !showSavedPicker }) {
                             Text(
@@ -303,14 +303,14 @@ fun QuestionBankScreen(
                 }
 
                 SectionCard(
-                    title = "3. أسئلة الورقة الجاهزة (${activePicks.size})",
-                    subtitle = "المجموع: ${marks.sumOf { it ?: 0 }} درجة"
+                    title = com.schoolsystem.app.core.i18n.I18n.t("ready_paper_questions_count", activePicks.size),
+                    subtitle = com.schoolsystem.app.core.i18n.I18n.t("total_marks_sum", marks.sumOf { it ?: 0 })
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (activePicks.isEmpty()) {
                             EmptyStateBox(
-                                title = "لم تضف أي سؤال للورقة بعد",
-                                subtitle = "اكتب سؤالاً في الخطوة 2 أو اختر من الأسئلة المحفوظة",
+                                title = com.schoolsystem.app.core.i18n.I18n.t("no_questions_in_paper_title"),
+                                subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_questions_in_paper_sub"),
                                 icon = Icons.Outlined.Quiz
                             )
                         }
@@ -361,7 +361,7 @@ fun QuestionBankScreen(
                             }) { Text("تصدير وطباعة ورقة الامتحان") }
 
                             OutlinedButton(enabled = ready, onClick = {
-                                val title = "نموذج الإجابة: $name - $gradeName"
+                                val title = com.schoolsystem.app.core.i18n.I18n.t("answer_model_title", name.orEmpty(), gradeName)
                                 val lines = activePicks.mapIndexed { i, p ->
                                     "س${i + 1} (${p.marks} درجة): ${p.prompt}\nالجواب: ${p.answer}"
                                 }
@@ -380,8 +380,8 @@ fun QuestionBankScreen(
             }
 
             else -> SectionCard(
-                title = "مكتبة الأسئلة ($totalQuestions سؤال)",
-                subtitle = "بحث وترشيح مباشر من قاعدة البيانات",
+                title = com.schoolsystem.app.core.i18n.I18n.t("question_library_count", totalQuestions),
+                subtitle = com.schoolsystem.app.core.i18n.I18n.t("question_library_sub"),
                 icon = Icons.Outlined.Quiz
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -389,8 +389,8 @@ fun QuestionBankScreen(
                     DataTableHeader(listOf("نص السؤال", "الإجابة النموذجية"))
                     if (currentQuestions.isEmpty()) {
                         EmptyStateBox(
-                            title = "لا توجد أسئلة مطابقة",
-                            subtitle = "أضف أسئلة جديدة من تبويب «إضافة سؤال»",
+                            title = com.schoolsystem.app.core.i18n.I18n.t("no_matching_questions_title"),
+                            subtitle = com.schoolsystem.app.core.i18n.I18n.t("no_matching_questions_sub"),
                             icon = Icons.Outlined.Quiz
                         )
                     } else {

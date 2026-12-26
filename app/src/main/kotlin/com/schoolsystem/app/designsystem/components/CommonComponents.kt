@@ -564,10 +564,10 @@ fun PaginationControls(
             onClick = onPrevious,
             enabled = currentPage > 0
         ) {
-            Text("السابق")
+            Text(com.schoolsystem.app.core.i18n.I18n.t("previous"))
         }
         Text(
-            text = "صفحة ${currentPage + 1} من ${maxOf(1, totalPages)}",
+            text = com.schoolsystem.app.core.i18n.I18n.t("page_of_total", currentPage + 1, maxOf(1, totalPages)),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
@@ -576,7 +576,7 @@ fun PaginationControls(
             onClick = onNext,
             enabled = currentPage + 1 < totalPages
         ) {
-            Text("التالي")
+            Text(com.schoolsystem.app.core.i18n.I18n.t("next"))
         }
     }
 }
@@ -602,7 +602,7 @@ fun StudentPicker(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = selected?.let { "${it.fullName} (${it.studentNumber})" } ?: "اختر الطالب",
+                    text = selected?.let { "${it.fullName} (${it.studentNumber})" } ?: com.schoolsystem.app.core.i18n.I18n.t("select_student"),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -643,7 +643,7 @@ fun SubjectPicker(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = selected?.name ?: "اختر المادة",
+                    text = selected?.name ?: com.schoolsystem.app.core.i18n.I18n.t("select_subject"),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -717,7 +717,7 @@ fun ToastNotificationHost(modifier: Modifier = Modifier) {
                         )
                         Icon(
                             imageVector = Icons.Outlined.Close,
-                            contentDescription = "إغلاق",
+                            contentDescription = com.schoolsystem.app.core.i18n.I18n.t("close"),
                             tint = textColor.copy(alpha = 0.75f),
                             modifier = Modifier.size(16.dp)
                         )
@@ -742,7 +742,7 @@ fun AppLogo(compact: Boolean = false, subtitle: String? = null) {
         if (iconBitmap != null) {
             Image(
                 bitmap = iconBitmap,
-                contentDescription = "نظام إدارة المدرسة",
+                contentDescription = com.schoolsystem.app.core.i18n.I18n.t("school_management_system"),
                 modifier = Modifier
                     .size(if (compact) 38.dp else 52.dp)
                     .clip(RoundedCornerShape(if (compact) 10.dp else 14.dp))
@@ -770,13 +770,13 @@ fun AppLogo(compact: Boolean = false, subtitle: String? = null) {
         if (!compact) {
             Column {
                 Text(
-                    text = "منظومة المدرسة الذكية",
+                    text = com.schoolsystem.app.core.i18n.I18n.t("smart_school_system_brand"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = subtitle ?: "نظام إدارة المدرسة المتكامل",
+                    text = subtitle ?: com.schoolsystem.app.core.i18n.I18n.t("app_subtitle"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
@@ -785,13 +785,13 @@ fun AppLogo(compact: Boolean = false, subtitle: String? = null) {
         } else {
             Column {
                 Text(
-                    text = "المدرسة الذكية",
+                    text = com.schoolsystem.app.core.i18n.I18n.t("smart_school"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = subtitle ?: "الإدارة المدرسية",
+                    text = subtitle ?: com.schoolsystem.app.core.i18n.I18n.t("school_administration"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
